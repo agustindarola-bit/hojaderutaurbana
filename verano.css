@@ -1,0 +1,1135 @@
+/* Verano 2027 · Estética veraniega con tipografía y paleta viva de Urbana! */
+
+.nav-verano-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #e6d2a4;
+  background: linear-gradient(135deg, #fff6df 0%, #eaf7ed 100%);
+  color: #166827;
+  font: 700 0.78rem/1.2 'Barlow', sans-serif;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-verano-btn:hover {
+  border-color: #1a7a2e;
+  box-shadow: 0 3px 10px rgba(26, 122, 46, 0.16);
+  transform: translateY(-1px);
+}
+
+.nav-verano-btn:focus-visible {
+  outline: 3px solid #1a7a2e;
+  outline-offset: 2px;
+}
+
+.nav-verano-btn--mobile {
+  width: 100%;
+  justify-content: center;
+  padding: 10px 14px;
+  margin-top: 2px;
+  font-size: 0.92rem;
+}
+
+.nav-verano-mobile {
+  display: none;
+}
+
+#nav-verano-btn-desktop {
+  margin-right: 10px;
+}
+
+@media (max-width: 980px) {
+  #nav-verano-btn-desktop {
+    padding: 5px 9px;
+    font-size: 0.72rem;
+    margin-right: 6px;
+  }
+}
+
+@media (max-width: 768px) {
+  #nav-verano-btn-desktop {
+    display: none;
+  }
+
+  .nav-verano-mobile {
+    display: block;
+    padding: 10px 0;
+  }
+}
+
+/* ── Overlay común ── */
+.verano-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 14500;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(14, 32, 19, 0.56);
+  backdrop-filter: blur(3px);
+}
+
+.verano-overlay,
+.verano-overlay * {
+  box-sizing: border-box;
+}
+
+.verano-overlay.open {
+  display: flex;
+}
+
+/* ── Mini-aviso inicial (Paso 1 · Postal de Verano) ── */
+.verano-teaser-box {
+  width: min(470px, 100%);
+  border-radius: 24px;
+  background: #ffffff;
+  border: 1px solid #dfeadf;
+  box-shadow: 0 28px 72px rgba(13, 36, 19, 0.3);
+  overflow: hidden;
+  color: #182b1e;
+  font-family: 'Barlow', sans-serif;
+}
+
+.verano-teaser-box:focus,
+.verano-catalog-box:focus {
+  outline: none;
+}
+
+.verano-hero {
+  position: relative;
+  padding: 18px 22px 84px;
+  background: linear-gradient(160deg, #fff1c2 0%, #ffe08a 54%, #ffd06b 100%);
+  overflow: hidden;
+  transition: background 0.3s ease;
+}
+
+.verano-hero:hover,
+.verano-hero.is-highlighted {
+  background: linear-gradient(160deg, #fff5cf 0%, #ffe598 54%, #ffd578 100%);
+}
+
+.verano-hero-topbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.verano-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(26, 122, 46, 0.22);
+  color: #166827;
+  font: 700 0.78rem/1.2 'Barlow', sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 8px rgba(26, 122, 46, 0.1);
+}
+
+.verano-close-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid rgba(24, 43, 30, 0.14);
+  background: rgba(255, 255, 255, 0.9);
+  color: #2c4333;
+  font: 400 1.25rem/1 system-ui, sans-serif;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.verano-close-btn:hover {
+  background: #fff;
+  color: #111;
+}
+
+.verano-hero-content {
+  position: relative;
+  z-index: 2;
+  margin-top: 14px;
+  max-width: 88%;
+}
+
+.verano-hero-title {
+  margin: 0;
+  font: 400 clamp(2rem, 5.2vw, 2.45rem)/1.02 'Bebas Neue', 'Barlow', sans-serif;
+  letter-spacing: 0.025em;
+  color: #14361d;
+}
+
+.verano-hero-kicker {
+  margin: 6px 0 0;
+  font: 700 0.98rem/1.3 'Barlow', sans-serif;
+  color: #1a7a2e;
+}
+
+.verano-hero-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.verano-sun-svg {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  width: 88px;
+  height: 88px;
+  overflow: visible;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.verano-hero:hover .verano-sun-svg,
+.verano-hero.is-highlighted .verano-sun-svg {
+  transform: scale(1.16) translateY(-3px);
+  filter: drop-shadow(0 0 12px rgba(245, 166, 35, 0.55));
+}
+
+.verano-sun-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: veranoSunPulse 2.6s ease-in-out infinite;
+}
+
+.verano-sun-core {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: veranoSunCore 2.6s ease-in-out infinite;
+}
+
+.verano-sun-rays {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: veranoSunSpin 14s linear infinite;
+}
+
+.verano-wave-svg {
+  position: absolute;
+  left: -14%;
+  bottom: 0;
+  width: 128%;
+  height: 66px;
+  display: block;
+  will-change: transform;
+  transition: filter 0.3s ease;
+}
+
+.verano-hero:hover .verano-wave-svg,
+.verano-hero.is-highlighted .verano-wave-svg {
+  filter: saturate(1.22) brightness(1.03);
+}
+
+.verano-wave-svg--back {
+  animation: veranoWaveBack 2.9s ease-in-out infinite alternate;
+}
+
+.verano-wave-svg--front {
+  height: 58px;
+  animation: veranoWaveFront 2.3s ease-in-out infinite alternate;
+}
+
+.verano-parasol-svg {
+  position: absolute;
+  right: 78px;
+  bottom: 16px;
+  width: 58px;
+  height: 58px;
+  transform-origin: 45% 95%;
+  animation: veranoParasolSway 2.8s ease-in-out infinite alternate;
+  will-change: transform;
+  transition: filter 0.3s ease;
+}
+
+.verano-sand-svg {
+  position: absolute;
+  right: 0;
+  bottom: 6px;
+  width: 210px;
+  height: 28px;
+  display: block;
+}
+
+.verano-hero:hover .verano-parasol-svg,
+.verano-hero.is-highlighted .verano-parasol-svg {
+  filter: drop-shadow(0 4px 8px rgba(232, 92, 26, 0.32)) saturate(1.15);
+  animation-duration: 1.6s;
+}
+
+.verano-wave-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 26px;
+  display: block;
+}
+
+@keyframes veranoSunPulse {
+  0%, 100% { transform: scale(0.88); opacity: 0.2; }
+  50% { transform: scale(1.32); opacity: 0.52; }
+}
+
+@keyframes veranoSunCore {
+  0%, 100% { transform: scale(0.96); }
+  50% { transform: scale(1.07); }
+}
+
+@keyframes veranoSunSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes veranoWaveBack {
+  0% { transform: translate3d(-7%, 4px, 0); }
+  100% { transform: translate3d(7%, -5px, 0); }
+}
+
+@keyframes veranoWaveFront {
+  0% { transform: translate3d(7%, -2px, 0); }
+  100% { transform: translate3d(-7%, 5px, 0); }
+}
+
+@keyframes veranoParasolSway {
+  0% { transform: rotate(-8deg); }
+  100% { transform: rotate(8deg); }
+}
+
+.verano-teaser-body {
+  padding: 16px 22px 22px;
+  background: #ffffff;
+}
+
+.verano-urgent-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #edf9f0;
+  border: 1px solid #bce4c6;
+  margin-bottom: 10px;
+}
+
+.verano-urgent-label {
+  display: block;
+  font: 700 0.74rem/1.2 'Barlow', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #1a7a2e;
+}
+
+.verano-urgent-date {
+  display: block;
+  margin-top: 2px;
+  font: 700 1.12rem/1.2 'Barlow', sans-serif;
+  color: #142f1c;
+}
+
+.verano-urgent-tag {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #1a7a2e;
+  color: #fff;
+  font: 700 0.74rem/1.2 'Barlow', sans-serif;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.verano-secondary-dates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.verano-sec-item {
+  padding: 9px 12px;
+  border-radius: 11px;
+  background: #fafaf7;
+  border: 1px solid #e6e8df;
+}
+
+.verano-sec-item span {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: #5b6a60;
+}
+
+.verano-sec-item strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #1f3625;
+}
+
+.verano-teaser-copy {
+  margin: 0 0 18px;
+  font-size: 0.92rem;
+  line-height: 1.48;
+  color: #4a594f;
+}
+
+.verano-teaser-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.verano-dismiss-link {
+  background: transparent;
+  border: 0;
+  padding: 8px 4px;
+  color: #6b7a70;
+  font: 600 0.84rem/1.3 'Barlow', sans-serif;
+  text-decoration: none;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.verano-dismiss-link:hover {
+  color: #182b1e;
+  text-decoration: underline;
+}
+
+.verano-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 11px 20px;
+  border: 0;
+  border-radius: 12px;
+  background: #1a7a2e;
+  color: #fff;
+  font: 700 0.94rem/1.2 'Barlow', sans-serif;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(26, 122, 46, 0.24);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.verano-primary-btn:hover {
+  background: #156626;
+  transform: translateY(-1px);
+}
+
+/* ── Catálogo completo (Paso 2) ── */
+.verano-catalog-box {
+  width: min(940px, 100%);
+  max-width: 100%;
+  min-width: 0;
+  max-height: 90dvh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  background: #f5f7f3;
+  border: 1px solid #d9e4d9;
+  box-shadow: 0 26px 72px rgba(13, 36, 19, 0.28);
+  overflow: hidden;
+  color: #182b1e;
+  font-family: 'Barlow', sans-serif;
+}
+
+.verano-catalog-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 22px;
+  background: linear-gradient(120deg, #fff3c9 0%, #f5fae9 54%, #e5f7ea 100%);
+  border-bottom: 1px solid #d9e5d8;
+}
+
+.verano-catalog-header h2 {
+  margin: 0;
+  font: 400 clamp(1.45rem, 3.6vw, 1.85rem)/1.05 'Bebas Neue', 'Barlow', sans-serif;
+  letter-spacing: 0.03em;
+  color: #14361d;
+}
+
+.verano-catalog-controls {
+  padding: 12px 22px;
+  background: #ffffff;
+  border-bottom: 1px solid #dfe6df;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.verano-career-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.verano-career-tab {
+  min-height: 38px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  border: 1px solid #d2ddd3;
+  background: #f8faf8;
+  color: #425648;
+  font: 700 0.86rem/1.2 'Barlow', sans-serif;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.verano-career-tab[aria-selected="true"] {
+  background: #1a7a2e;
+  border-color: #1a7a2e;
+  color: #fff;
+}
+
+.verano-career-tab span {
+  font-size: 0.76rem;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.verano-career-tab[aria-selected="true"] span {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.verano-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.verano-search-wrap {
+  position: relative;
+  flex: 1 1 220px;
+}
+
+.verano-search-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 36px 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #cdd8ce;
+  background: #fafcf9;
+  color: #182b1e;
+  font: 500 0.9rem/1.3 'Barlow', sans-serif;
+}
+
+.verano-search-input:focus {
+  background: #fff;
+  border-color: #1a7a2e;
+}
+
+.verano-search-clear {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  border: 0;
+  background: transparent;
+  color: #6b7a72;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.verano-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.verano-filter-chip {
+  min-height: 34px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid #d2ddd3;
+  background: #fff;
+  color: #465a4c;
+  font: 600 0.8rem/1.2 'Barlow', sans-serif;
+  cursor: pointer;
+}
+
+.verano-filter-chip[aria-pressed="true"] {
+  background: #eaf7ed;
+  border-color: #1a7a2e;
+  color: #166827;
+}
+
+.verano-catalog-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px 22px 22px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  grid-auto-rows: max-content;
+  gap: 12px;
+  align-content: start;
+  align-items: start;
+}
+
+.verano-subject-card {
+  background: #fff;
+  border: 1px solid #dce5dc;
+  border-radius: 15px;
+  box-shadow: 0 2px 8px rgba(20, 44, 24, 0.04);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.verano-subject-card:hover {
+  border-color: #9ed1a7;
+  box-shadow: 0 8px 22px rgba(26, 122, 46, 0.1);
+}
+
+.verano-subject-card.is-expanded {
+  border-color: #7cc289;
+  box-shadow: 0 8px 24px rgba(26, 122, 46, 0.11);
+}
+
+.verano-subject-card.has-selected {
+  border-color: #79c487;
+}
+
+.verano-card-toggle {
+  width: 100%;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  padding: 14px 15px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.verano-card-toggle:hover {
+  background: #f9fcf9;
+}
+
+.verano-subject-card.is-expanded .verano-card-toggle {
+  background: #f6fbf7;
+  border-bottom: 1px solid #e4ece4;
+  border-radius: 14px 14px 0 0;
+}
+
+.verano-subject-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.verano-subject-eyebrow {
+  font: 700 0.7rem/1.2 'Barlow', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #627366;
+}
+
+.verano-subject-title {
+  margin: 0;
+  font: 700 1.04rem/1.28 'Barlow', sans-serif;
+  color: #16331e;
+}
+
+.verano-subject-catedra {
+  font: 600 0.84rem/1.35 'Barlow', sans-serif;
+  color: #465b4c;
+}
+
+.verano-card-chevron {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: #eef5ef;
+  color: #1a7a2e;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: transform 0.2s ease, background 0.15s ease;
+}
+
+.verano-subject-card.is-expanded .verano-card-chevron {
+  transform: rotate(180deg);
+  background: #1a7a2e;
+  color: #fff;
+}
+
+.verano-subject-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.verano-badge--selected {
+  background: #1a7a2e;
+  color: #fff;
+}
+
+.verano-com-panel {
+  padding: 12px 14px 14px;
+  background: #fcfdfb;
+  border-radius: 0 0 14px 14px;
+}
+
+.verano-com-note {
+  margin: 0 0 10px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: #fff7e2;
+  border: 1px solid #eed9a3;
+  color: #6b4910;
+  font: 600 0.8rem/1.4 'Barlow', sans-serif;
+}
+
+.verano-com-panel[hidden] {
+  display: none;
+}
+
+.verano-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font: 700 0.75rem/1.35 'Barlow', sans-serif;
+  background: #f3efe4;
+  color: #5b523d;
+}
+
+.verano-badge--virtual {
+  background: #eaf7ed;
+  color: #166827;
+}
+
+.verano-badge--final {
+  background: #fff0e8;
+  color: #c2410c;
+}
+
+.verano-com-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.verano-com-row {
+  border: 1px solid #e3eae3;
+  border-radius: 11px;
+  padding: 10px 12px;
+  background: #fafcf9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.verano-com-row.is-added {
+  background: #eaf7ed;
+  border-color: #93cfa0;
+}
+
+.verano-com-info {
+  min-width: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #3f5244;
+}
+
+.verano-com-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.verano-com-type {
+  padding: 1px 7px;
+  border-radius: 5px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: #e6f2e8;
+  color: #166827;
+}
+
+.verano-com-type.is-teo {
+  background: #fef3d6;
+  color: #9a5b13;
+}
+
+.verano-com-days {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.verano-com-day {
+  font-size: 0.83rem;
+  color: #2c4031;
+}
+
+.verano-com-place {
+  color: #5d6e62;
+}
+
+.verano-com-place--virtual {
+  color: #1a7a2e;
+  font-weight: 700;
+}
+
+.verano-toggle-btn {
+  min-height: 38px;
+  padding: 7px 14px;
+  border-radius: 9px;
+  border: 0;
+  background: #1a7a2e;
+  color: #fff;
+  font: 700 0.82rem/1.2 'Barlow', sans-serif;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.verano-toggle-btn:hover {
+  background: #156626;
+}
+
+.verano-toggle-btn.is-added {
+  background: #fff;
+  color: #1a7a2e;
+  border: 1px solid #8ac998;
+}
+
+.verano-empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 36px 20px;
+  border: 1px dashed #c7d6c8;
+  border-radius: 14px;
+  background: #fff;
+  color: #55665a;
+  font-size: 0.92rem;
+}
+
+.verano-catalog-footer {
+  padding: 12px 22px;
+  background: #fff;
+  border-top: 1px solid #d9e4d9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.verano-footer-status {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #465b4c;
+}
+
+.verano-footer-status strong {
+  color: #1a7a2e;
+}
+
+/* ── Selector de período (Opción B) en Planificador y Mi Horario ── */
+.planner-period-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 24px;
+  background: #f6f8f4;
+  border-bottom: 1px solid #dce5d8;
+  flex-shrink: 0;
+}
+
+.planner-period-bar[hidden] {
+  display: none;
+}
+
+.verano-period-switch {
+  display: inline-flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 11px;
+  background: #e9eee7;
+  margin-bottom: 0;
+}
+
+#agenda-modal-body .verano-period-switch {
+  margin-bottom: 16px;
+}
+
+.verano-period-switch button {
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #495d50;
+  font: 700 0.84rem/1.2 'Barlow', sans-serif;
+  cursor: pointer;
+}
+
+.verano-period-switch button[aria-selected="true"] {
+  background: #fff;
+  color: #1a7a2e;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.planner-verano-catalog-btn {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 9px;
+  border: 1px solid #b5deb9;
+  background: #eaf7ed;
+  color: #166827;
+  font: 700 0.82rem/1.2 'Barlow', sans-serif;
+  cursor: pointer;
+}
+
+#modal-planificador.planner-summer-mode .planif-modal-header {
+  background: linear-gradient(125deg, #fff3c9 0%, #f5fae9 58%, #e5f7ea 100%) !important;
+  border-bottom-color: #d9e5d8 !important;
+}
+
+#modal-planificador.planner-summer-mode .planif-modal-header h2 {
+  color: #14361d;
+}
+
+#modal-planificador.planner-summer-mode .planner-period-bar {
+  background: #f8fbf6;
+  border-bottom-color: #dce5d8;
+}
+
+.verano-agenda-cta {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 12px;
+  background: linear-gradient(125deg, #fff3c9 0%, #eaf7ed 100%);
+  border: 1px solid #d5e5d6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.verano-agenda-cta p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #1c3623;
+}
+
+.verano-agenda-cta button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 9px;
+  background: #1a7a2e;
+  color: #fff;
+  font: 700 0.85rem/1.2 'Barlow', sans-serif;
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .verano-overlay {
+    padding: 8px;
+  }
+
+  .verano-hero {
+    padding: 16px 16px 70px;
+  }
+
+  .verano-hero-content {
+    max-width: 100%;
+  }
+
+  .verano-teaser-body {
+    padding: 16px;
+  }
+
+  .verano-secondary-dates {
+    grid-template-columns: 1fr;
+  }
+
+  .verano-teaser-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .verano-dismiss-link {
+    text-align: center;
+  }
+
+  .verano-catalog-box {
+    max-height: calc(100dvh - 16px);
+    height: calc(100dvh - 16px);
+    border-radius: 18px;
+  }
+
+  .verano-catalog-list {
+    grid-template-columns: 1fr;
+    padding: 10px 12px 14px;
+    gap: 8px;
+  }
+
+  .verano-catalog-controls {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .verano-career-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 6px;
+  }
+
+  .verano-career-tabs::-webkit-scrollbar,
+  .verano-filter-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .verano-career-tab {
+    flex-shrink: 0;
+    min-height: 34px;
+    padding: 5px 11px;
+    font-size: 0.8rem;
+  }
+
+  .verano-filter-bar {
+    gap: 8px;
+  }
+
+  .verano-search-wrap {
+    flex: 1 1 100%;
+  }
+
+  .verano-search-input {
+    min-height: 36px;
+    padding: 6px 34px 6px 10px;
+    font-size: 0.86rem;
+  }
+
+  .verano-filter-chips {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .verano-filter-chip {
+    flex-shrink: 0;
+    min-height: 30px;
+    padding: 4px 10px;
+    font-size: 0.76rem;
+  }
+
+  .verano-catalog-header {
+    padding: 11px 14px;
+  }
+
+  .verano-card-toggle {
+    padding: 11px 12px;
+  }
+
+  .verano-com-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .verano-toggle-btn {
+    width: 100%;
+  }
+
+  .verano-catalog-footer {
+    padding: 9px 12px;
+    gap: 8px;
+  }
+
+  .verano-footer-status {
+    font-size: 0.8rem;
+  }
+
+  .verano-catalog-footer .verano-primary-btn {
+    width: 100%;
+    min-height: 38px;
+    padding: 8px 14px;
+    font-size: 0.88rem;
+  }
+
+  .verano-primary-btn {
+    width: 100%;
+  }
+
+  .planner-period-bar {
+    padding: 8px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-verano-btn,
+  .verano-primary-btn,
+  .verano-sun-svg,
+  .verano-sun-glow,
+  .verano-sun-core,
+  .verano-sun-rays,
+  .verano-wave-svg--back,
+  .verano-wave-svg--front,
+  .verano-parasol-svg {
+    transition: none;
+    animation: none;
+  }
+}

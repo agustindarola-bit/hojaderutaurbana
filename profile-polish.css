@@ -1,0 +1,81 @@
+.auth-body:has(.perfil-main){background:#f3f6f2;color:#253c2e}
+.perfil-container{max-width:1100px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;padding:26px 24px 70px}
+.perfil-nav-content{max-width:1052px}.perfil-nav{padding:22px 24px 6px}
+.perfil-encabezado,.profile-overview,.perfil-banner,.perfil-alerta,.account-home,.profile-status,#datos-personales{grid-column:1/-1}
+.perfil-encabezado{margin:0;padding:14px 0;gap:18px}.perfil-encabezado h1{font-family:'Outfit',system-ui;font-size:clamp(1.65rem,4vw,2.3rem);letter-spacing:-.025em}.perfil-subtitulo{color:#52675a}
+.profile-status:empty{display:none}.profile-status{margin:0;color:#246237;font-size:.9rem}
+.profile-overview{padding:28px 30px;border:1px solid #cedfd1;border-radius:22px;background:linear-gradient(115deg,#e6f0e6,#fcfdf8);box-shadow:0 6px 22px #24483208}
+.profile-eyebrow{font:700 .73rem 'Inter',system-ui;letter-spacing:.12em;color:#3c7049;margin:0 0 12px}.profile-overview h2{font:650 clamp(1.5rem,3vw,2rem)/1.2 'Outfit',system-ui;letter-spacing:-.02em;margin:0 0 10px;color:#244831}.profile-overview>p:not(.profile-eyebrow){font:.93rem/1.6 'Inter',system-ui;color:#53695c;margin:0}
+.profile-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:24px 0;gap:18px}.profile-stats strong{display:block;font:650 1.9rem 'Outfit',system-ui;color:#215d34}.profile-stats span{display:block;font:.8rem/1.5 'Inter',system-ui;color:#53695c;margin-top:5px}
+.profile-shortcuts{display:flex;gap:10px;flex-wrap:wrap}.profile-shortcuts a{display:inline-flex;align-items:center;min-height:44px;padding:11px 15px;border-radius:11px;background:#fff;border:1px solid #c7d8cb;color:#275c38;font:600 .85rem 'Inter',system-ui;text-decoration:none}.profile-shortcuts a:first-child{background:#265f38;color:#fff;border-color:#265f38}.profile-shortcuts a:hover{box-shadow:0 4px 12px #24483214}
+.perfil-card{margin:0!important;min-width:0;padding:24px;border:1px solid #dbe5db;border-radius:18px;box-shadow:0 4px 18px #24483206;background:#fff}.perfil-card h2{font:650 1.25rem 'Outfit',system-ui;text-transform:none;letter-spacing:-.01em;color:#2d5037;margin:0 0 18px}
+#progreso{grid-column:1}#donde-curso{grid-column:2}#roadmap-resumen{grid-column:1/-1}
+.progreso-fill{width:var(--profile-progress,0%)!important}.progreso-medallas{display:none}.progreso-restantes{line-height:1.6!important}.progreso-cifra{white-space:nowrap}.progreso-header{gap:8px;flex-wrap:wrap}
+.profile-approved{margin:18px 0;border-top:1px solid #e2e9e1;padding-top:14px}.profile-approved summary{font:.88rem 'Inter',system-ui;color:#2e6440;cursor:pointer;padding:10px 0}.profile-approved .materias-lista{max-height:360px;overflow:auto}.nota-input{min-height:44px}.materia-check{gap:10px;align-items:start}.materia-check label{line-height:1.5}
+.donde-curso-grid{grid-template-columns:1fr;gap:14px}.donde-curso-dia h3{font-size:.85rem}.donde-curso-clase{border-radius:10px}.donde-curso-materia{overflow-wrap:anywhere}.donde-curso-clase>div{flex-wrap:wrap;gap:8px}.donde-curso-add-btn{min-height:36px}.perfil-acceso-rapido{display:inline-flex;align-items:center;min-height:44px;font-size:.87rem;margin-top:14px!important}
+.account-home{margin:0;padding:24px;background:#f9fbf7}.account-grid{grid-template-columns:1fr}.account-home h2{font-family:'Outfit',system-ui;font-size:1.4rem}.account-home .account-section{min-width:0}.account-home .account-section:has([data-pref]){background:transparent;border:0;padding:0}.account-home small{line-height:1.5}
+#datos-personales{order:10;background:#fafbf8}.perfil-datos-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.perfil-dato-item p{overflow-wrap:anywhere}.perfil-edicion-grid{gap:16px}.perfil-main button,.perfil-main input,.perfil-main select{min-height:44px}.perfil-nav-acciones{flex-wrap:wrap;gap:8px}.perfil-nav a,.perfil-nav button{min-height:44px;display:inline-flex;align-items:center}.perfil-datos-btn{margin-top:8px}
+@media(max-width:720px){.perfil-container{grid-template-columns:1fr;gap:16px;padding:18px 16px 50px}#progreso,#donde-curso{grid-column:1}.perfil-nav{padding:14px 16px 0}.perfil-nav-content{gap:12px;align-items:start}.perfil-nav .auth-logo{font-size:1.5rem;max-width:125px}.perfil-nav-acciones{justify-content:end}.btn-volver-inicio{font-size:.78rem}.perfil-encabezado{gap:12px}.profile-overview,.perfil-card,.account-home{padding:20px}.profile-stats{gap:10px}.profile-stats strong{font-size:1.5rem}.profile-stats span{font-size:.72rem}.profile-shortcuts{display:grid;grid-template-columns:1fr}.profile-shortcuts a{justify-content:space-between}.perfil-datos-grid{grid-template-columns:1fr 1fr}.account-row{align-items:flex-start;flex-wrap:wrap}.account-row button{width:auto}.profile-approved .materias-lista{max-height:300px}}
+
+/* Keep the profile compact, with the class information before its action. */
+.perfil-container{align-items:start}
+.perfil-nav .auth-logo{display:block;max-width:none;font-size:1.65rem;white-space:nowrap;line-height:1.15}
+.perfil-nav .auth-logo span{display:block;margin-top:3px;font-size:1.15rem;letter-spacing:.12em}
+.perfil-nav-acciones{flex-shrink:0}
+.perfil-avatar{box-shadow:none;background:#2d7040}
+.profile-overview{background:linear-gradient(120deg,#eef5ed,#fafcf8)}
+.profile-stats{gap:0;padding:18px 0;border-top:1px solid #d8e5d8;border-bottom:1px solid #d8e5d8}
+.profile-stats>div{padding:0 18px;border-left:1px solid #d8e5d8}
+.profile-stats>div:first-child{padding-left:0;border-left:0}
+.profile-stats strong{font-size:1.65rem}
+.profile-stats span{max-width:145px}
+.perfil-card,.account-home{box-shadow:none}
+.perfil-card h2,.account-home h2{line-height:1.3}
+.perfil-main .donde-curso-dia{background:#f8faf7;border:1px solid #e1e9df;padding:16px}
+.perfil-main .donde-curso-dia h3{font:600 .78rem/1.4 'Inter',system-ui;letter-spacing:.07em;margin:0 0 14px;color:#52715b}
+.donde-curso-clase{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;align-items:center}
+.donde-curso-clase>div{display:contents!important}
+.donde-curso-hora{grid-column:1;grid-row:1;margin:0;font:600 .8rem/1.5 'Inter',system-ui;color:#496951;font-variant-numeric:tabular-nums}
+.donde-curso-materia{grid-column:1/-1;grid-row:2;margin:0;font:600 .95rem/1.5 'Inter',system-ui;color:#294632}
+.donde-curso-clase>.donde-curso-aula{grid-column:1;grid-row:3;justify-self:start;margin:4px 0 0;background:#eaf1e7;color:#40644a;font:500 .78rem/1.4 'Inter',system-ui;padding:5px 8px}
+.donde-curso-add-btn{grid-column:2;grid-row:3;min-height:40px;border-radius:8px;font:500 .75rem 'Inter',system-ui;white-space:nowrap;margin-top:4px}
+.donde-curso-clase+.donde-curso-clase{margin-top:16px;padding-top:16px;border-top:1px solid #dfe7dc}
+.perfil-acceso-rapido{font-family:'Inter',system-ui;text-decoration:none;line-height:1.5}
+.perfil-acceso-rapido:hover{text-decoration:underline;text-underline-offset:4px}
+.account-home h2{font:650 1.4rem/1.3 'Outfit',system-ui}
+.account-home h3{font:600 1rem/1.4 'Inter',system-ui;color:#2d5037}
+.account-home .account-row strong{font:600 .88rem/1.5 'Inter',system-ui}
+.account-home .account-links{align-items:center;margin-top:16px;font:.8rem/1.5 'Inter',system-ui}
+.account-home [role=status]:empty{display:none}
+.perfil-dato-item{padding:16px;background:#fff;border-color:#e0e8de}
+.perfil-dato-item span{font:600 .68rem/1.5 'Inter',system-ui;letter-spacing:.06em;color:#64786a}
+.perfil-dato-item p{font:.9rem/1.5 'Inter',system-ui;color:#2d4634}
+.perfil-main :is(a,button,input,select,summary):focus-visible,.perfil-nav a:focus-visible{outline:3px solid #72a77c;outline-offset:3px}
+@media(max-width:720px){
+ .perfil-nav-content{align-items:center}
+ .perfil-nav .auth-logo{font-size:1.35rem;max-width:none}
+ .perfil-nav .auth-logo span{font-size:1rem}
+ .profile-overview{padding:22px 20px}
+ .profile-stats>div{padding:0 10px}
+ .profile-stats strong{font-size:1.4rem}
+ .profile-stats span{font-size:.72rem;line-height:1.45}
+ .profile-shortcuts{gap:8px}
+ .profile-shortcuts a{padding:10px 13px}
+ .account-home .account-row{gap:10px;padding:16px 0}
+ .account-home .account-row button{font-size:.76rem}
+}
+@media(max-width:380px){
+ .perfil-datos-grid{grid-template-columns:1fr}
+ .donde-curso-clase{grid-template-columns:1fr}
+ .donde-curso-add-btn{grid-column:1;grid-row:4;justify-self:start}
+ .profile-stats>div{padding:0 7px}
+ .profile-stats strong{font-size:1.2rem}
+}
+.perfil-main .donde-curso-hora,.perfil-main .donde-curso-materia{margin:0}
+.perfil-main .donde-curso-clase>.donde-curso-aula{margin:4px 0 0}
+/* A full-width week avoids an empty column beside a tall schedule. */
+#progreso,#donde-curso{grid-column:1/-1}
+@media(min-width:721px){.donde-curso-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}.donde-curso-clase{grid-template-columns:1fr}.donde-curso-add-btn{grid-column:1;grid-row:4;justify-self:start}}
+.verano-profile-tag{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:#e6f5f3;color:#0f766e;font:600 .7rem/1.4 'Inter',system-ui;vertical-align:middle}
+.donde-curso-periodo+.donde-curso-periodo{margin-top:22px;padding-top:18px;border-top:1px solid #e2e9e1}
+.donde-curso-period-title{font:700 .8rem/1.4 'Inter',system-ui;letter-spacing:.08em;text-transform:uppercase;color:#3c7049;margin:0 0 12px}

@@ -1,0 +1,124 @@
+#modal-planificador{z-index:14000}
+#modal-planificador .planif-modal-box{border-radius:22px;max-height:92dvh}
+.planif-modal-header{padding:20px 24px;align-items:center}
+.planif-modal-sub{opacity:.8;letter-spacing:.06em}
+.planif-modal-body{grid-template-columns:minmax(330px,.85fr) minmax(0,1.5fr);min-height:0}
+.planif-lista-panel,.planif-grilla-panel{min-height:0;overscroll-behavior:contain;scrollbar-width:thin}
+.planif-lista-panel{padding:20px;background:#f7f9f6}
+.planner-summary{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 24px;background:#edf5ef;border-bottom:1px solid #d7e1d9;color:#36483b;font-size:.9rem;flex-shrink:0}
+.planner-has-conflict{color:#983d19;background:#fff0e8;border:1px solid #efc2ad;border-radius:8px;padding:6px 10px;font-weight:700}
+.planner-no-conflict{color:#216437}
+.planner-mini,.planner-tabs{display:none}
+.planif-opt-row{border:1px solid #dce4de;border-radius:12px;padding:12px;margin-bottom:8px;align-items:center;gap:12px;background:#fff}
+.planif-opt-info{min-width:0;line-height:1.5}
+.planif-opt-info small{color:#536057}
+.planif-opt-btn{width:auto!important;min-width:74px;min-height:44px;border-radius:10px;padding:8px 12px;font-size:.85rem}
+.planif-opt-btn.add{background:#216437;color:#fff}
+.planif-opt-btn.remove{background:#f5e9eb;color:#842f38}
+.planner-crossing{border-color:#da987b;background:#fff8f2}
+.planner-cross-label{display:block;font-size:.78rem;font-weight:700;color:#983d19;margin-top:6px}
+.planner-block-cross{outline:2px solid #b3411c;outline-offset:-2px;background-image:repeating-linear-gradient(135deg,transparent,transparent 12px,#fff2 12px,#fff2 16px)!important}
+.planner-block-cross:before{content:'Cruce';font-size:.65rem;font-weight:700;background:#fff;color:#983d19;border-radius:3px;width:fit-content;padding:1px 4px}
+.planif-search-input{min-height:46px;background:#fff;font-size:1rem}
+.planif-search-clear,.planif-detail-close,.planif-com-remove,.planif-bloque-remove{min-width:36px;min-height:36px;cursor:pointer}
+.planif-lista-empty,.planif-search-empty{line-height:1.6;color:#536057;background:#edf2ed;border-radius:12px;padding:16px}
+.planif-materia-nombre{line-height:1.4}
+.planif-com-fila{gap:6px;flex-wrap:wrap}
+.planif-export-btn:disabled{opacity:.5;cursor:default}
+.planif-modal-footer{padding:12px 20px;background:#fff;border-top:1px solid #dce4de}
+.planif-export-btn{min-height:44px;letter-spacing:0;text-transform:none}
+.planif-grilla-empty{color:#536057;line-height:1.6}
+.planner-confirm .planner-conflict-details{display:block}
+.planner-conflict-details p{background:#fff1eb;border-left:3px solid #b3411c;padding:12px;border-radius:8px;font-size:.9rem}
+.planner-confirm button{font-size:.9rem}
+@media(max-width:760px){
+#modal-planificador{padding:8px!important;align-items:center!important;overflow:hidden}
+#modal-planificador .planif-modal-box{height:calc(100dvh - 16px)!important;max-height:calc(100dvh - 16px)!important;width:100%!important;border-radius:18px!important}
+.planif-modal-header{padding:14px 16px}
+.planif-modal-header h2{font-size:1.7rem}
+.planif-modal-sub{font-size:.65rem}
+.planner-summary{padding:10px 16px;font-size:.8rem;gap:8px}
+.planner-mini{display:flex;overflow-x:auto;gap:8px;flex-shrink:0;padding:10px 16px;border-bottom:1px solid #dce4de;background:#f7f9f6;max-height:90px}
+.planner-mini>div{min-width:180px;padding:8px 10px;border:1px solid #d7e1d9;border-radius:10px;background:#fff;font-size:.75rem}
+.planner-mini strong,.planner-mini span{display:block;white-space:nowrap;line-height:1.5}
+.planner-mini p{margin:0;font-size:.8rem;color:#536057}
+.planner-tabs{display:flex;flex-shrink:0;padding:8px 12px;gap:8px;background:#fff;border-bottom:1px solid #dce4de}
+.planner-tabs button{flex:1;border:1px solid #c5d3c8;background:#fff;border-radius:10px;min-height:42px;font:inherit;font-size:.85rem;color:#3a4c40}
+.planner-tabs button[aria-selected="true"]{background:#216437;color:#fff;border-color:#216437}
+.planif-modal-body{display:block;overflow:hidden;flex:1;min-height:0}
+.planif-lista-panel,.planif-grilla-panel{height:100%;overflow:auto;max-height:none;padding:16px}
+[data-view="select"] #planif-grilla-panel,[data-view="calendar"] #planif-lista-panel{display:none}
+.planif-grilla-scroll{height:100%;min-width:0;overflow:auto}
+.planif-grilla{min-width:720px;min-height:450px}
+.planif-grilla-panel:before{content:'Deslizá hacia los costados para recorrer la semana.';display:block;font-size:.8rem;color:#536057;margin-bottom:10px}
+.planif-modal-footer{padding:8px 12px}
+.planif-export-btn{width:100%;font-size:.85rem}
+}
+@media(prefers-reduced-motion:reduce){.planif-modal-box{animation:none}}
+
+.planner-export-preview{position:fixed;inset:0;margin:auto;border:0;padding:0;border-radius:18px;width:min(1100px,calc(100vw - 24px));height:calc(100dvh - 32px);max-height:calc(100dvh - 32px);background:#fff;overflow:hidden;box-shadow:0 20px 80px #0005}
+.planner-export-preview::backdrop{background:#14251acc}
+.planner-export-preview header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid #dce4de}
+.planner-export-preview header div{display:flex;gap:8px}
+.planner-export-preview button{font:inherit;padding:10px 14px;min-height:44px;background:#216437;color:#fff;border:0;border-radius:10px;cursor:pointer}
+.planner-export-preview iframe{display:block;width:100%;height:calc(100% - 76px);border:0}
+.planner-calendar-mode,.planner-day-list{display:none}
+@media(max-width:760px){
+.planner-calendar-mode{display:flex;gap:8px;margin-bottom:16px}.planner-calendar-mode button{min-height:44px;flex:1;border:1px solid #cbd9cd;border-radius:10px;background:#fff;color:#2e5c3a;font:600 .83rem system-ui}.planner-calendar-mode [aria-pressed=true]{background:#e8f1e8;border-color:#3b744b}
+.planner-day-list{display:block}.planner-day-list section{margin:0 0 20px}.planner-day-list h3{font:700 .9rem system-ui;color:#386246;margin:0 0 10px}.planner-day-list article{display:flex;align-items:start;gap:12px;justify-content:space-between;background:#fff;border:1px solid #d5e1d6;border-left:4px solid #3b744b;border-radius:12px;padding:14px;margin-bottom:8px}.planner-day-list strong{font:.95rem/1.4 system-ui;font-weight:650;overflow-wrap:anywhere}.planner-day-list p{margin:6px 0;color:#506858;font:.85rem/1.5 system-ui}.planner-day-list small{color:#637569}.planner-day-list button{flex-shrink:0;min-width:44px;min-height:44px;border:1px solid #ddc9c9;border-radius:9px;background:#fff8f7;color:#974040;font-size:1.3rem}
+#planif-grilla-panel[data-mode=list] .planif-grilla-scroll{display:none}#planif-grilla-panel[data-mode=grid] .planner-day-list{display:none}.planif-grilla-panel:before{display:none}#planif-grilla-panel[data-mode=grid] .planif-grilla-scroll:before{content:'Deslizá hacia los costados para recorrer la semana.';display:block;font:.8rem/1.5 system-ui;color:#536057;margin-bottom:10px}
+.planif-grilla-scroll{height:auto}.planner-mini strong,.planner-mini span{white-space:normal}.planif-bloque-remove{min-width:44px;min-height:44px}
+#agenda-modal-body .agenda-modal-grid{min-width:0!important}#agenda-modal-body .agenda-modal-item{grid-template-columns:40px minmax(0,1fr) 44px!important;gap:8px!important;padding:12px!important}#agenda-modal-body .agenda-modal-item>div:nth-child(3){grid-column:2;text-align:left!important}#agenda-modal-body .agenda-remove-btn{grid-column:3;grid-row:1/3;min-height:44px;min-width:44px}#agenda-modal-body .agenda-modal-item strong{overflow-wrap:anywhere;line-height:1.4!important}
+}
+@media(max-width:600px){.planner-export-preview header{flex-wrap:wrap}.planner-export-preview iframe{height:calc(100% - 110px)}}
+
+/* Align schedule controls with the profile's simple visual hierarchy. */
+#modal-planificador .planif-modal-header{background:#f8fbf7;border-bottom:1px solid #d7e2d7;padding:20px 24px}
+#modal-planificador .planif-modal-header h2{font:650 clamp(1.25rem,3vw,1.7rem)/1.3 'Outfit',system-ui;color:#294b33;text-transform:none;letter-spacing:-.02em}
+#modal-planificador .planif-modal-header h2 span{color:inherit}
+#modal-planificador .planif-modal-sub{font:.8rem/1.5 'Inter',system-ui;color:#617266;letter-spacing:0;opacity:1}
+#modal-planificador .modal-close{min-width:44px;min-height:44px;border:1px solid #d6e0d3;border-radius:10px;background:#edf3eb;color:#46654e;font:400 1.5rem system-ui;flex-shrink:0}
+.planner-summary{background:#f0f5ed;font:.83rem/1.5 'Inter',system-ui}
+.planif-materia-item{border:1px solid #e0e8de;border-radius:12px;background:#fff;padding:14px;gap:12px;margin-bottom:10px}
+.planif-materia-nombre{font:600 .9rem/1.45 'Inter',system-ui;color:#2c4934;overflow-wrap:anywhere}
+.planif-com-fila{font:.78rem/1.5 'Inter',system-ui}
+.planif-opt-row{box-shadow:none;padding:14px;border-radius:12px}
+.planif-opt-row:has(.planif-opt-btn.remove){background:#edf5eb;border-color:#adc7ad}
+.planif-opt-info{font:.85rem/1.5 'Inter',system-ui;overflow-wrap:anywhere}
+.planif-opt-info small{font-size:.76rem;color:#627168}
+.planif-opt-btn.remove{background:#fff;color:#426449;border:1px solid #bdd0bb}
+.planif-opt-btn.add{box-shadow:none}
+.planif-search-input{border:1px solid #cbd8c9;border-radius:10px;padding:12px 40px 12px 14px}
+.planif-detail-close{border-radius:9px;background:#edf3eb;color:#46654e}
+#modal-planificador .planif-grilla-panel{background:#f5f8f3}
+#modal-planificador :is(button,input,select):focus-visible{outline:3px solid #709d77;outline-offset:2px}
+@media(max-width:760px){
+ #modal-planificador .planif-modal-header{padding:16px}
+ .planner-mini{display:none}
+ .planner-tabs{padding:10px 12px}
+ .planner-tabs button[aria-selected=true]{background:#e9f2e7;color:#284f32;border-color:#6c9672}
+ .planif-opt-row{gap:10px;align-items:flex-start}
+ .planif-opt-btn{min-width:68px;font-size:.76rem;flex-shrink:0}
+ .planif-lista-panel,.planif-grilla-panel{padding:16px}
+}
+#modal-planificador .planif-modal-sub{text-transform:none}
+#modal-planificador .planif-export-btn{background:#2b6239;box-shadow:none;font:600 .83rem 'Inter',system-ui;text-transform:none;transform:none}
+#modal-planificador .planif-com-remove{min-width:40px;min-height:40px;border:1px solid #d9e2d5;border-radius:8px;background:#f8faf6;color:#637766;font-size:1.2rem}
+#modal-planificador .planner-day-list article.planner-crossing{border-color:#dbb29a;border-left-color:#b3713e;background:#fff8f0}
+.roadmap-modal-box .calc-modal-sub{text-transform:none}
+#modal-planificador .planif-buscador-sec{margin:0 0 20px;padding:0 0 20px;border-top:0;border-bottom:1px solid #dce5d8}
+#modal-planificador .planif-lista-titulo{font:600 .72rem/1.5 'Inter',system-ui;color:#65786a;letter-spacing:.04em}
+
+@keyframes plannerBlockIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+.planif-bloque.is-new,.planner-day-list article.is-new{animation:plannerBlockIn .22s cubic-bezier(.22,1,.36,1) both}
+.planner-tabs button,.planner-calendar-mode button{transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .12s ease}
+.planner-tabs button:active,.planner-calendar-mode button:active{transform:scale(.98)}
+@keyframes plannerPanelFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(max-width:760px){
+  #modal-planificador[data-view="select"] #planif-lista-panel,
+  #modal-planificador[data-view="calendar"] #planif-grilla-panel{animation:plannerPanelFade .18s ease both}
+}
+@media(prefers-reduced-motion:reduce){
+  .planif-bloque.is-new,.planner-day-list article.is-new{animation:none!important}
+  .planner-tabs button,.planner-calendar-mode button{transition:none!important}
+}

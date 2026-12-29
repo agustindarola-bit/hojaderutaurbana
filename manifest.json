@@ -1,0 +1,25 @@
+﻿{
+  "name": "Hoja de Ruta Urbana",
+  "short_name": "Urbana",
+  "description": "Planificador de carrera interactivo FSOC UBA.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1a7a2e",
+  "icons": [
+    {
+      "src": "logo-pwa.jpg?v=3",
+      "sizes": "192x192",
+      "type": "image/jpeg", "purpose": "any maskable"
+    },
+    {
+      "src": "logo-pwa.jpg?v=3",
+      "sizes": "512x512",
+      "type": "image/jpeg", "purpose": "any maskable"
+    }
+  ]
+}
+
+
+
+

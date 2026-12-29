@@ -1,0 +1,262 @@
+.modal-resumen-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 1.2rem 0 1.6rem;
+  padding: 1rem 1.5rem;
+  border: none;
+  border-radius: 999px;
+  font-size: 1.03rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: linear-gradient(135deg, #1a7a2e 0%, #28a745 100%);
+  box-shadow: 0 14px 28px rgba(26, 122, 46, 0.24);
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, opacity 0.18s ease;
+}
+
+.modal-resumen-button:hover,
+.modal-resumen-button:focus-visible {
+  opacity: 1;
+  transform: translateY(-2px);
+  box-shadow: 0 18px 34px rgba(26, 122, 46, 0.32);
+}
+
+.modal-resumen-button:focus-visible {
+  outline: 3px solid rgba(40, 167, 69, 0.25);
+  outline-offset: 3px;
+}
+
+.modal-resumen-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 14, 20, 0.7);
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+  z-index: 10000;
+}
+
+.modal-resumen-overlay.active {
+  display: flex;
+}
+
+.modal-resumen-dialog {
+  width: min(100%, 540px);
+  max-width: 540px;
+}
+
+.modal-resumen-card {
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 30px 80px rgba(11, 17, 34, 0.18);
+  overflow: hidden;
+}
+
+.modal-resumen-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.4rem 1.6rem 0.8rem;
+}
+
+.modal-resumen-header h2 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  letter-spacing: -0.02em;
+  color: #111827;
+}
+
+.modal-resumen-subtitle {
+  margin: 0.4rem 0 0;
+  color: #4b5563;
+  font-size: 0.96rem;
+}
+
+.modal-resumen-close {
+  background: transparent;
+  border: none;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: #374151;
+  cursor: pointer;
+  padding: 0.4rem;
+  border-radius: 12px;
+}
+
+.modal-resumen-close:hover,
+.modal-resumen-close:focus-visible {
+  background: rgba(31, 41, 55, 0.08);
+}
+
+.modal-resumen-content {
+  padding: 0 1.6rem 1.2rem;
+}
+
+.modal-resumen-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-resumen-field,
+.modal-resumen-checkbox-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.modal-resumen-field label,
+.modal-resumen-checkbox-field label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.modal-resumen-field input,
+.modal-resumen-checkbox-field input[type="text"],
+.modal-resumen-checkbox-field input[type="email"],
+.modal-resumen-checkbox-field input[type="tel"] {
+  width: 100%;
+}
+
+.modal-resumen-field input,
+.modal-resumen-form input[type="email"],
+.modal-resumen-form input[type="text"],
+.modal-resumen-form input[type="tel"] {
+  min-height: 3rem;
+  border-radius: 14px;
+  border: 1px solid #d1d5db;
+  background: #f8fafc;
+  padding: 0.95rem 1rem;
+  font-size: 0.98rem;
+  color: #111827;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.modal-resumen-form input:focus {
+  outline: none;
+  border-color: #1a7a2e;
+  box-shadow: 0 0 0 4px rgba(26, 122, 46, 0.1);
+  background: #ffffff;
+}
+
+.modal-resumen-field-hint {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.88rem;
+}
+
+.modal-resumen-checkbox-field {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.modal-resumen-checkbox-field input {
+  width: auto;
+  height: 1.1rem;
+  min-height: auto;
+}
+
+.modal-resumen-checkbox-field label {
+  margin: 0;
+  font-weight: 500;
+  color: #374151;
+}
+
+.modal-resumen-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 0 1.6rem 1.6rem;
+}
+
+.modal-resumen-status {
+  color: #111827;
+  font-size: 0.96rem;
+  min-height: 1.4rem;
+}
+
+.modal-resumen-status.success {
+  color: #166534;
+}
+
+.modal-resumen-status.error {
+  color: #b91c1c;
+}
+
+.modal-resumen-submit {
+  width: 100%;
+  padding: 1rem 1.1rem;
+  border: none;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: #1a7a2e;
+  cursor: pointer;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.modal-resumen-submit:hover:not(:disabled) {
+  opacity: 0.95;
+  transform: translateY(-1px);
+}
+
+.modal-resumen-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 520px) {
+  .modal-resumen-card {
+    border-radius: 22px;
+  }
+
+  .modal-resumen-header,
+  .modal-resumen-content,
+  .modal-resumen-footer {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .modal-resumen-close {
+    font-size: 1.2rem;
+    padding: 0.35rem;
+  }
+}
+ 
+/* ── DROPDOWN CÁTEDRA ─────────────────────────────────────────────────────── */
+.modal-resumen-form select {
+  width: 100%;
+  min-height: 3rem;
+  border-radius: 14px;
+  border: 1px solid #d1d5db;
+  background: #f8fafc;
+  padding: 0.95rem 2.5rem 0.95rem 1rem;
+  font-size: 0.98rem;
+  font-family: inherit;
+  color: #111827;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+ 
+.modal-resumen-form select:focus {
+  outline: none;
+  border-color: #1a7a2e;
+  box-shadow: 0 0 0 4px rgba(26, 122, 46, 0.1);
+  background-color: #ffffff;
+}
+ 
+.modal-resumen-form select option[disabled] {
+  color: #9ca3af;
+}

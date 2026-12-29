@@ -1,0 +1,7 @@
+# Hoja de Ruta – FSOC UBA | Urbana! Sociales
+# https://hojaderutaurbana.netlify.app/
+
+User-agent: *
+Allow: /
+
+Sitemap: https://hojaderutaurbana.netlify.app/sitemap.xml

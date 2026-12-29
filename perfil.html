@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script src="/academic-progress.js?v=1"></script>
+<script src="/navigation.js?v=1"></script>
+<script src="/state-store.js?v=account1"></script>
+<link rel="stylesheet" href="/sync-styles.css?v=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi perfil · Hoja de Ruta Urbana</title>
+  <link rel="stylesheet" href="auth-styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,900&family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&family=Outfit:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="/schedule-utils.js?v=verano1"></script><script src="/academic-calendar.js?v=verano1"></script><script src="/account-tools.js?v=verano1"></script><script src="/account-experience.js?v=verano1"></script><link rel="stylesheet" href="/account-experience.css?v=2"><script src="/everyday-ui.js?v=1"></script><link rel="stylesheet" href="/everyday-ui.css?v=2"><script src="/profile-polish.js?v=3" defer></script><link rel="stylesheet" href="/profile-polish.css?v=verano2"><script src="/schedule-calendar.js?v=verano1"></script></head>
+<body class="auth-body">
+
+  <nav class="perfil-nav">
+    <div class="perfil-nav-content">
+      <a href="index.html" class="auth-logo">Hoja de Ruta <span>Urbana</span></a>
+      <div class="perfil-nav-acciones">
+        <a href="index.html" class="btn-volver-inicio">← Volver al inicio</a>
+        <button class="perfil-logout-btn" id="perfil-logout-btn">Cerrar sesión</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="perfil-main">
+    <div class="perfil-container">
+
+      <!-- BANNER VERIFICACIÓN MAIL -->
+      <div class="perfil-banner" id="verificacion-banner" style="display: none;">
+        <span>Falta verificar tu mail para asegurar tu cuenta.</span>
+        <button id="reenviar-verificacion-btn">Reenviar mail</button>
+        <button id="ya-verifique-btn">Ya lo verifiqué</button>
+      </div>
+
+      <div class="perfil-encabezado">
+        <div class="perfil-avatar" id="perfil-avatar"></div>
+        <div>
+          <h1 class="perfil-nombre-completo">
+            <span id="perfil-nombre">Cargando...</span>
+            <span id="perfil-apellido"></span>
+          </h1>
+          <p class="perfil-subtitulo" id="perfil-subtitulo"></p>
+        </div>
+      </div>
+
+      <section class="perfil-card perfil-card--anim" id="datos-personales">
+        <h2>Mis datos</h2>
+
+        <!-- VISTA DE DATOS -->
+        <div id="datos-vista">
+          <div class="perfil-datos-grid">
+            <div class="perfil-dato-item"><span>Email</span><p id="perfil-email">Cargando...</p></div>
+            <div class="perfil-dato-item"><span>Celular</span><p id="perfil-celular">Cargando...</p></div>
+            <div class="perfil-dato-item"><span>Carrera</span><p id="perfil-carrera">Cargando...</p></div>
+            <div class="perfil-dato-item"><span>Año de ingreso</span><p id="perfil-anio">Cargando...</p></div>
+          </div>
+          <button class="perfil-datos-btn" id="perfil-editar-btn">Editar mis datos</button>
+        </div>
+
+        <!-- FORMULARIO DE EDICIÓN (oculto por defecto) -->
+        <div id="datos-edicion" style="display: none;">
+          <div class="perfil-edicion-grid">
+            <div class="auth-field">
+              <label for="edit-nombre">Nombre</label>
+              <input type="text" id="edit-nombre">
+              <span class="auth-error-msg" id="err-nombre"></span>
+            </div>
+            <div class="auth-field">
+              <label for="edit-apellido">Apellido</label>
+              <input type="text" id="edit-apellido">
+              <span class="auth-error-msg" id="err-apellido"></span>
+            </div>
+            <div class="auth-field">
+              <label for="edit-celular">Celular</label>
+              <input type="tel" id="edit-celular" placeholder="Ej: 011 1234-5678">
+              <span class="auth-error-msg" id="err-celular"></span>
+            </div>
+            <div class="auth-field">
+              <label for="edit-anio">Año de ingreso</label>
+              <input type="number" id="edit-anio" min="2000" max="2030">
+              <span class="auth-error-msg" id="err-anio"></span>
+            </div>
+            <div class="auth-field" style="grid-column: 1 / -1;">
+              <label for="edit-carrera">Carrera</label>
+              <select id="edit-carrera">
+                <option value="" disabled>Elegí tu carrera</option>
+                <option value="comu">Comunicación</option>
+                <option value="cp">Ciencia Política</option>
+                <option value="rt">Relaciones del Trabajo</option>
+              </select>
+              <span class="auth-error-msg" id="err-carrera"></span>
+            </div>
+          </div>
+          <p id="perfil-edicion-msg" class="auth-error-msg" style="margin-bottom: 0.5rem;"></p>
+          <div class="perfil-edicion-actions">
+            <button id="perfil-cancelar-btn" style="background:#e5e7eb; color:#374151;">Cancelar</button>
+            <button id="perfil-guardar-btn" style="background:var(--verde);">Guardar cambios</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- BANNER INCOMPLETO -->
+      <div class="perfil-alerta" id="perfil-incompleto-banner" style="display: none;">
+        <span class="perfil-alerta-icono">⚠️</span>
+        <div class="perfil-alerta-texto">
+          <strong>¡Completá tu perfil!</strong>
+          <p>Falta tu carrera y/o celular para poder mostrar tu progreso correctamente.</p>
+        </div>
+        <div class="perfil-alerta-acciones">
+          <button onclick="window.completarPerfilAhora ? window.completarPerfilAhora() : document.getElementById('perfil-editar-btn').click()">Completar ahora</button>
+        </div>
+      </div>
+
+      <section class="perfil-card perfil-card--anim" id="progreso">
+        <h2>Tu progreso</h2>
+        <div id="perfil-progreso-texto">Cargando...</div>
+      </section>
+
+      <section class="perfil-card perfil-card--anim" id="donde-curso">
+        <h2>Dónde curso</h2>
+        <div id="perfil-donde-curso">Cargando...</div>
+      </section>
+
+      <section class="perfil-card perfil-card--anim" id="roadmap-resumen">
+        <h2>Tu carrera cuatri a cuatri</h2>
+        <div id="perfil-roadmap">Cargando...</div>
+      </section>
+
+    </div>
+  </main>
+
+  <div class="perfil-modal-overlay" id="confirm-modal" style="display: none;">
+    <div class="perfil-modal">
+      <h3>¿Cerrar sesión?</h3>
+      <p>Vas a tener que volver a ingresar con tu mail o Google.</p>
+      <div class="perfil-modal-acciones">
+        <button class="perfil-modal-btn-cancelar" id="confirm-logout-no">Cancelar</button>
+        <button class="perfil-modal-btn-confirmar" id="confirm-logout-si">Cerrar sesión</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="perfil.js?v=calendar4"></script>
+<script type="module" src="sync.js?v=stage1"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# SPA fallback – todas las rutas redirigen a index.html
+/ciencia-politica/*            /index.html   200
+/comunicacion/*                /index.html   200
+/relaciones-del-trabajo/*      /index.html   200
+/ciencia-politica              /index.html   200
+/comunicacion                  /index.html   200
+/relaciones-del-trabajo        /index.html   200
+/*                             /index.html   200
