@@ -293,7 +293,7 @@ iframe {
   position: relative;
   overflow: hidden;
   border-left: none !important;
-  padding: 28px 20px 30px !important;
+  padding: 68px 24px 32px !important;
   color: #f6f7f6;
   isolation: isolate;
 }
@@ -555,7 +555,7 @@ iframe {
   #career-cp .mp-hero,
   #career-comu .comu-mp-hero,
   #career-rt .rt-mp-hero {
-    padding: 20px 18px 24px !important;
+    padding: 66px 18px 26px !important;
   }
   #career-cp .mh-meta-grid,
   #career-comu .mh-meta-grid,
