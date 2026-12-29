@@ -695,7 +695,6 @@ function renderRtMateria(m) {
   const prev = idx > 0 ? fullSubjects[idx - 1] : null;
   const next = idx >= 0 && idx < fullSubjects.length - 1 ? fullSubjects[idx + 1] : null;
 
-  const svgFolder = '<svg class="mh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>';
   const rtTagParts = [`Cód. ${m.id}`];
   if (nivelStr) rtTagParts.push(nivelStr);
   const rtHasDrive = !!m.carpetaDrive;
@@ -704,8 +703,8 @@ function renderRtMateria(m) {
     <div class="rt-mp-hero ${m.color || 'rojo'}" data-area-color="${m.color || 'rojo'}">
       <div class="rt-mp-inner">
         <div class="mh-top">
-          <button class="rt-mp-back mh-back" type="button" onclick="window.goRTHome()">← Todas las materias</button>
-          <span class="mh-tag mh-tag-${m.color || 'rojo'}">${rtTagParts.join(' · ')}</span>
+          <button class="rt-mp-back mh-back" type="button" onclick="window.goRTHome()">← Materias</button>
+          <span class="mh-tag">${rtTagParts.join(' · ')}</span>
         </div>
         <h1 class="rt-mp-title mh-title">${m.nombre}</h1>
         <div class="rt-mp-meta mh-meta-grid">
@@ -714,7 +713,7 @@ function renderRtMateria(m) {
         </div>
         ${rtHasDrive ? `
         <div class="mh-actions mh-actions-1">
-          <a class="mh-btn mh-btn-primary" href="${m.carpetaDrive}" target="_blank" rel="noopener" onclick="return window.openRtDriveWithNotice(event, '${m.carpetaDrive}', '${m.nombre.replace(/'/g, "\\'")}')">${svgFolder}<span>Ver bibliografía</span></a>
+          <a class="mh-btn mh-btn-primary" href="${m.carpetaDrive}" target="_blank" rel="noopener" onclick="return window.openRtDriveWithNotice(event, '${m.carpetaDrive}', '${m.nombre.replace(/'/g, "\\'")}')">Ver bibliografía ↗</a>
         </div>` : ''}
       </div>
     </div>

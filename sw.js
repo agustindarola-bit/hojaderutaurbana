@@ -1,4 +1,4 @@
-const CACHE_NAME = 'urbana-offline-v8';
+const CACHE_NAME = 'urbana-offline-v9';
 
 const PRECACHE_URLS = [
   '/',
@@ -22,7 +22,7 @@ const PRECACHE_URLS = [
   '/roadmap-polish.css?v=5',
   '/account-experience.css?v=2',
   '/everyday-ui.css?v=2',
-  '/design-polish.css?v=5',
+  '/design-polish.css?v=6',
   '/og-preview.jpg?v=1',
   '/verano.css?v=14',
   '/premium-scripts.js?v=3',
@@ -34,9 +34,9 @@ const PRECACHE_URLS = [
   '/account-tools.js?v=verano1',
   '/account-experience.js?v=verano1',
   '/everyday-ui.js?v=1',
-  '/script.js?v=routes8',
-  '/script-comu.js?v=orientaciones10',
-  '/script-rt.js?v=rt-init10',
+  '/script.js?v=routes9',
+  '/script-comu.js?v=orientaciones11',
+  '/script-rt.js?v=rt-init11',
   '/script-faq.js?v=2',
   '/tool-loader.js?v=verano5',
   '/script-roadmap.js?v=roadmap2',

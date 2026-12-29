@@ -994,8 +994,6 @@ function renderMateria(m) {
   updatePageSEO(m, 'cp');
 
   const safeName = m.nombre.replace(/'/g, "\\'");
-  const svgDoc = '<svg class="mh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>';
-  const svgPlay = '<svg class="mh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>';
   const hasVideos = !!(m.videos && m.videos.length);
   const actionsCount = 1 + (hasVideos ? 1 : 0);
 
@@ -1003,17 +1001,17 @@ function renderMateria(m) {
   if (inner) {
     inner.innerHTML = `
       <div class="mh-top">
-        <button class="mp-back mh-back" type="button" onclick="goHome()">← Todas las materias</button>
-        ${m.alias ? `<span class="mh-tag mh-tag-${m.color || 'verde'}">${m.alias}</span>` : ''}
+        <button class="mp-back mh-back" type="button" onclick="goHome()">← Materias</button>
+        ${m.alias ? `<span class="mh-tag">${m.alias}</span>` : ''}
       </div>
       <h1 class="mp-titulo mh-title" id="mp-titulo"></h1>
       <div class="mp-meta-bar mh-meta-grid" id="mp-meta-bar">
         ${m.catedras ? `<div class="mh-meta-item"><span class="mh-meta-label">Cátedras</span><span class="mh-meta-value">${m.catedras}</span></div>` : ''}
-        ${m.horas ? `<div class="mh-meta-item"><span class="mh-meta-label">Carga horaria</span><span class="mh-meta-value">${m.horas}</span></div>` : ''}
+        ${m.horas ? `<div class="mh-meta-item"><span class="mh-meta-label">Cursada</span><span class="mh-meta-value">${m.horas}</span></div>` : ''}
       </div>
       <div class="mh-actions mh-actions-${actionsCount}">
-        <button type="button" class="mh-btn mh-btn-primary" onclick="openModalResumen('${safeName}', 'Ciencia Política')">${svgDoc}<span>Pedir resumen</span></button>
-        ${hasVideos ? `<button type="button" class="mh-btn mh-btn-secondary" onclick="document.getElementById('mp-videos')?.scrollIntoView({behavior:'smooth'})">${svgPlay}<span>Ver clases</span></button>` : ''}
+        <button type="button" class="mh-btn mh-btn-primary" onclick="openModalResumen('${safeName}', 'Ciencia Política')">Pedir resumen →</button>
+        ${hasVideos ? `<button type="button" class="mh-btn mh-btn-secondary" onclick="document.getElementById('mp-videos')?.scrollIntoView({behavior:'smooth'})">Ver clases →</button>` : ''}
       </div>
     `;
   }

@@ -274,9 +274,9 @@ iframe {
 }
 
 /* --------------------------------------------------------------------------
-   6B. UNIFIED EDITORIAL MATERIA HEADER (CP, Comu & RT)
-   Cohesive dark career-tinted surface, strict single-rail alignment, zero
-   neon color clashes, structured key/value metadata, symmetrical action bar.
+   6B. OPCIÓN B · AFICHE URBANA (Encabezado y ficha de materias · CP, Comu, RT)
+   Tinta plana mate por carrera (sin gradientes ni brillos), Bebas Neue,
+   filetes rectos de 1 px, botones en 2 px y cero estética SaaS/vibe-code.
    -------------------------------------------------------------------------- */
 #career-cp .mp-hero,
 #career-comu .comu-mp-hero,
@@ -293,19 +293,15 @@ iframe {
   position: relative;
   overflow: hidden;
   border-left: none !important;
-  padding: 68px 24px 32px !important;
-  color: #f6f7f6;
+  border-bottom: 2px solid #161412 !important;
+  padding: 68px 24px 28px !important;
+  color: #F7F3E8;
   isolation: isolate;
 }
 
+/* Tinta plana mate — cero gradientes, cero glows */
 #career-cp .mp-hero {
-  background: linear-gradient(155deg, #0d1f14 0%, #11291a 38%, #163421 72%, #1b3f28 100%) !important;
-  border-bottom: 3px solid #2b8a44;
-}
-
-#career-cp .mp-hero::before {
-  background: radial-gradient(ellipse 65% 80% at 92% 10%, rgba(74, 222, 128, 0.14) 0%, rgba(74, 222, 128, 0.04) 48%, transparent 76%) !important;
-  pointer-events: none;
+  background: #185E29 !important;
 }
 
 #career-comu .comu-mp-hero,
@@ -313,17 +309,7 @@ iframe {
 #career-comu .comu-mp-hero.verde,
 #career-comu .comu-mp-hero.cyan,
 #career-comu .comu-mp-hero.magenta {
-  background: linear-gradient(155deg, #1d100a 0%, #2a170e 38%, #371e12 72%, #432416 100%) !important;
-  border-bottom: 3px solid #e85c1a;
-}
-
-#career-comu .comu-mp-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 65% 80% at 92% 10%, rgba(245, 130, 59, 0.18) 0%, rgba(245, 130, 59, 0.05) 48%, transparent 76%);
-  pointer-events: none;
-  z-index: 0;
+  background: #B84212 !important;
 }
 
 #career-rt .rt-mp-hero,
@@ -332,17 +318,14 @@ iframe {
 #career-rt .rt-mp-hero.rojo,
 #career-rt .rt-mp-hero.azul,
 #career-rt .rt-mp-hero.celeste {
-  background: linear-gradient(155deg, #1c0c0f 0%, #2a1216 38%, #38171c 72%, #441c23 100%) !important;
-  border-bottom: 3px solid #b83238;
+  background: #7D1B20 !important;
 }
 
+#career-cp .mp-hero::before,
+#career-comu .comu-mp-hero::before,
 #career-rt .rt-mp-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 65% 80% at 92% 10%, rgba(224, 109, 117, 0.16) 0%, rgba(224, 109, 117, 0.04) 48%, transparent 76%);
-  pointer-events: none;
-  z-index: 0;
+  display: none !important;
+  content: none !important;
 }
 
 #career-cp .mp-hero-inner,
@@ -358,14 +341,16 @@ iframe {
   text-align: left;
 }
 
-/* Row 1: Top bar (flush left back link + subtle right category tag) */
+/* Fila 1: Filete superior tipográfico (sin cajas ni pills con puntito) */
 .mh-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px 16px;
+  gap: 8px 16px;
+  padding-bottom: 12px;
   margin-bottom: 18px;
+  border-bottom: 1px solid rgba(247, 243, 232, 0.34);
 }
 
 #career-cp .mh-back,
@@ -374,126 +359,116 @@ iframe {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 0 !important;
+  padding: 2px 0 !important;
   margin: 0 !important;
   background: transparent !important;
   border: none !important;
-  border-radius: 6px !important;
+  border-radius: 2px !important;
   font-family: 'Barlow', sans-serif !important;
-  font-size: 0.85rem !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.02em !important;
-  text-transform: none !important;
-  color: rgba(255, 255, 255, 0.72) !important;
+  font-size: 0.76rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  color: #F7F3E8 !important;
   cursor: pointer;
   white-space: nowrap;
-  transition: color 0.18s ease, transform 0.18s var(--dp-ease);
+  transition: opacity 0.16s ease, transform 0.16s var(--dp-ease);
 }
 
 #career-cp .mh-back:hover,
 #career-comu .mh-back:hover,
 #career-rt .mh-back:hover {
-  color: #ffffff !important;
+  opacity: 0.82;
   background: transparent !important;
   transform: translateX(-2px);
 }
 
 .mh-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 4px 11px;
-  border-radius: 999px;
+  display: inline-block;
+  padding: 0;
+  border: none;
+  background: transparent;
   font-family: 'Barlow', sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.88);
-  background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  line-height: 1.3;
+  color: rgba(247, 243, 232, 0.84);
+  line-height: 1.2;
   white-space: nowrap;
 }
 
-.mh-tag::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #6ee89a;
-  flex-shrink: 0;
-}
-
-.mh-tag-naranja::before { background: #ff8c4a; }
-.mh-tag-cyan::before,
-.mh-tag-azul::before,
-.mh-tag-celeste::before { background: #56ccf2; }
-.mh-tag-magenta::before { background: #f472b6; }
-.mh-tag-rojo::before { background: #f2848a; }
-
-/* Row 2: Subject Title (consistent editorial typography across all 3 careers) */
+/* Fila 2: Título display en Bebas Neue (identidad de portada Urbana) */
 #career-cp .mh-title,
 #career-comu .mh-title,
 #career-rt .mh-title {
-  font-family: 'Barlow', sans-serif !important;
-  font-weight: 800 !important;
-  font-size: clamp(1.75rem, 4.6vw, 2.75rem) !important;
-  line-height: 1.1 !important;
-  letter-spacing: -0.02em !important;
-  color: #ffffff !important;
+  font-family: 'Bebas Neue', sans-serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(2.9rem, 11.5vw, 4.6rem) !important;
+  line-height: 0.92 !important;
+  letter-spacing: 0.015em !important;
+  color: #F7F3E8 !important;
   margin: 0 0 18px 0 !important;
   text-shadow: none !important;
-  text-transform: none !important;
+  text-transform: uppercase !important;
 }
 
-/* Row 3: Structured Metadata Grid (clean alignment, zero emoji clutter) */
+/* Fila 3: Grilla arquitectónica con filetes superior, inferior y divisor vertical */
 #career-cp .mh-meta-grid,
 #career-comu .mh-meta-grid,
 #career-rt .mh-meta-grid {
   display: grid !important;
-  grid-template-columns: repeat(auto-fit, minmax(170px, max-content));
-  gap: 12px 28px !important;
-  margin: 0 !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 !important;
+  margin: 0 0 18px 0 !important;
   padding: 0 !important;
+  border-top: 1px solid rgba(247, 243, 232, 0.34);
+  border-bottom: 1px solid rgba(247, 243, 232, 0.34);
   opacity: 1 !important;
-  align-items: start;
+  align-items: stretch;
 }
 
 .mh-meta-item {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  justify-content: center;
+  gap: 2px;
+  padding: 10px 14px 10px 0;
   min-width: 0;
+}
+
+.mh-meta-item + .mh-meta-item {
+  padding: 10px 0 10px 16px;
+  border-left: 1px solid rgba(247, 243, 232, 0.34);
 }
 
 .mh-meta-label {
   font-family: 'Barlow', sans-serif;
-  font-size: 0.7rem;
+  font-size: 0.66rem;
   font-weight: 700;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.54);
+  color: rgba(247, 243, 232, 0.68);
   line-height: 1.2;
 }
 
 .mh-meta-value {
   font-family: 'Barlow', sans-serif;
-  font-size: 0.96rem;
+  font-size: 0.92rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.94);
-  line-height: 1.35;
+  color: #F7F3E8;
+  line-height: 1.3;
   font-variant-numeric: tabular-nums;
 }
 
-/* Row 4: Symmetrical Action Bar (same height, clean contrast, harmonious palette) */
+/* Fila 4: Botones rectos de afiche (2 px, alto contraste, sin íconos genéricos) */
 .mh-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 20px;
-  padding-top: 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.13);
+  margin: 0;
+  padding: 0;
+  border: none;
   align-items: stretch;
 }
 
@@ -501,67 +476,85 @@ iframe {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
   min-height: 44px;
-  padding: 10px 18px;
-  border-radius: 10px;
+  padding: 11px 20px;
+  border-radius: 2px;
   font-family: 'Barlow', sans-serif;
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
-  border: 1px solid transparent;
-  transition: transform 0.2s var(--dp-ease), background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.2s var(--dp-ease);
+  border: 1.5px solid transparent;
+  transition: transform 0.16s var(--dp-ease), background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
 }
 
 .mh-btn:hover {
   transform: translateY(-1px);
 }
 
-.mh-ico {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-}
-
 .mh-btn-primary {
-  background: #ffffff;
-  color: #132118;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+  background: #F7F3E8;
+  color: #161412;
+  border-color: #F7F3E8;
+  box-shadow: none;
 }
-
-#career-comu .mh-btn-primary { color: #24130b; }
-#career-rt .mh-btn-primary   { color: #240e12; }
 
 .mh-btn-primary:hover {
-  background: #f2f4f2;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+  background: #FFFFFF;
+  border-color: #FFFFFF;
 }
 
 .mh-btn-secondary {
-  background: rgba(255, 255, 255, 0.09);
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.24);
+  background: transparent;
+  color: #F7F3E8;
+  border-color: rgba(247, 243, 232, 0.72);
 }
 
 .mh-btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.38);
+  background: rgba(247, 243, 232, 0.12);
+  border-color: #F7F3E8;
+}
+
+/* Continuidad editorial del cuerpo de la materia (papel cálido + filetes rectos) */
+#view-materia,
+#comu-materia-view,
+#rt-materia-view {
+  background: #F5F2EB;
+}
+
+#career-cp .mp-ficha,
+#career-rt .rt-mp-ficha,
+.comu-oferta-box {
+  background: #FFFFFF !important;
+  border: 1.5px solid #161412 !important;
+  border-left: 1.5px solid #161412 !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+
+#career-cp .mp-ficha h3,
+#career-rt .rt-mp-ficha h3,
+#career-comu .comu-mp-sec-title,
+#career-rt .rt-mp-sec-title {
+  font-family: 'Bebas Neue', sans-serif !important;
+  letter-spacing: 0.04em !important;
+  color: #161412 !important;
+}
+
+#career-comu .comu-mp-sec-title {
+  border-left: none !important;
+  padding-left: 0 !important;
+  font-size: 1.75rem !important;
 }
 
 @media (max-width: 540px) {
   #career-cp .mp-hero,
   #career-comu .comu-mp-hero,
   #career-rt .rt-mp-hero {
-    padding: 66px 18px 26px !important;
-  }
-  #career-cp .mh-meta-grid,
-  #career-comu .mh-meta-grid,
-  #career-rt .mh-meta-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px 16px !important;
+    padding: 66px 18px 24px !important;
   }
   .mh-actions.mh-actions-2 {
     display: grid;
@@ -580,8 +573,8 @@ iframe {
     grid-column: 1 / -1;
   }
   .mh-btn {
-    padding: 10px 12px;
-    font-size: 0.87rem;
+    padding: 11px 10px;
+    font-size: 0.8rem;
   }
 }
 
