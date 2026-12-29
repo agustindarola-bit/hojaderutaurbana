@@ -74,13 +74,9 @@ html[data-career="rt"],
 
 /* --------------------------------------------------------------------------
    2. ZERO SIDEWAYS SCROLL (#12)
+   Note: Never set overflow-x on html when body has overflow-x, otherwise
+   body becomes a scroll container and breaks position: sticky on <nav>.
    -------------------------------------------------------------------------- */
-html,
-body {
-  overflow-x: clip;
-  max-width: 100%;
-}
-
 img,
 svg,
 iframe {
