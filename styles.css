@@ -23,7 +23,7 @@ html[data-career="rt"]   ::-webkit-scrollbar-thumb { background:#a03030; }
 
 /* ── FOCUS VISIBLE (accesibilidad) ── */
 /* Reemplaza outline:none con un ring visible solo con teclado */
-*:focus { outline:none; }
+*:focus:not(:focus-visible) { outline:none; }
 *:focus-visible {
   outline:2px solid var(--verde);
   outline-offset:2px;
@@ -701,7 +701,7 @@ footer p { color: rgba(255,255,255,.28); font-size: .8rem; line-height: 1.7; }
 #career-cp .hero{
     position:relative; overflow:hidden; background:#0d0d0d;
     padding:100px 24px 80px; min-height:100vh;
-    min-height:calc(100vh - 102px);
+    min-height:calc(100vh - 102px); min-height:calc(100svh - 102px);
     display:flex; align-items:center; justify-content:center;
   }
 #career-cp .hero-blob{ position:absolute; border-radius:50%; filter:blur(80px); opacity:.55; animation:blobFloat 9s ease-in-out infinite; }
@@ -1354,7 +1354,7 @@ footer p { color: rgba(255,255,255,.28); font-size: .8rem; line-height: 1.7; }
 
   
 /* ══════════ MATERIA PAGE ══════════ */
-#view-materia { background: var(--gris); min-height: 100vh; }
+#view-materia { background: var(--gris); min-height: 100vh; min-height: 100svh; }
 
   
 #career-cp .mp-hero{
@@ -2621,7 +2621,7 @@ html[data-career="rt"] { --scroll-color: var(--rt-bordo); }
     gap:0;
     box-shadow:0 12px 40px rgba(0,0,0,.15);
     border-bottom:3px solid var(--verde);
-      max-height: calc(100vh - 102px);
+      max-height: calc(100vh - 102px); max-height: calc(100dvh - 102px);
       overflow-y: auto;
     z-index:899;
     animation:slideDown .25s ease;
@@ -3622,8 +3622,9 @@ body.mobile-nav-open {
   top: 0;
   right: -440px;
   width: 420px;
-  max-width: 100vw;
+  max-width: 100%;
   height: 100vh;
+  height: 100dvh;
   background: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
@@ -4771,8 +4772,8 @@ body.mobile-nav-open {
 }
 @media (max-width: 600px) {
   .agenda-modal-box {
-    max-height: 100vh;
-    height: 100vh;
+    max-height: 100dvh;
+    height: 100dvh;
     border-radius: 0;
   }
 }

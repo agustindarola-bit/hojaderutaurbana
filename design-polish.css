@@ -1,0 +1,475 @@
+/* ==========================================================================
+   DESIGN POLISH LAYER — Hoja de Ruta FSOC UBA (Urbana! Sociales)
+   Covers:
+   - #1 Fewer alignment lines (consistent rails, aligned header/card rhythm)
+   - #3 Smooth 60fps GPU-friendly transitions
+   - #4 & #10 Hue-tinted neutrals & unified per-career design tokens
+   - #5 Buttons on one line (white-space: nowrap + clean mobile sizing)
+   - #6 Eased multi-stop gradients & smooth hero edge mask
+   - #7 Tabular numerals on schedules, counters & progress metrics
+   - #8 Group fade isolation (isolation: isolate)
+   - #11 Accessible keyboard focus rings (:focus-visible)
+   - #12 Zero horizontal overflow
+   - #13 No thin small text (regular weight + legible minimums)
+   - #15 Full screens in svh / dvh
+   - #16 Hue-tinted elevation shadows by career
+   - #17 Hanging punctuation on quotes
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. HUE-TINTED DESIGN TOKENS (#4 & #10)
+   -------------------------------------------------------------------------- */
+:root,
+html[data-career="cp"] {
+  --dp-hue-ink: #131f17;
+  --dp-hue-muted: #4a5b4f;
+  --dp-hue-surface: #f4f7f5;
+  --dp-hue-surface-alt: #ebf1ed;
+  --dp-hue-border: #d5e0d8;
+  --dp-focus: #1a7a2e;
+  --dp-focus-dark: #7ee8a3;
+  --dp-shadow-rgb: 14, 42, 22;
+  --dp-shadow-sm: 0 1px 2px rgba(var(--dp-shadow-rgb), 0.06), 0 4px 12px rgba(var(--dp-shadow-rgb), 0.06);
+  --dp-shadow-md: 0 2px 6px rgba(var(--dp-shadow-rgb), 0.07), 0 10px 26px rgba(var(--dp-shadow-rgb), 0.11);
+  --dp-shadow-lg: 0 8px 24px rgba(var(--dp-shadow-rgb), 0.12), 0 20px 48px rgba(var(--dp-shadow-rgb), 0.18);
+  --dp-shadow-cta: 0 4px 14px rgba(var(--dp-shadow-rgb), 0.28), 0 1px 3px rgba(var(--dp-shadow-rgb), 0.16);
+  --dp-shadow-cta-hover: 0 8px 22px rgba(var(--dp-shadow-rgb), 0.36), 0 2px 6px rgba(var(--dp-shadow-rgb), 0.2);
+  --dp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --gris: var(--dp-hue-surface);
+  --negro: var(--dp-hue-ink);
+}
+
+html[data-career="comu"],
+#career-comu {
+  --dp-hue-ink: #211510;
+  --dp-hue-muted: #614d43;
+  --dp-hue-surface: #faf5f2;
+  --dp-hue-surface-alt: #f3eae4;
+  --dp-hue-border: #e7d8ce;
+  --dp-focus: #c94d0c;
+  --dp-focus-dark: #ffb27a;
+  --dp-shadow-rgb: 74, 28, 6;
+  --gris: var(--dp-hue-surface);
+  --negro: var(--dp-hue-ink);
+}
+
+html[data-career="rt"],
+#career-rt {
+  --dp-hue-ink: #201315;
+  --dp-hue-muted: #5d474a;
+  --dp-hue-surface: #f9f5f5;
+  --dp-hue-surface-alt: #f2e9ea;
+  --dp-hue-border: #e5d6d8;
+  --dp-focus: #9b2226;
+  --dp-focus-dark: #f29ca0;
+  --dp-shadow-rgb: 62, 14, 18;
+  --rt-dark: var(--dp-hue-ink);
+  --rt-mid: var(--dp-hue-muted);
+  --rt-light: var(--dp-hue-surface);
+  --rt-shadow: var(--dp-shadow-md);
+  --gris: var(--dp-hue-surface);
+  --negro: var(--dp-hue-ink);
+}
+
+/* --------------------------------------------------------------------------
+   2. ZERO SIDEWAYS SCROLL (#12)
+   -------------------------------------------------------------------------- */
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+img,
+svg,
+iframe {
+  max-width: 100%;
+}
+
+.schedule-sidebar {
+  max-width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   3. FULL SCREENS IN SVH / DVH (#15)
+   -------------------------------------------------------------------------- */
+#career-cp .hero,
+.premium-hero,
+.guia-body,
+#view-materia {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.hero,
+.comu-hero,
+.rt-hero {
+  min-height: calc(100vh - 56px) !important;
+  min-height: calc(100svh - 56px) !important;
+}
+
+@media (max-width: 820px) {
+  .hero,
+  .comu-hero,
+  .rt-hero {
+    min-height: auto !important;
+  }
+}
+
+.modal-overlay,
+.comu-modal-overlay,
+.rt-modal-overlay {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.agenda-modal-box {
+  max-height: 100dvh;
+}
+
+/* --------------------------------------------------------------------------
+   4. KEEP THE FOCUS RING (#11)
+   -------------------------------------------------------------------------- */
+*:focus:not(:focus-visible) {
+  outline: none;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible,
+.career-option:focus-visible,
+.faq-question-btn:focus-visible,
+#career-cp .search-input:focus-visible,
+#career-cp .ori-search-input:focus-visible,
+#career-comu .comu-search-input:focus-visible,
+.rt-search-input:focus-visible,
+#guia-search-input:focus-visible,
+.faq-search-input:focus-visible,
+.faq-hub-search-input:focus-visible,
+.planif-search-input:focus-visible,
+.guia-field textarea:focus-visible,
+.guia-field input:focus-visible,
+.guia-field select:focus-visible {
+  outline: 2.5px solid var(--dp-focus) !important;
+  outline-offset: 2px !important;
+}
+
+.hero :where(a, button):focus-visible,
+.comu-hero :where(a, button):focus-visible,
+.rt-hero :where(a, button):focus-visible,
+.guia-hero :where(a, button, input):focus-visible,
+.calc-modal-header :where(button, a):focus-visible,
+.planif-modal-header :where(button, a):focus-visible {
+  outline: 2.5px solid var(--dp-focus-dark) !important;
+  outline-offset: 3px !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. TINTED SHADOWS, SMOOTH 60FPS TRANSITIONS & ISOLATION (#16, #3, #8)
+   -------------------------------------------------------------------------- */
+.materia-card,
+.rt-materia-card,
+.consejo-card,
+.comu-consejo-card,
+.rt-consejo-card,
+.ori-card,
+.orientado-card,
+.link-card,
+.comu-link-card,
+.rt-link-card,
+.beneficio-card,
+.comision-row-card,
+.mp-video-card,
+.roadmap-card,
+.guia-contact-card,
+.faq-highlight-card,
+.rt-tec-ori-card {
+  isolation: isolate;
+  box-shadow: var(--dp-shadow-sm);
+  border-color: var(--dp-hue-border);
+  transition-property: transform, box-shadow, border-color, background-color, opacity;
+  transition-duration: 0.22s;
+  transition-timing-function: var(--dp-ease);
+}
+
+.materia-card:hover,
+.rt-materia-card:hover,
+.ori-card:hover,
+.orientado-card:hover,
+.link-card:hover,
+.comu-link-card:hover,
+.rt-link-card:hover,
+.beneficio-card:hover,
+.mp-video-card:hover,
+.faq-highlight-card:hover {
+  box-shadow: var(--dp-shadow-md);
+}
+
+.hero-cta,
+#career-comu .hero-cta,
+.rt-hero-cta,
+.btn-calculadora,
+.comu-btn-calculadora,
+.btn-planificador,
+.btn-download-pdf,
+.nav-auth-button,
+.auth-submit,
+.beneficios-cta,
+.guia-back-link {
+  isolation: isolate;
+  box-shadow: var(--dp-shadow-cta) !important;
+  transition: transform 0.22s var(--dp-ease), box-shadow 0.22s var(--dp-ease), background-color 0.2s ease, opacity 0.2s ease !important;
+}
+
+.hero-cta:hover,
+#career-comu .hero-cta:hover,
+.rt-hero-cta:hover,
+.btn-calculadora:hover,
+.comu-btn-calculadora:hover,
+.btn-planificador:hover,
+.btn-download-pdf:hover,
+.nav-auth-button:hover,
+.auth-submit:hover,
+.beneficios-cta:hover,
+.guia-back-link:hover {
+  box-shadow: var(--dp-shadow-cta-hover) !important;
+}
+
+.calc-modal-box,
+.planif-modal-box,
+.modal-box,
+.comu-modal-box,
+.rt-modal-box,
+.ux-confirm {
+  isolation: isolate;
+  box-shadow: var(--dp-shadow-lg);
+}
+
+.hero,
+.comu-hero,
+.rt-hero,
+.guia-hero {
+  isolation: isolate;
+}
+
+/* --------------------------------------------------------------------------
+   6. EASED MULTI-STOP GRADIENTS (#6)
+   -------------------------------------------------------------------------- */
+.hero,
+.comu-hero,
+.rt-hero {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 88%,
+    rgba(0, 0, 0, 0.82) 92%,
+    rgba(0, 0, 0, 0.42) 95.5%,
+    rgba(0, 0, 0, 0.1) 98.2%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 88%,
+    rgba(0, 0, 0, 0.82) 92%,
+    rgba(0, 0, 0, 0.42) 95.5%,
+    rgba(0, 0, 0, 0.1) 98.2%,
+    transparent 100%
+  );
+}
+
+#career-cp .mp-hero::before {
+  background: linear-gradient(135deg, #1d8633 0%, #19742c 28%, #156224 58%, #11521e 82%, #0e461a 100%);
+}
+
+#career-comu .comu-mp-hero,
+#career-comu .comu-mp-hero.naranja {
+  background: linear-gradient(135deg, #eb621f 0%, #d45215 28%, #b8420c 58%, #9d3505 82%, #862b00 100%);
+}
+
+#career-comu .comu-mp-hero.verde,
+#career-rt .rt-mp-hero.verde {
+  background: linear-gradient(135deg, #1d8633 0%, #18722b 30%, #146023 62%, #0f4d1e 100%);
+}
+
+#career-comu .comu-mp-hero.cyan {
+  background: linear-gradient(135deg, #007fb3 0%, #006c99 30%, #00587d 62%, #004463 85%, #003b57 100%);
+}
+
+#career-comu .comu-mp-hero.magenta {
+  background: linear-gradient(135deg, #c91c61 0%, #b11754 30%, #941346 62%, #79103a 85%, #660d31 100%);
+}
+
+#career-rt .rt-mp-hero,
+.rt-intermedio-banner {
+  background: linear-gradient(135deg, #941e1e 0%, #831919 28%, #6f1414 58%, #5b1010 82%, #4a0c0c 100%);
+}
+
+.calc-modal-header,
+.planif-modal-header {
+  background: linear-gradient(135deg, #0d2113 0%, #102a18 32%, #13311d 64%, #173722 86%, #1a3b25 100%);
+}
+
+.calc-comu-header {
+  background: linear-gradient(135deg, #2d1205 0%, #3d1807 32%, #501f09 64%, #61240a 86%, #6e280b 100%);
+}
+
+.calc-rt-header {
+  background: linear-gradient(135deg, #1e0809 0%, #2d0b0d 32%, #3d0f11 64%, #4b1214 86%, #561517 100%);
+}
+
+.nav-auth-button,
+.nav-auth-mobile button,
+.auth-submit,
+.beneficios-cta,
+.registro-banner {
+  background: linear-gradient(135deg, #176c29 0%, #1c7f31 32%, #24923b 68%, #2fa547 100%);
+}
+
+/* --------------------------------------------------------------------------
+   7. BUTTONS ON ONE LINE & FEWER ALIGNMENT LINES (#5 & #1)
+   -------------------------------------------------------------------------- */
+.hero-cta,
+.rt-hero-cta,
+.premium-hero-cta,
+.nav-auth-button,
+.career-pill,
+.career-option,
+.mp-nav-btn,
+.comu-mp-nav-btn,
+.rt-mp-nav-btn,
+.modal-tab,
+.btn-calculadora,
+.comu-btn-calculadora,
+.btn-planificador,
+.btn-download-pdf,
+.com-btn-action,
+.agenda-widget-btn-pdf,
+.agenda-widget-btn-side,
+.agenda-widget-btn-siu,
+.tl-chip,
+.mp-chip,
+.rt-opt-chip,
+.auth-submit,
+.registro-banner-cta,
+.beneficios-cta,
+.guia-back-link,
+.guia-print-btn,
+.guia-tool-btn,
+.guia-filter-btn {
+  white-space: nowrap;
+}
+
+/* Cleaner alignment rails in Guia header & mobile banner (#1) */
+.guia-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+@media (max-width: 600px) {
+  .guia-nav-inner {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+  .guia-nav-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .guia-back-link,
+  .guia-print-btn {
+    flex: 1 1 0;
+    justify-content: center;
+    text-align: center;
+    padding: 9px 12px;
+    font-size: 0.84rem;
+  }
+  .registro-banner {
+    gap: 10px;
+    padding: 10px 14px;
+  }
+  .registro-banner-text {
+    font-size: 0.86rem;
+    line-height: 1.35;
+  }
+}
+
+.beneficio-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   8. NO THIN SMALL TEXT & LEGIBLE MINIMUMS (#13)
+   -------------------------------------------------------------------------- */
+.hero-copy,
+.rt-hero-copy,
+#career-comu .hero-copy {
+  font-weight: 400 !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+.com-badge-tipo {
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.com-aula,
+#nav-schedule-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.schedule-hour-col-header,
+.schedule-hour-tick {
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.cal-block-materia {
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.cal-block-com,
+.cal-block-time {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* --------------------------------------------------------------------------
+   9. TABULAR NUMERALS FOR SCHEDULES, STATS & COUNTERS (#7 adaptation)
+   -------------------------------------------------------------------------- */
+.calc-stat-num,
+.rt-stat,
+.comu-stat,
+.stat,
+.hero-col-stats,
+.schedule-hours-col,
+.schedule-hour-tick,
+.schedule-cal-block,
+.cal-block-time,
+.sel-item-time,
+.agenda-item-time,
+.roadmap-hours,
+.agenda-widget-badge,
+.corr-badge,
+.comu-corr-badge,
+#nav-schedule-badge,
+.guia-status-bar {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   10. HANGING PUNCTUATION FOR QUOTES (#17)
+   -------------------------------------------------------------------------- */
+blockquote,
+q,
+.quote,
+.cita {
+  hanging-punctuation: first last;
+}

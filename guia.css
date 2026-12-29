@@ -27,6 +27,7 @@ html[data-career="rt"],
   color: #161a17;
   font-family: 'Barlow', sans-serif;
   min-height: 100vh;
+  min-height: 100svh;
   padding-top: 46px;
   overflow-x: clip;
 }
