@@ -479,11 +479,11 @@ iframe {
   min-height: 44px;
   padding: 11px 20px;
   border-radius: 2px;
-  font-family: 'Barlow', sans-serif;
-  font-size: 0.84rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: 'Barlow', sans-serif !important;
+  font-size: 0.84rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
