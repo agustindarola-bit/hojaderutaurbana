@@ -1076,19 +1076,32 @@ function renderComuMateria(m) {
       '</div>';
     }
 
+  var safeComuName = m.nombre.replace(/'/g, "\\'");
+  var svgDoc = '<svg class="mh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>';
+  var svgFolder = '<svg class="mh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>';
+  var svgPlay = '<svg class="mh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>';
+  var comuActions = [];
+  comuActions.push('<button type="button" class="mh-btn mh-btn-primary" onclick="openModalResumen(\'' + safeComuName + '\', \'Comunicación\')">' + svgDoc + '<span>Pedir resumen</span></button>');
+  if (m.carpetaDrive) {
+    comuActions.push('<a class="mh-btn mh-btn-secondary" href="' + m.carpetaDrive + '" target="_blank" rel="noopener">' + svgFolder + '<span>Ver programas</span></a>');
+  }
+  if (m.videos && m.videos.length) {
+    comuActions.push('<button type="button" class="mh-btn mh-btn-secondary" onclick="document.getElementById(\'mp-videos\')?.scrollIntoView({behavior:\'smooth\'})">' + svgPlay + '<span>Ver clases</span></button>');
+  }
+
   document.getElementById('comu-materia-view').innerHTML =
-    '<div class="comu-mp-hero ' + m.color + '">'
+    '<div class="comu-mp-hero ' + (m.color || 'naranja') + '" data-area-color="' + (m.color || 'naranja') + '">'
     + '<div class="comu-mp-inner">'
-    + '<button class="comu-mp-back" onclick="goComuHome()">← Volver a todas las materias</button>'
-    + '<div class="comu-mp-title">' + m.nombre + '</div>'
-    + '<div class="comu-mp-meta">'
-    + '<span>👥 ' + m.catedras + '</span>'
-    + (m.carpetaDrive ? '<a class="mc-prog-link" style="margin-left:8px" href="' + m.carpetaDrive + '" target="_blank" rel="noopener">📄 Ver programas</a>' : '')
-    + '<span>⏱ ' + m.horas + '</span>'
-    + '<span>📌 ' + m.area + '</span>'
-    + "<button class=\"mc-prog-link resumen\" onclick=\"openModalResumen('" + m.nombre.replace(/'/g, "\\'") + "', 'Comunicación')\" style=\"margin-left:8px; cursor:pointer;\">📄 Pedir resumen</button>"
-      + (m.videos && m.videos.length ? "<button class=\"mc-prog-link resumen mp-chip-videos\" onclick=\"document.getElementById('mp-videos')?.scrollIntoView({behavior:'smooth'})\" style=\"margin-left:8px; cursor:pointer;\">🎬 Ver clases</button>" : "")
+    + '<div class="mh-top">'
+    + '<button type="button" class="comu-mp-back mh-back" onclick="goComuHome()">← Todas las materias</button>'
+    + (m.area ? '<span class="mh-tag mh-tag-' + (m.color || 'naranja') + '">' + m.area + '</span>' : '')
     + '</div>'
+    + '<h1 class="comu-mp-title mh-title">' + m.nombre + '</h1>'
+    + '<div class="comu-mp-meta mh-meta-grid">'
+    + (m.catedras ? '<div class="mh-meta-item"><span class="mh-meta-label">Cátedras</span><span class="mh-meta-value">' + m.catedras + '</span></div>' : '')
+    + (m.horas ? '<div class="mh-meta-item"><span class="mh-meta-label">Carga horaria</span><span class="mh-meta-value">' + m.horas + '</span></div>' : '')
+    + '</div>'
+    + '<div class="mh-actions mh-actions-' + comuActions.length + '">' + comuActions.join('') + '</div>'
     + '</div></div>'
     + '<div class="comu-mp-body">' + secsHtml + videosHtml 
     + '<div id="comu-comisiones-section" class="mp-section mp-comisiones"><h2>🕒 Horarios y Comisiones <small style=\'font-size:0.7em;font-weight:500;color:#999;font-family:Barlow,sans-serif\'>(2C 2026)</small></h2><div class="skeleton-comisiones"><div class="skeleton-row"></div><div class="skeleton-row"></div><div class="skeleton-row"></div></div></div>'

@@ -985,31 +985,39 @@ function buildGrid() {
 //  RENDER MATERIA
 // ══════════════════
 function renderMateria(m) {
-  // hero color
   const heroEl = document.getElementById('mp-hero');
-  const colorMap = {
-    verde:   'linear-gradient(135deg, #1a7a2e 0%, #0f4d1e 100%)',
-    naranja: 'linear-gradient(135deg, #e85c1a 0%, #8a2c00 100%)',
-    magenta: 'linear-gradient(135deg, #c2185b 0%, #6a0f34 100%)',
-    cyan:    'linear-gradient(135deg, #0077a8 0%, #003f5e 100%)'
-  };
-  heroEl.style.setProperty('--hero-grad', colorMap[m.color] || colorMap.verde);
-  // force style via pseudo
-  heroEl.style.background = colorMap[m.color] || colorMap.verde;
+  heroEl.style.removeProperty('--hero-grad');
+  heroEl.style.removeProperty('background');
+  heroEl.setAttribute('data-area-color', m.color || 'verde');
 
   // SEO dinámico: meta tags + schema.org
   updatePageSEO(m, 'cp');
 
-  document.getElementById('mp-titulo').textContent = m.nombre;
+  const safeName = m.nombre.replace(/'/g, "\\'");
+  const svgDoc = '<svg class="mh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>';
+  const svgPlay = '<svg class="mh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>';
+  const hasVideos = !!(m.videos && m.videos.length);
+  const actionsCount = 1 + (hasVideos ? 1 : 0);
 
-  const metaBar = document.getElementById('mp-meta-bar');
-  metaBar.innerHTML = `
-    <span class="mp-chip naranja">${m.alias}</span>
-    <span class="mp-chip">⏱ ${m.horas}</span>
-    <span class="mp-chip">📚 Cátedras: ${m.catedras}</span>
-    <button class="mp-chip resumen" onclick="openModalResumen('${m.nombre.replace(/'/g, "\\'")}', 'Ciencia Política')">📄 Pedir resumen</button>
-    ${m.videos && m.videos.length ? `<button class="mp-chip resumen mp-chip-videos" onclick="document.getElementById('mp-videos')?.scrollIntoView({behavior:'smooth'})">📺 Ver clases</button>` : ''}
-  `;
+  const inner = heroEl.querySelector('.mp-hero-inner');
+  if (inner) {
+    inner.innerHTML = `
+      <div class="mh-top">
+        <button class="mp-back mh-back" type="button" onclick="goHome()">← Todas las materias</button>
+        ${m.alias ? `<span class="mh-tag mh-tag-${m.color || 'verde'}">${m.alias}</span>` : ''}
+      </div>
+      <h1 class="mp-titulo mh-title" id="mp-titulo"></h1>
+      <div class="mp-meta-bar mh-meta-grid" id="mp-meta-bar">
+        ${m.catedras ? `<div class="mh-meta-item"><span class="mh-meta-label">Cátedras</span><span class="mh-meta-value">${m.catedras}</span></div>` : ''}
+        ${m.horas ? `<div class="mh-meta-item"><span class="mh-meta-label">Carga horaria</span><span class="mh-meta-value">${m.horas}</span></div>` : ''}
+      </div>
+      <div class="mh-actions mh-actions-${actionsCount}">
+        <button type="button" class="mh-btn mh-btn-primary" onclick="openModalResumen('${safeName}', 'Ciencia Política')">${svgDoc}<span>Pedir resumen</span></button>
+        ${hasVideos ? `<button type="button" class="mh-btn mh-btn-secondary" onclick="document.getElementById('mp-videos')?.scrollIntoView({behavior:'smooth'})">${svgPlay}<span>Ver clases</span></button>` : ''}
+      </div>
+    `;
+  }
+  document.getElementById('mp-titulo').textContent = m.nombre;
 
   const ficha = document.getElementById('mp-ficha');
   ficha.innerHTML = `

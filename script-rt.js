@@ -695,18 +695,27 @@ function renderRtMateria(m) {
   const prev = idx > 0 ? fullSubjects[idx - 1] : null;
   const next = idx >= 0 && idx < fullSubjects.length - 1 ? fullSubjects[idx + 1] : null;
 
+  const svgFolder = '<svg class="mh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>';
+  const rtTagParts = [`Cód. ${m.id}`];
+  if (nivelStr) rtTagParts.push(nivelStr);
+  const rtHasDrive = !!m.carpetaDrive;
+
   view.innerHTML = `
-    <div class="rt-mp-hero ${m.color || 'rojo'}">
+    <div class="rt-mp-hero ${m.color || 'rojo'}" data-area-color="${m.color || 'rojo'}">
       <div class="rt-mp-inner">
-        <button class="rt-mp-back" type="button" onclick="window.goRTHome()">← Volver a todas las materias</button>
-        <div class="rt-mp-title">${m.nombre}</div>
-        <div class="rt-mp-meta">
-          <span class="rt-mp-chip">Cód. ${m.id}</span>
-          ${nivelStr ? `<span class="rt-mp-chip">📌 ${nivelStr}</span>` : ''}
-          ${RT_IDS_ANALISTA.has(m.id) ? `<span class="rt-mp-chip">🏅 Título intermedio</span>` : ''}
-          ${m.catedras ? `<span class="rt-mp-chip">👥 ${m.catedras}</span>` : ''}
-          ${m.carpetaDrive ? `<a class="rt-mp-drive-link" href="${m.carpetaDrive}" target="_blank" rel="noopener" onclick="return window.openRtDriveWithNotice(event, '${m.carpetaDrive}', '${m.nombre.replace(/'/g, "\\'")}')">📂 Bibliografía</a>` : ''}
+        <div class="mh-top">
+          <button class="rt-mp-back mh-back" type="button" onclick="window.goRTHome()">← Todas las materias</button>
+          <span class="mh-tag mh-tag-${m.color || 'rojo'}">${rtTagParts.join(' · ')}</span>
         </div>
+        <h1 class="rt-mp-title mh-title">${m.nombre}</h1>
+        <div class="rt-mp-meta mh-meta-grid">
+          ${m.catedras ? `<div class="mh-meta-item"><span class="mh-meta-label">Cátedras</span><span class="mh-meta-value">${m.catedras}</span></div>` : ''}
+          ${RT_IDS_ANALISTA.has(m.id) ? `<div class="mh-meta-item"><span class="mh-meta-label">Alcance</span><span class="mh-meta-value">Incluye título intermedio</span></div>` : ''}
+        </div>
+        ${rtHasDrive ? `
+        <div class="mh-actions mh-actions-1">
+          <a class="mh-btn mh-btn-primary" href="${m.carpetaDrive}" target="_blank" rel="noopener" onclick="return window.openRtDriveWithNotice(event, '${m.carpetaDrive}', '${m.nombre.replace(/'/g, "\\'")}')">${svgFolder}<span>Ver bibliografía</span></a>
+        </div>` : ''}
       </div>
     </div>
     <div class="rt-mp-body">
