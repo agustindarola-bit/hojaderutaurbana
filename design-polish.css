@@ -322,7 +322,10 @@ iframe {
 }
 
 /* --------------------------------------------------------------------------
-   7. BUTTONS ON ONE LINE & FEWER ALIGNMENT LINES (#5 & #1)
+   7. BUTTONS ON ONE LINE (SHORT CTAs ONLY) & FEWER ALIGNMENT LINES (#5 & #1)
+   Only apply nowrap to short, fixed-label controls guaranteed to fit on
+   mobile. Dynamic/long-text buttons (materia nav, chips, modal tabs) must
+   wrap cleanly inside their container so nothing ever clips sideways.
    -------------------------------------------------------------------------- */
 .hero-cta,
 .rt-hero-cta,
@@ -330,29 +333,41 @@ iframe {
 .nav-auth-button,
 .career-pill,
 .career-option,
+.auth-submit,
+.registro-banner-cta,
+.guia-back-link,
+.guia-print-btn {
+  white-space: nowrap;
+}
+
 .mp-nav-btn,
 .comu-mp-nav-btn,
 .rt-mp-nav-btn,
-.modal-tab,
-.btn-calculadora,
-.comu-btn-calculadora,
-.btn-planificador,
-.btn-download-pdf,
-.com-btn-action,
-.agenda-widget-btn-pdf,
-.agenda-widget-btn-side,
-.agenda-widget-btn-siu,
 .tl-chip,
 .mp-chip,
 .rt-opt-chip,
-.auth-submit,
-.registro-banner-cta,
-.beneficios-cta,
-.guia-back-link,
-.guia-print-btn,
-.guia-tool-btn,
-.guia-filter-btn {
-  white-space: nowrap;
+.beneficios-cta {
+  white-space: normal;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+#career-comu .comu-mp-nav,
+#career-rt .rt-mp-nav {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+@media (max-width: 520px) {
+  #career-comu .comu-mp-nav,
+  #career-rt .rt-mp-nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #career-comu .comu-mp-nav-btn.next,
+  #career-cp .mp-nav-btn.next,
+  #career-rt .rt-mp-nav-btn.next {
+    text-align: left;
+  }
 }
 
 /* Cleaner alignment rails in Guia header & mobile banner (#1) */
@@ -360,7 +375,7 @@ iframe {
   display: flex;
   align-items: center;
   gap: 8px;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
 }
 
 @media (max-width: 600px) {
@@ -374,7 +389,7 @@ iframe {
   }
   .guia-back-link,
   .guia-print-btn {
-    flex: 1 1 0;
+    flex: 1 1 140px;
     justify-content: center;
     text-align: center;
     padding: 9px 12px;
