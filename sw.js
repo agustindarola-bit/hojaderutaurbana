@@ -1,4 +1,4 @@
-const CACHE_NAME = 'urbana-offline-v16';
+const CACHE_NAME = 'urbana-offline-v17';
 
 const PRECACHE_URLS = [
   '/',
@@ -35,7 +35,7 @@ const PRECACHE_URLS = [
   '/account-tools.js?v=verano1',
   '/account-experience.js?v=verano1',
   '/everyday-ui.js?v=3',
-  '/script.js?v=routes10',
+  '/script.js?v=routes11',
   '/script-comu.js?v=orientaciones12',
   '/script-rt.js?v=rt-init12',
   '/script-faq.js?v=2',

@@ -1649,7 +1649,7 @@ function renderOrientaciones() {
         panel.id = 'panel-' + ori.id;
         
         let panelHTML = `
-          <div class="ori-panel-title">⚖️ ${ori.name}</div>
+          <div class="ori-panel-title">${ori.name}</div>
           <input type="text" class="ori-search-input" placeholder="Buscar materia..." onkeyup="filterOriItems(this, '${ori.id}')" />
           <div class="ori-panel-content" id="panel-content-${ori.id}">
         `;
@@ -1657,9 +1657,9 @@ function renderOrientaciones() {
         ori.sections.forEach(sec => {
             const normalizedTitle = (sec.title || '').toLowerCase();
             const sectionLabel = normalizedTitle.includes('semin')
-              ? '🔎 Seminarios'
+              ? 'Seminarios'
               : normalizedTitle.includes('elect')
-                ? '📚 Materias electivas'
+                ? 'Materias electivas'
                 : sec.title;
 
             panelHTML += `<div class="ori-section-label">${sectionLabel}</div>`;
@@ -1702,7 +1702,7 @@ function filterOriItems(input, oriId) {
     });
 }
 
-function toggleOriMateriaInfo(el, name, link) {
+async function toggleOriMateriaInfo(el, name, link) {
     const dropdown = el.querySelector('.ori-materia-dropdown');
     const icon = el.querySelector('.ori-expand-icon');
     
@@ -1714,18 +1714,23 @@ function toggleOriMateriaInfo(el, name, link) {
     dropdown.style.display = 'block';
     if (icon) icon.style.transform = 'rotate(180deg)';
     
-    if (dropdown.innerHTML.trim() !== '') return;
+    if (dropdown.dataset.loaded === '1') return;
     
     // Simplificamos la extracción del nombre para evitar errores con guiones o viñetas
     let coreName = name.replace(/^\d+\s*[-–—]\s*/, '').split('·')[0].trim().toLowerCase();
     
-    let html = '';
-    
     const uniqueId = 'ori-coms-' + Math.random().toString(36).substr(2, 9);
     // Wrapper con direct-render para que renderMateriaComisiones sepa que no debe usar acordeón, y un fondo claro que haga que la tabla se vea bien
-    html += `<div id="${uniqueId}" class="direct-render" style="background:#fff; border-radius:8px; padding:6px; box-shadow:0 2px 6px rgba(0,0,0,0.1); margin-top:10px;"></div>`;
+    dropdown.innerHTML = `<div id="${uniqueId}" class="direct-render" style="background:#fff; border-radius:8px; padding:10px 12px; box-shadow:0 2px 6px rgba(0,0,0,0.1); margin-top:8px; color:#4a5b4f; font-size:0.86rem;">Cargando horarios...</div>`;
     
-    dropdown.innerHTML = html;
+    try {
+        if (!window.renderMateriaComisiones && typeof window.ensureUrbanaTools === 'function') {
+            await window.ensureUrbanaTools();
+        }
+        if ((!window.URBANA_COMISIONES || !window.URBANA_COMISIONES.length) && typeof window.loadUrbanaComisionesData === 'function') {
+            await window.loadUrbanaComisionesData();
+        }
+    } catch (_) {}
     
     // Buscar la materia exacta en la DB
     let exactMateria = coreName;
@@ -1742,7 +1747,10 @@ function toggleOriMateriaInfo(el, name, link) {
     }
     
     if (window.renderMateriaComisiones) {
+        const box = document.getElementById(uniqueId);
+        if (box) box.style.padding = '6px';
         window.renderMateriaComisiones(exactMateria, uniqueId, 'cp');
+        dropdown.dataset.loaded = '1';
     }
 }
 
