@@ -1,8 +1,9 @@
-const CACHE_NAME = 'urbana-offline-v15';
+const CACHE_NAME = 'urbana-offline-v16';
 
 const PRECACHE_URLS = [
   '/',
   '/index.html',
+  '/orientaciones.json',
   '/guia/',
   '/guia/index.html',
   '/guia.css?v=4',
