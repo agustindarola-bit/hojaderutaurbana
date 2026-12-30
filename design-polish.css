@@ -1277,4 +1277,179 @@ body:has(
   }
 }
 
+/* --------------------------------------------------------------------------
+   13. OPCIÓN A · ACCESOS COMPACTOS + LISTADO DE MATERIAS A LA VISTA
+   Reemplaza las 3 tarjetas altas de herramientas por una grilla compacta
+   (2x3 en celular, 3x2 en escritorio) para que las materias aparezcan arriba.
+   -------------------------------------------------------------------------- */
+#materias,
+#comu-materias,
+#rt-materias {
+  scroll-margin-top: 102px;
+}
+
+.tools-hub {
+  margin-bottom: 16px !important;
+}
+
+.tools-hub > .search-wrap,
+.tools-hub > .comu-search-bar,
+.tools-hub > .rt-search-wrap {
+  margin-bottom: 12px !important;
+}
+
+.tools-hub .tool-groups {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+
+.tools-hub .tool-group,
+.tools-hub .tool-group-actions {
+  display: contents !important;
+}
+
+.tools-hub .tool-group > h3,
+.tools-hub .tool-group > p {
+  display: none !important;
+}
+
+/* Orden simétrico en escritorio (3x2): fila 1 principales, fila 2 secundarios */
+.tools-hub .tool-group:nth-child(1) .tool-button:nth-child(1) { order: 1; }
+.tools-hub .tool-group:nth-child(2) .tool-button:nth-child(1) { order: 2; }
+.tools-hub .tool-group:nth-child(3) .tool-button:nth-child(1) { order: 3; }
+.tools-hub .tool-group:nth-child(1) .tool-button:nth-child(2) { order: 4; }
+.tools-hub .tool-group:nth-child(2) .tool-button:nth-child(2) { order: 5; }
+.tools-hub .tool-group:nth-child(3) .tool-button:nth-child(2) { order: 6; }
+
+.tools-hub .tool-button {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 42px !important;
+  padding: 9px 13px !important;
+  border-radius: 9px !important;
+  font-family: 'Barlow', sans-serif !important;
+  font-size: 0.86rem !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  text-align: left;
+  white-space: nowrap !important;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 1px 2px rgba(var(--dp-shadow-rgb), 0.06) !important;
+  transition: transform 0.18s var(--dp-spring), background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.18s ease !important;
+}
+
+.tools-hub .tool-button:hover {
+  filter: none !important;
+  transform: translateY(-1px);
+  box-shadow: var(--dp-shadow-sm) !important;
+}
+
+.tools-hub .tool-button:active {
+  transform: scale(0.965) !important;
+  transition-duration: 90ms !important;
+}
+
+.tools-hub .tool-button-secondary {
+  background: #ffffff !important;
+  color: var(--dp-hue-ink) !important;
+  border: 1px solid var(--dp-hue-border) !important;
+}
+
+.tools-hub .tool-button-secondary:hover {
+  border-color: var(--career-accent, #1a7a2e) !important;
+  color: var(--career-accent, #1a7a2e) !important;
+}
+
+.tools-hub .dp-qbtn-arr {
+  flex-shrink: 0;
+  font-size: 0.82rem;
+  opacity: 0.68;
+  transition: transform 0.18s var(--dp-decel), opacity 0.16s ease;
+}
+
+.tools-hub .tool-button:hover .dp-qbtn-arr {
+  opacity: 1;
+  transform: translateX(2px);
+}
+
+/* Orden simétrico en celular (2x3): fila 1 principales (2), filas 2 y 3 secundarios (4) */
+@media (max-width: 768px) {
+  .tools-hub .tool-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .tools-hub .tool-group:nth-child(1) .tool-button:nth-child(1) { order: 1; }
+  .tools-hub .tool-group:nth-child(2) .tool-button:nth-child(1) { order: 2; }
+  .tools-hub .tool-group:nth-child(1) .tool-button:nth-child(2) { order: 3; }
+  .tools-hub .tool-group:nth-child(2) .tool-button:nth-child(2) { order: 4; }
+  .tools-hub .tool-group:nth-child(3) .tool-button:nth-child(1) {
+    order: 5;
+    background: #ffffff !important;
+    color: var(--dp-hue-ink) !important;
+    border: 1px solid var(--dp-hue-border) !important;
+  }
+  .tools-hub .tool-group:nth-child(3) .tool-button:nth-child(2) { order: 6; }
+
+  .tools-hub .tool-button {
+    min-height: 40px !important;
+    padding: 8px 11px !important;
+    font-size: 0.82rem !important;
+  }
+}
+
+@media (max-width: 350px) {
+  .tools-hub .tool-button {
+    white-space: normal !important;
+    font-size: 0.78rem !important;
+    padding: 8px 9px !important;
+  }
+}
+
+/* Cabecera editorial sobre el listado de materias (sin contador numérico) */
+.dp-materias-list-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 12px 2px 12px;
+  margin-top: 2px;
+  margin-bottom: 4px;
+  border-top: 1px solid var(--dp-hue-border);
+  font-family: 'Barlow', sans-serif;
+}
+
+.dp-materias-list-head strong {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--career-accent, #1a7a2e);
+}
+
+#career-comu .dp-materias-list-head strong {
+  color: #b84412;
+}
+
+#career-rt .dp-materias-list-head strong {
+  color: #871024;
+}
+
+.dp-materias-list-head span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--dp-hue-muted);
+}
+
+.ux-search-tools:empty,
+.ux-search-tools[hidden] {
+  display: none !important;
+}
+
+
 

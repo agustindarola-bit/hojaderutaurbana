@@ -190,6 +190,30 @@
         }).observe(viewHome,{attributes:true,attributeFilter:['class']});
       }
     }
+
+    // 4. Compact quick-access buttons + "Listado de materias" divider (Option A, no count)
+    document.querySelectorAll('.tools-hub').forEach(hub=>{
+      if(hub.dataset.dpCompactReady) return;
+      hub.dataset.dpCompactReady='1';
+      hub.querySelectorAll('.tool-button').forEach(btn=>{
+        if(btn.querySelector('.dp-qbtn-arr')) return;
+        const txt = btn.textContent.trim();
+        const isPdf = /pdf/i.test(txt);
+        const label = document.createElement('span');
+        label.textContent = txt;
+        const arr = document.createElement('span');
+        arr.className = 'dp-qbtn-arr';
+        arr.setAttribute('aria-hidden','true');
+        arr.textContent = isPdf ? '↗' : '→';
+        btn.replaceChildren(label, arr);
+      });
+      if(!hub.nextElementSibling || !hub.nextElementSibling.classList.contains('dp-materias-list-head')){
+        const head = document.createElement('div');
+        head.className = 'dp-materias-list-head';
+        head.innerHTML = '<strong>Listado de materias</strong><span>Tocá una para ver cátedras</span>';
+        hub.insertAdjacentElement('afterend', head);
+      }
+    });
   }
 
   if(document.readyState==='loading'){
