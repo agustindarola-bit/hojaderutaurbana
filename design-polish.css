@@ -1130,7 +1130,12 @@ body:has(
     animation: dpSheetSpring 0.34s var(--dp-spring-soft) both !important;
   }
 
-  .nav-links.mobile-open {
+  #main-nav .nav-links.mobile-open {
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    background: #ffffff !important;
     animation: dpMenuIn 0.24s var(--dp-decel) both !important;
   }
 
