@@ -518,38 +518,6 @@ iframe {
   border-color: #F7F3E8;
 }
 
-/* Continuidad editorial del cuerpo de la materia (papel cálido + filetes rectos) */
-#view-materia,
-#comu-materia-view,
-#rt-materia-view {
-  background: #F5F2EB;
-}
-
-#career-cp .mp-ficha,
-#career-rt .rt-mp-ficha,
-.comu-oferta-box {
-  background: #FFFFFF !important;
-  border: 1.5px solid #161412 !important;
-  border-left: 1.5px solid #161412 !important;
-  border-radius: 2px !important;
-  box-shadow: none !important;
-}
-
-#career-cp .mp-ficha h3,
-#career-rt .rt-mp-ficha h3,
-#career-comu .comu-mp-sec-title,
-#career-rt .rt-mp-sec-title {
-  font-family: 'Bebas Neue', sans-serif !important;
-  letter-spacing: 0.04em !important;
-  color: #161412 !important;
-}
-
-#career-comu .comu-mp-sec-title {
-  border-left: none !important;
-  padding-left: 0 !important;
-  font-size: 1.75rem !important;
-}
-
 @media (max-width: 540px) {
   #career-cp .mp-hero,
   #career-comu .comu-mp-hero,
