@@ -1019,18 +1019,16 @@ function renderMateria(m) {
 
   const ficha = document.getElementById('mp-ficha');
   ficha.innerHTML = `
-    <h3>📋 Ficha rápida</h3>
+    <h3>Correlatividades</h3>
     <div class="mp-ficha-grid">
-      <div class="mp-ficha-item"><label>Cátedras</label><span>${m.catedras}</span></div>
-      <div class="mp-ficha-item"><label>Carga horaria</label><span>${m.horas}</span></div>
-      <div class="mp-ficha-item"><label>Abre correlatividades</label><span>${m.abre}</span></div>
+      <div class="mp-ficha-item"><label>Al aprobarla, abrís</label><span>${m.abre}</span></div>
     </div>
   `;
 
   // Programas por cátedra (CP)
   const progBox = document.getElementById('mp-programas-box');
   if (m.programas && m.programas.length) {
-    progBox.innerHTML = `<div class="mp-programas"><h3>📄 Programas de cátedra</h3>${m.programas.map(p=>`<div class="mp-prog-item"><span class="mp-prog-catedra">${p.catedra}</span><a class="mp-prog-link" href="${p.url}" target="_blank" rel="noopener">📥 Ver programa</a></div>`).join('')}</div>`;
+    progBox.innerHTML = `<div class="mp-programas"><h3>Programas de cátedra</h3>${m.programas.map(p=>`<div class="mp-prog-item"><span class="mp-prog-catedra">${p.catedra}</span><a class="mp-prog-link" href="${p.url}" target="_blank" rel="noopener">Ver programa ↗</a></div>`).join('')}</div>`;
     progBox.style.display = 'block';
   } else {
     progBox.innerHTML = '';
@@ -1118,7 +1116,7 @@ function renderMateria(m) {
   const comSec = document.createElement('div');
   comSec.className = 'mp-section mp-comisiones';
   comSec.id = 'mp-comisiones-section';
-  comSec.innerHTML = '<h2>🕒 Horarios y Comisiones <small style="font-size:0.7em;font-weight:500;color:#999;font-family:\'Barlow\',sans-serif">(2C 2026)</small></h2><div class="skeleton-comisiones"><div class="skeleton-row"></div><div class="skeleton-row"></div><div class="skeleton-row"></div></div>';
+  comSec.innerHTML = '<h2>Horarios y Comisiones <small style="font-size:0.7em;font-weight:500;color:#999;font-family:\'Barlow\',sans-serif">(2C 2026)</small></h2><div class="skeleton-comisiones"><div class="skeleton-row"></div><div class="skeleton-row"></div><div class="skeleton-row"></div></div>';
   content.appendChild(comSec);
   if (window.renderMateriaComisiones) {
     window.renderMateriaComisiones(m.nombre, 'mp-comisiones-section', 'cp');

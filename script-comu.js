@@ -1013,7 +1013,7 @@ function renderComuMateria(m) {
       }).join('');
       
       secsHtml += '<div class="comu-oferta-box">'
-        + '<h4>' + s.titulo + '</h4>'
+        + '<h4>Oferta de cátedras</h4>'
         + '<ul>' + listItems + '</ul>'
         + '<div style="font-size: 0.8rem; color: #777; margin-top: 12px; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 6px;">* Oferta de cátedras correspondientes al ciclo lectivo 2026. Podría estar sujeto a modificaciones.</div>'
         + '</div>';
@@ -1101,7 +1101,7 @@ function renderComuMateria(m) {
     + '<div class="mh-actions mh-actions-' + comuActions.length + '">' + comuActions.join('') + '</div>'
     + '</div></div>'
     + '<div class="comu-mp-body">' + secsHtml + videosHtml 
-    + '<div id="comu-comisiones-section" class="mp-section mp-comisiones"><h2>🕒 Horarios y Comisiones <small style=\'font-size:0.7em;font-weight:500;color:#999;font-family:Barlow,sans-serif\'>(2C 2026)</small></h2><div class="skeleton-comisiones"><div class="skeleton-row"></div><div class="skeleton-row"></div><div class="skeleton-row"></div></div></div>'
+    + '<div id="comu-comisiones-section" class="mp-section mp-comisiones"><h2>Horarios y Comisiones <small style=\'font-size:0.7em;font-weight:500;color:#999;font-family:Barlow,sans-serif\'>(2C 2026)</small></h2><div class="skeleton-comisiones"><div class="skeleton-row"></div><div class="skeleton-row"></div><div class="skeleton-row"></div></div></div>'
       + navHtml
     + '</div>';
 

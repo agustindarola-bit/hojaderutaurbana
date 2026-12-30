@@ -719,16 +719,15 @@ function renderRtMateria(m) {
     </div>
     <div class="rt-mp-body">
       <div class="rt-mp-ficha">
-        <h3>📋 Ficha rápida</h3>
+        <h3>Correlatividades</h3>
         <div class="rt-mp-ficha-grid">
           <div class="rt-mp-ficha-item"><label>Para cursarla</label><span>${reqText}</span></div>
           <div class="rt-mp-ficha-item"><label>Al aprobarla, abrís</label><span>${desbloquea}</span></div>
-          <div class="rt-mp-ficha-item"><label>Cátedras</label><span>${m.catedras || '—'}</span></div>
         </div>
       </div>
       ${secsHtml}
       <div id="rt-view-comisiones-section" class="rt-mp-sec mp-comisiones theme-rt">
-        <div class="rt-mp-sec-title">🕒 Horarios y Comisiones <small style="font-size:0.8em;font-weight:500;color:#888">(2C 2026)</small></div>
+        <div class="rt-mp-sec-title">Horarios y Comisiones <small style="font-size:0.8em;font-weight:500;color:#888">(2C 2026)</small></div>
         <div class="skeleton-comisiones"><div class="skeleton-row"></div><div class="skeleton-row"></div><div class="skeleton-row"></div></div>
       </div>
       <div class="rt-mp-nav">

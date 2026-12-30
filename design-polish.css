@@ -734,3 +734,80 @@ q,
 .cita {
   hanging-punctuation: first last;
 }
+
+/* --------------------------------------------------------------------------
+   11. FINAL SURGICAL POLISH: NAV, BANNER, CARDS & GUIA
+   -------------------------------------------------------------------------- */
+
+/* Eliminate duplicated auth links inside desktop nav menu */
+@media (min-width: 901px) {
+  .nav-links .nav-auth-mobile {
+    display: none !important;
+  }
+}
+
+/* Neutral dark banner that never clashes with Comu terracotta or RT burgundy */
+#registro-banner.registro-banner {
+  background: #1A1D1B !important;
+  color: #F4F5F4;
+  border-bottom: 2px solid #2b8a44;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.16);
+}
+
+html[data-career="comu"] #registro-banner.registro-banner {
+  border-bottom-color: #E85C1A;
+}
+
+html[data-career="rt"] #registro-banner.registro-banner {
+  border-bottom-color: #B83238;
+}
+
+#registro-banner .registro-banner-icon {
+  display: none;
+}
+
+#registro-banner .registro-banner-cta {
+  background: #F7F3E8;
+  color: #161412;
+}
+
+/* Hide registration banner when reading a materia detail page (less clutter) */
+body:has(
+  #view-materia.active,
+  #comu-materia-view:not(:empty):not([style*="display: none"]):not([style*="display:none"]),
+  #rt-materia-view:not(:empty):not([style*="display: none"]):not([style*="display:none"])
+) #registro-banner {
+  display: none !important;
+}
+
+/* Clean separation between cátedras pill and "Ver más →" on CP materia cards */
+#career-cp .materia-card {
+  display: flex;
+  flex-direction: column;
+}
+
+#career-cp .materia-card .tag-catedras {
+  align-self: flex-start;
+  margin-top: 8px;
+  margin-bottom: 14px;
+  line-height: 1.35;
+}
+
+#career-cp .materia-card .leer-mas {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 12px;
+  margin-bottom: 0;
+  border-top: 1px solid var(--dp-hue-border);
+}
+
+/* Subtle monochrome search icon in Guia */
+.guia-search-svg {
+  color: #6b7670;
+  flex-shrink: 0;
+  margin-left: 6px;
+}
+
