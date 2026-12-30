@@ -23,4 +23,179 @@
     };
   }
   window.UrbanaEveryday={notify,undo};
+
+  // ── 60fps progressive micro-interactions (sliding indicators + view entrance) ──
+  function initDesignMotion(){
+    // Enable :active tactile feedback reliably on iOS Safari
+    document.addEventListener('touchstart',function(){},{passive:true});
+
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function getCareerFromBtn(btn){
+      if(!btn) return 'cp';
+      const dc = btn.getAttribute('data-guia-career');
+      if(dc) return dc;
+      if(btn.classList.contains('active-comu') || btn.id==='btn-comu') return 'comu';
+      if(btn.classList.contains('active-rt') || btn.id==='btn-rt') return 'rt';
+      return 'cp';
+    }
+
+    // 1. Career switcher sliding indicator
+    function mountCareerIndicator(switcher){
+      if(!switcher || switcher.dataset.dpIndicatorMounted) return;
+      switcher.dataset.dpIndicatorMounted='1';
+      switcher.classList.add('dp-has-indicator');
+      const bar=document.createElement('span');
+      bar.className='dp-career-indicator';
+      bar.setAttribute('aria-hidden','true');
+      bar.dataset.ready='0';
+      switcher.appendChild(bar);
+
+      let ready=false;
+      function sync(){
+        const active=switcher.querySelector('.career-option.active-cp, .career-option.active-comu, .career-option.active-rt, .career-option.active, .career-option[aria-selected="true"]');
+        if(!active || !active.offsetWidth) return;
+        bar.setAttribute('data-career', getCareerFromBtn(active));
+        bar.style.width=active.offsetWidth+'px';
+        bar.style.transform='translate3d('+active.offsetLeft+'px, 0, 0)';
+        if(!ready){
+          ready=true;
+          if(reducedMotion){
+            bar.dataset.ready='1';
+          } else {
+            requestAnimationFrame(()=>requestAnimationFrame(()=>{ bar.dataset.ready='1'; }));
+          }
+        }
+      }
+
+      const mo=new MutationObserver(sync);
+      switcher.querySelectorAll('.career-option').forEach(btn=>{
+        mo.observe(btn,{attributes:true,attributeFilter:['class','aria-selected']});
+      });
+      if(window.ResizeObserver){
+        const ro=new ResizeObserver(sync);
+        ro.observe(switcher);
+      }
+      window.addEventListener('resize',sync,{passive:true});
+      if(document.fonts && document.fonts.ready) document.fonts.ready.then(sync);
+      sync();
+      setTimeout(sync,120);
+    }
+
+    // 2. Multi-row capable sliding pill background for filter groups
+    function mountPillSlider(container, chipSelector){
+      if(!container || container.dataset.dpSliderMounted) return;
+      container.dataset.dpSliderMounted='1';
+      container.classList.add('dp-has-slider');
+      const slider=document.createElement('span');
+      slider.className='dp-pill-slider';
+      slider.setAttribute('aria-hidden','true');
+      slider.dataset.ready='0';
+      container.insertBefore(slider, container.firstChild);
+
+      let ready=false;
+      function sync(){
+        const active=container.querySelector(chipSelector+'.active');
+        if(!active || !active.offsetWidth || !active.offsetHeight){
+          slider.style.opacity='0';
+          return;
+        }
+        slider.style.opacity='';
+        slider.style.width=active.offsetWidth+'px';
+        slider.style.height=active.offsetHeight+'px';
+        slider.style.transform='translate3d('+active.offsetLeft+'px, '+active.offsetTop+'px, 0)';
+        if(!ready){
+          ready=true;
+          if(reducedMotion){
+            slider.dataset.ready='1';
+          } else {
+            requestAnimationFrame(()=>requestAnimationFrame(()=>{ slider.dataset.ready='1'; }));
+          }
+        }
+      }
+
+      const mo=new MutationObserver(sync);
+      mo.observe(container,{subtree:true,attributes:true,attributeFilter:['class'],childList:true});
+      if(window.ResizeObserver){
+        const ro=new ResizeObserver(sync);
+        ro.observe(container);
+      }
+      window.addEventListener('resize',sync,{passive:true});
+      if(document.fonts && document.fonts.ready) document.fonts.ready.then(sync);
+      sync();
+      setTimeout(sync,120);
+    }
+
+    function scanInteractiveGroups(){
+      document.querySelectorAll('.career-switcher').forEach(mountCareerIndicator);
+      document.querySelectorAll('.guia-kind-pills').forEach(el=>mountPillSlider(el,'.faq-chip'));
+      document.querySelectorAll('.faq-hub-topic-chips').forEach(el=>mountPillSlider(el,'.faq-topic-chip'));
+    }
+
+    scanInteractiveGroups();
+    // Catch FAQ hubs mounted dynamically after DOMContentLoaded
+    const bodyObserver=new MutationObserver(()=>{
+      document.querySelectorAll('.faq-hub-topic-chips:not([data-dp-slider-mounted])').forEach(el=>mountPillSlider(el,'.faq-topic-chip'));
+    });
+    bodyObserver.observe(document.body,{childList:true,subtree:true});
+
+    // 3. Smooth view entrance on Home <-> Materia navigation
+    if(!reducedMotion){
+      function playViewEnter(el){
+        if(!el) return;
+        clearTimeout(el._dpEnterTimer);
+        el.classList.remove('dp-view-enter');
+        void el.offsetWidth;
+        el.classList.add('dp-view-enter');
+        const cleanup=()=>{ el.classList.remove('dp-view-enter'); };
+        el.addEventListener('animationend',cleanup,{once:true});
+        el._dpEnterTimer=setTimeout(cleanup,380);
+      }
+
+      function watchMateriaView(id, isVisibleFn){
+        const el=document.getElementById(id);
+        if(!el) return;
+        let lastKey='';
+        function check(){
+          if(!isVisibleFn(el)){ lastKey=''; return; }
+          const titleEl=el.querySelector('.mh-title');
+          const title=titleEl ? titleEl.textContent.trim() : '';
+          if(!title) return;
+          if(title!==lastKey){
+            lastKey=title;
+            playViewEnter(el);
+          }
+        }
+        const mo=new MutationObserver(check);
+        mo.observe(el,{attributes:true,attributeFilter:['class','style'],childList:true,subtree:true});
+        // Check initial state (e.g. direct materia URL load)
+        if(isVisibleFn(el)){
+          const titleEl=el.querySelector('.mh-title');
+          if(titleEl) lastKey=titleEl.textContent.trim();
+        }
+      }
+
+      watchMateriaView('view-materia', el=>el.classList.contains('active'));
+      watchMateriaView('comu-materia-view', el=>el.style.display!=='none' && el.childElementCount>0);
+      watchMateriaView('rt-materia-view', el=>el.style.display!=='none' && el.childElementCount>0);
+
+      // Gentle entrance when returning from a materia back to Home
+      const viewHome=document.getElementById('view-home');
+      if(viewHome){
+        let wasActive=viewHome.classList.contains('active');
+        new MutationObserver(()=>{
+          const nowActive=viewHome.classList.contains('active');
+          if(nowActive && !wasActive) playViewEnter(viewHome);
+          wasActive=nowActive;
+        }).observe(viewHome,{attributes:true,attributeFilter:['class']});
+      }
+    }
+  }
+
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',initDesignMotion);
+  } else {
+    initDesignMotion();
+  }
 })();
+

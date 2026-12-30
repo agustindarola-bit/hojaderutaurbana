@@ -811,3 +811,465 @@ body:has(
   margin-left: 6px;
 }
 
+/* --------------------------------------------------------------------------
+   12. 60FPS MICRO-INTERACTIONS (60fps.design inspired · GPU-only)
+   Transform & opacity only, zero layout shift, respects prefers-reduced-motion.
+   -------------------------------------------------------------------------- */
+:root {
+  --dp-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --dp-spring-soft: cubic-bezier(0.22, 1.12, 0.36, 1);
+  --dp-decel: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 12A. Sliding spring indicator — Career Switcher & Filter Pills */
+.career-switcher.dp-has-indicator .career-option.active-cp,
+.career-switcher.dp-has-indicator .career-option.active-comu,
+.career-switcher.dp-has-indicator .career-option.active-rt,
+.career-switcher.dp-has-indicator .career-option.active {
+  border-bottom-color: transparent !important;
+}
+
+.dp-career-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  border-radius: 3px 3px 0 0;
+  background: #37b255;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  will-change: transform, width;
+}
+
+.dp-career-indicator[data-career="cp"] {
+  background: #37b255;
+}
+
+.dp-career-indicator[data-career="comu"] {
+  background: #f57c3a;
+}
+
+.dp-career-indicator[data-career="rt"] {
+  background: #e07070;
+}
+
+.dp-career-indicator[data-ready="1"] {
+  opacity: 1;
+  transition:
+    transform 0.36s var(--dp-spring),
+    width 0.36s var(--dp-spring),
+    background-color 0.24s ease,
+    opacity 0.16s ease;
+}
+
+.guia-kind-pills.dp-has-slider,
+.faq-hub-topic-chips.dp-has-slider {
+  position: relative;
+  isolation: isolate;
+}
+
+.dp-pill-slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: 999px;
+  background: var(--guia-accent, var(--faq-theme-color, #1a7a2e));
+  transform: translate3d(0, 0, 0);
+  will-change: transform, width, height;
+}
+
+.faq-hub-topic-chips.dp-has-slider .dp-pill-slider {
+  border-radius: 10px;
+  background: var(--faq-bg-color, rgba(26, 122, 46, 0.1));
+  border: 1px solid var(--faq-theme-color, #1a7a2e);
+  box-sizing: border-box;
+}
+
+.dp-pill-slider[data-ready="1"] {
+  opacity: 1;
+  transition:
+    transform 0.34s var(--dp-spring),
+    width 0.34s var(--dp-spring),
+    height 0.34s var(--dp-spring),
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    opacity 0.15s ease;
+}
+
+.guia-kind-pills.dp-has-slider .faq-chip,
+.faq-hub-topic-chips.dp-has-slider .faq-topic-chip {
+  position: relative;
+  z-index: 1;
+}
+
+.guia-kind-pills.dp-has-slider .faq-chip.active {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: #fff !important;
+}
+
+.faq-hub-topic-chips.dp-has-slider .faq-topic-chip.active {
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+/* 12B. Tactile tap press feedback (mobile-first native feel) */
+.materia-card,
+.rt-materia-card,
+.ori-card,
+.orientado-card,
+.link-card,
+.comu-link-card,
+.rt-link-card,
+.faq-highlight-card,
+.rt-tec-ori-card,
+.mp-video-card,
+.mh-btn,
+.mh-back,
+.hero-cta,
+.rt-hero-cta,
+.btn-calculadora,
+.comu-btn-calculadora,
+.btn-planificador,
+.btn-download-pdf,
+.nav-auth-button,
+.beneficios-cta,
+.guia-back-link,
+.guia-print-btn,
+.guia-tool-btn,
+.guia-contact-submit,
+.mp-nav-btn,
+.comu-mp-nav-btn,
+.rt-mp-nav-btn,
+.faq-chip,
+.faq-topic-chip,
+.career-option,
+.faq-question-btn,
+.registro-banner-cta {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.materia-card:active,
+.rt-materia-card:active,
+.ori-card:active,
+.orientado-card:active,
+.link-card:active,
+.comu-link-card:active,
+.rt-link-card:active,
+.faq-highlight-card:active,
+.rt-tec-ori-card:active,
+.mp-video-card:active {
+  transform: scale(0.975) !important;
+  transition-duration: 90ms !important;
+}
+
+.mh-btn:active,
+.hero-cta:active,
+#career-comu .hero-cta:active,
+.rt-hero-cta:active,
+.btn-calculadora:active,
+.comu-btn-calculadora:active,
+.btn-planificador:active,
+.btn-download-pdf:active,
+.nav-auth-button:active,
+.beneficios-cta:active,
+.guia-back-link:active,
+.guia-print-btn:active,
+.guia-tool-btn:active,
+.guia-contact-submit:active,
+.faq-chip:active,
+.faq-topic-chip:active,
+.registro-banner-cta:active {
+  transform: scale(0.965) !important;
+  transition-duration: 90ms !important;
+}
+
+.mp-nav-btn:active,
+.comu-mp-nav-btn:active,
+.rt-mp-nav-btn:active,
+.faq-question-btn:active {
+  transform: scale(0.985);
+  transition-duration: 90ms;
+}
+
+#career-cp .mh-back:active,
+#career-comu .mh-back:active,
+#career-rt .mh-back:active {
+  transform: translateX(-3px) scale(0.97);
+  transition-duration: 90ms;
+}
+
+.career-option:active .career-pill {
+  transform: scale(0.92);
+  transition-duration: 90ms;
+}
+
+/* 12C. Modals, bottom sheets & mobile menu with spring entrance + backdrop fade */
+@keyframes dpBackdropIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes dpModalSpring {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes dpSheetSpring {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 44px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes dpMenuIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes dpMenuItemIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -5px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.modal-overlay.open,
+.comu-modal-overlay.open,
+.rt-modal-overlay.open,
+.rt-materia-modal-overlay.open,
+.planif-modal-overlay.open,
+.faq-modal-overlay.active,
+.agenda-modal-overlay.active,
+.modal-resumen-overlay.active {
+  animation: dpBackdropIn 0.22s var(--dp-decel) both;
+}
+
+.modal-overlay.open .modal-box,
+.modal-overlay.open .calc-modal-box,
+.comu-modal-overlay.open .comu-modal-box,
+.comu-modal-overlay.open .calc-modal-box,
+.rt-modal-overlay.open .rt-modal-box,
+.rt-modal-overlay.open .calc-modal-box,
+.rt-materia-modal-overlay.open .rt-materia-modal-box,
+.planif-modal-overlay.open .planif-modal-box,
+.faq-modal-overlay.active .faq-modal-box,
+.agenda-modal-overlay.active .agenda-modal-box,
+.modal-resumen-overlay.active .modal-resumen-card {
+  animation: dpModalSpring 0.3s var(--dp-spring-soft) both;
+}
+
+@media (max-width: 768px) {
+  .modal-resumen-overlay {
+    align-items: flex-end !important;
+    padding: 0 !important;
+  }
+
+  .modal-resumen-dialog {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .modal-resumen-card {
+    border-radius: 24px 24px 0 0 !important;
+    max-height: 90dvh;
+    overflow-y: auto;
+    position: relative;
+  }
+
+  .modal-resumen-card::before {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(17, 24, 39, 0.16);
+    margin: 10px auto 0;
+  }
+
+  .modal-overlay.open .modal-box,
+  .modal-overlay.open .calc-modal-box,
+  .comu-modal-overlay.open .comu-modal-box,
+  .comu-modal-overlay.open .calc-modal-box,
+  .rt-modal-overlay.open .rt-modal-box,
+  .rt-modal-overlay.open .calc-modal-box,
+  .rt-materia-modal-overlay.open .rt-materia-modal-box,
+  .planif-modal-overlay.open .planif-modal-box,
+  .faq-modal-overlay.active .faq-modal-box,
+  .agenda-modal-overlay.active .agenda-modal-box,
+  .modal-resumen-overlay.active .modal-resumen-card {
+    animation: dpSheetSpring 0.34s var(--dp-spring-soft) both !important;
+  }
+
+  .nav-links.mobile-open {
+    animation: dpMenuIn 0.24s var(--dp-decel) both !important;
+  }
+
+  .nav-links.mobile-open > li {
+    animation: dpMenuItemIn 0.22s var(--dp-decel) backwards;
+  }
+
+  .nav-links.mobile-open > li:nth-child(1) { animation-delay: 18ms; }
+  .nav-links.mobile-open > li:nth-child(2) { animation-delay: 36ms; }
+  .nav-links.mobile-open > li:nth-child(3) { animation-delay: 54ms; }
+  .nav-links.mobile-open > li:nth-child(4) { animation-delay: 72ms; }
+  .nav-links.mobile-open > li:nth-child(5) { animation-delay: 90ms; }
+  .nav-links.mobile-open > li:nth-child(6) { animation-delay: 108ms; }
+  .nav-links.mobile-open > li:nth-child(n+7) { animation-delay: 126ms; }
+}
+
+/* 12D. Smooth FAQ accordions & expandable panels */
+.faq-item {
+  transition: border-color 0.22s var(--dp-decel), box-shadow 0.22s var(--dp-decel);
+}
+
+.faq-icon-arrow {
+  transition: transform 0.32s var(--dp-spring), color 0.2s ease;
+}
+
+.faq-answer-panel {
+  transition: max-height 0.34s var(--dp-decel);
+}
+
+.faq-answer-content {
+  opacity: 0;
+  transform: translate3d(0, -6px, 0);
+  transition: opacity 0.24s ease, transform 0.28s var(--dp-decel);
+}
+
+.faq-item.active .faq-answer-content {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* 12E. Home <-> Materia view entrance, Afiche micro-stagger & fluid progress */
+@keyframes dpViewEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes dpAficheStep {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.dp-view-enter {
+  animation: dpViewEnter 0.24s var(--dp-decel);
+}
+
+.dp-view-enter .mh-top {
+  animation: dpAficheStep 0.22s var(--dp-decel) 0ms backwards;
+}
+
+.dp-view-enter .mh-title {
+  animation: dpAficheStep 0.24s var(--dp-decel) 35ms backwards;
+}
+
+.dp-view-enter .mh-meta-grid {
+  animation: dpAficheStep 0.24s var(--dp-decel) 70ms backwards;
+}
+
+.dp-view-enter .mh-actions {
+  animation: dpAficheStep 0.24s var(--dp-decel) 105ms backwards;
+}
+
+.calc-progress-fill,
+#calc-progress-bar,
+#comu-calc-progress-bar,
+#rt-calc-progress-bar,
+.roadmap-progress-fill,
+.perfil-progress-fill {
+  transition: width 0.58s var(--dp-decel) !important;
+}
+
+/* 12F. Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .dp-career-indicator,
+  .dp-pill-slider,
+  .faq-answer-panel,
+  .faq-answer-content,
+  .faq-icon-arrow,
+  .calc-progress-fill,
+  #calc-progress-bar,
+  #comu-calc-progress-bar,
+  #rt-calc-progress-bar {
+    transition: none !important;
+  }
+
+  .dp-view-enter,
+  .dp-view-enter .mh-top,
+  .dp-view-enter .mh-title,
+  .dp-view-enter .mh-meta-grid,
+  .dp-view-enter .mh-actions,
+  .modal-overlay.open,
+  .comu-modal-overlay.open,
+  .rt-modal-overlay.open,
+  .rt-materia-modal-overlay.open,
+  .planif-modal-overlay.open,
+  .faq-modal-overlay.active,
+  .agenda-modal-overlay.active,
+  .modal-resumen-overlay.active,
+  .modal-overlay.open .modal-box,
+  .modal-overlay.open .calc-modal-box,
+  .comu-modal-overlay.open .comu-modal-box,
+  .comu-modal-overlay.open .calc-modal-box,
+  .rt-modal-overlay.open .rt-modal-box,
+  .rt-modal-overlay.open .calc-modal-box,
+  .rt-materia-modal-overlay.open .rt-materia-modal-box,
+  .planif-modal-overlay.open .planif-modal-box,
+  .faq-modal-overlay.active .faq-modal-box,
+  .agenda-modal-overlay.active .agenda-modal-box,
+  .modal-resumen-overlay.active .modal-resumen-card,
+  .nav-links.mobile-open,
+  .nav-links.mobile-open > li {
+    animation: none !important;
+  }
+
+  .faq-answer-content {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
