@@ -1,0 +1,169 @@
+[
+  {
+    "id": "eaypp",
+    "name": "Estado, Administración y Políticas Públicas",
+    "icon_svg": "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 21h18\"/><path d=\"M5 21V7l7-4 7 4v14\"/><path d=\"M9 21v-6h6v6\"/><path d=\"M9 10h.01\"/><path d=\"M15 10h.01\"/></svg>",
+    "sections": [
+      {
+        "title": "Taller de Orientación",
+        "items": [
+          { "name": "5540 - Taller Estado, administración y políticas públicas · Campos Ríos", "link": "" }
+        ]
+      },
+      {
+        "title": "Materias electivas",
+        "items": [
+          { "name": "5515 - Gobierno local · Pragier", "link": "" },
+          { "name": "5516 - Economía de gobierno", "link": "" },
+          { "name": "5518 - Estado y derecho · Del Percio", "link": "" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pc",
+    "name": "Política Comparada",
+    "icon_svg": "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v18\"/><path d=\"M5 7h14\"/><path d=\"M5 7 2 14h6L5 7Z\"/><path d=\"M19 7l-3 7h6l-3-7Z\"/><path d=\"M8 21h8\"/></svg>",
+    "sections": [
+      {
+        "title": "Taller de Orientación",
+        "items": [
+          { "name": "5541 - Taller Política comparada · Goyburu", "link": "" }
+        ]
+      },
+      {
+        "title": "Materias electivas",
+        "items": [
+          { "name": "Instituciones políticas y procesos gubernamentales · Gilio", "link": "" },
+          { "name": "5519 - Elecciones y partidos políticos · Mocca", "link": "" },
+          { "name": "5520 - Política subnacional · Quilici", "link": "" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pl",
+    "name": "Política Latinoamericana",
+    "icon_svg": "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 3a14 14 0 0 0 0 18\"/><path d=\"M12 3a14 14 0 0 1 0 18\"/><path d=\"M3.6 9h16.8\"/><path d=\"M3.6 15h16.8\"/></svg>",
+    "sections": [
+      {
+        "title": "Taller de Orientación",
+        "items": [
+          { "name": "5542 - Taller Política latinoamericana · Barrientos", "link": "" }
+        ]
+      },
+      {
+        "title": "Materias electivas",
+        "items": [
+          { "name": "5521 - Liderazgo político en América Latina · Fraschini / Tereschuk", "link": "" },
+          { "name": "5522 - Regímenes políticos en América Latina · Pegoraro", "link": "" },
+          { "name": "5523 - Pensamiento Político Argentino", "link": "" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rrii",
+    "name": "Relaciones Internacionales",
+    "icon_svg": "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M2.5 12h19\"/><path d=\"M12 2.5c2.8 3 2.8 16 0 19\"/><path d=\"M12 2.5c-2.8 3-2.8 16 0 19\"/></svg>",
+    "sections": [
+      {
+        "title": "Taller de Orientación",
+        "items": [
+          { "name": "5543 - Taller Relaciones internacionales · Correa / Catania", "link": "" }
+        ]
+      },
+      {
+        "title": "Materias electivas",
+        "items": [
+          { "name": "5517 - Problemas de política internacional · Villagrán", "link": "" },
+          { "name": "5524 - Defensa y seguridad internacional · Eissa", "link": "" },
+          { "name": "5525 - Globalización, regionalización e integración regional · Vázquez", "link": "" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "op",
+    "name": "Opinión Pública y Análisis Político",
+    "icon_svg": "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3v18h18\"/><path d=\"M7 16v-4\"/><path d=\"M12 16V8\"/><path d=\"M17 16v-6\"/></svg>",
+    "sections": [
+      {
+        "title": "Taller de Orientación",
+        "items": [
+          { "name": "5544 - Taller Opinión pública · García Beaudoux", "link": "" }
+        ]
+      },
+      {
+        "title": "Materias electivas",
+        "items": [
+          { "name": "5526 - Comunicación y discurso político · Minardi", "link": "" },
+          { "name": "5527 - Comportamiento político y electoral · Ava", "link": "" },
+          { "name": "5528 - Metodología de análisis en opinión pública · Olego", "link": "" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tp",
+    "name": "Teoría Política",
+    "icon_svg": "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20\"/></svg>",
+    "sections": [
+      {
+        "title": "Taller de Orientación",
+        "items": [
+          { "name": "5545 - Taller Teoría y Filosofía Política · Illarraga", "link": "" }
+        ]
+      },
+      {
+        "title": "Materias electivas",
+        "items": [
+          { "name": "5529 - Teorías sobre el poder · Nosetto", "link": "" },
+          { "name": "5530 - Teoría sobre la ideología · Lavergne", "link": "" },
+          { "name": "5531 - Teorías de la acción colectiva · Natalucci", "link": "" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sems",
+    "name": "Seminarios",
+    "icon_svg": "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z\"/><path d=\"M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z\"/></svg>",
+    "sections": [
+      {
+        "title": "Seminarios",
+        "items": [
+          { "name": "Comunicación y Estrategia Política · Gribaudo", "link": "" },
+          { "name": "Consultoría y comunicación política aplicada · Barbieri", "link": "" },
+          { "name": "Cultura para la Paz y Derechos Humanos · Pérez Esquivel", "link": "" },
+          { "name": "Del Gobierno electrónico al Gobierno Abierto · Dieguez", "link": "" },
+          { "name": "Derechos humanos en un mundo en transición: emergencia climática, movilidad humana y cuidados · Cicogna", "link": "" },
+          { "name": "Dinámica de las políticas de seguridad en el contexto democrático · Cordero", "link": "" },
+          { "name": "Economía Internacional · Filadoro", "link": "" },
+          { "name": "El Congreso argentino: Actores y procesos. Herramientas para el trabajo legislativo · Salinas", "link": "" },
+          { "name": "El Rol de las Organizaciones de la Sociedad Civil en la Construcción de Políticas Públicas · Wasser", "link": "" },
+          { "name": "Energía y desarrollo · Carbajales", "link": "" },
+          { "name": "Estado y Derechos Humanos en América Latina · Gómez Tortosa", "link": "" },
+          { "name": "Estado y Políticas Públicas con Perspectiva de Género. Relecturas desde la Teoría Feminista · Sacomani", "link": "" },
+          { "name": "Feminismos e interseccionalidad en épocas de crueldad: desafíos en los activismos y las intervenciones profesionales · Pombo", "link": "" },
+          { "name": "Formas Alternativas de Resolución de Conflictos · Reggiardo-Sarnacki", "link": "" },
+          { "name": "Introducción a la problemática de la violencia familiar · Hubez", "link": "" },
+          { "name": "Islamismo, nacionalismo y movilización popular en Medio Oriente · Costa", "link": "" },
+          { "name": "La política social en la Argentina actual · Caamaño / Larrañaga", "link": "" },
+          { "name": "La sociología y los estudios poscoloniales. Género, etnia y sujetos subalternos · Bidaseca", "link": "" },
+          { "name": "Lecturas sobre el pensamiento filosófico, político y social del papa Francisco · Bosia", "link": "" },
+          { "name": "Niñas, niños y adolescentes como sujetos de políticas públicas · Thourte-Argüello", "link": "" },
+          { "name": "Peronismo: centralidad y persistencia 1943-2015 · Kryskowski", "link": "" },
+          { "name": "Política exterior Argentina en el siglo XXI · Laporte", "link": "" },
+          { "name": "Políticas públicas de Educación Superior Universitaria en Argentina y Latinoamérica · Curra", "link": "" },
+          { "name": "Procesos de descentralización y federalismo · Enríquez", "link": "" },
+          { "name": "Relaciones de Trabajo y Derechos Humanos en la Argentina · Cieza", "link": "" },
+          { "name": "Religión, modernidad y política en América Latina contemporánea · Touris", "link": "" },
+          { "name": "Situaciones socio-ambientales · Maiorana", "link": "" },
+          { "name": "Sociología ambiental · Merlinsky", "link": "" },
+          { "name": "Trabajo, género y economía del cuidado · Fredes", "link": "" }
+        ]
+      }
+    ]
+  }
+]

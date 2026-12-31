@@ -1013,7 +1013,7 @@ function renderComuMateria(m) {
       }).join('');
       
       secsHtml += '<div class="comu-oferta-box">'
-        + '<h4>' + s.titulo + '</h4>'
+        + '<h4>Oferta de cátedras</h4>'
         + '<ul>' + listItems + '</ul>'
         + '<div style="font-size: 0.8rem; color: #777; margin-top: 12px; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 6px;">* Oferta de cátedras correspondientes al ciclo lectivo 2026. Podría estar sujeto a modificaciones.</div>'
         + '</div>';
@@ -1076,22 +1076,32 @@ function renderComuMateria(m) {
       '</div>';
     }
 
+  var safeComuName = m.nombre.replace(/'/g, "\\'");
+  var comuActions = [];
+  comuActions.push('<button type="button" class="mh-btn mh-btn-primary" onclick="openModalResumen(\'' + safeComuName + '\', \'Comunicación\')">Pedir resumen →</button>');
+  if (m.carpetaDrive) {
+    comuActions.push('<a class="mh-btn mh-btn-secondary" href="' + m.carpetaDrive + '" target="_blank" rel="noopener">Ver programas ↗</a>');
+  }
+  if (m.videos && m.videos.length) {
+    comuActions.push('<button type="button" class="mh-btn mh-btn-secondary" onclick="document.getElementById(\'mp-videos\')?.scrollIntoView({behavior:\'smooth\'})">Ver clases →</button>');
+  }
+
   document.getElementById('comu-materia-view').innerHTML =
-    '<div class="comu-mp-hero ' + m.color + '">'
+    '<div class="comu-mp-hero ' + (m.color || 'naranja') + '" data-area-color="' + (m.color || 'naranja') + '">'
     + '<div class="comu-mp-inner">'
-    + '<button class="comu-mp-back" onclick="goComuHome()">← Volver a todas las materias</button>'
-    + '<div class="comu-mp-title">' + m.nombre + '</div>'
-    + '<div class="comu-mp-meta">'
-    + '<span>👥 ' + m.catedras + '</span>'
-    + (m.carpetaDrive ? '<a class="mc-prog-link" style="margin-left:8px" href="' + m.carpetaDrive + '" target="_blank" rel="noopener">📄 Ver programas</a>' : '')
-    + '<span>⏱ ' + m.horas + '</span>'
-    + '<span>📌 ' + m.area + '</span>'
-    + "<button class=\"mc-prog-link resumen\" onclick=\"openModalResumen('" + m.nombre.replace(/'/g, "\\'") + "', 'Comunicación')\" style=\"margin-left:8px; cursor:pointer;\">📄 Pedir resumen</button>"
-      + (m.videos && m.videos.length ? "<button class=\"mc-prog-link resumen mp-chip-videos\" onclick=\"document.getElementById('mp-videos')?.scrollIntoView({behavior:'smooth'})\" style=\"margin-left:8px; cursor:pointer;\">🎬 Ver clases</button>" : "")
+    + '<div class="mh-top">'
+    + '<button type="button" class="comu-mp-back mh-back" onclick="goComuHome()">← Materias</button>'
+    + (m.area ? '<span class="mh-tag">' + m.area + '</span>' : '')
     + '</div>'
+    + '<h1 class="comu-mp-title mh-title">' + m.nombre + '</h1>'
+    + '<div class="comu-mp-meta mh-meta-grid">'
+    + (m.catedras ? '<div class="mh-meta-item"><span class="mh-meta-label">Cátedras</span><span class="mh-meta-value">' + m.catedras + '</span></div>' : '')
+    + (m.horas ? '<div class="mh-meta-item"><span class="mh-meta-label">Cursada</span><span class="mh-meta-value">' + m.horas + '</span></div>' : '')
+    + '</div>'
+    + '<div class="mh-actions mh-actions-' + comuActions.length + '">' + comuActions.join('') + '</div>'
     + '</div></div>'
     + '<div class="comu-mp-body">' + secsHtml + videosHtml 
-    + '<div id="comu-comisiones-section" class="mp-section mp-comisiones"><h2>🕒 Horarios y Comisiones <small style=\'font-size:0.7em;font-weight:500;color:#999;font-family:Barlow,sans-serif\'>(2C 2026)</small></h2><div class="skeleton-comisiones"><div class="skeleton-row"></div><div class="skeleton-row"></div><div class="skeleton-row"></div></div></div>'
+    + '<div id="comu-comisiones-section" class="mp-section mp-comisiones"><h2>Horarios y Comisiones <small style=\'font-size:0.7em;font-weight:500;color:#999;font-family:Barlow,sans-serif\'>(2C 2026)</small></h2><div class="skeleton-comisiones"><div class="skeleton-row"></div><div class="skeleton-row"></div><div class="skeleton-row"></div></div></div>'
       + navHtml
     + '</div>';
 

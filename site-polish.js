@@ -201,7 +201,15 @@
         if (!card.hasAttribute('aria-label')) card.setAttribute('aria-label','Ver detalles de '+ (card.querySelector('.mc-nombre,.mc-title,h3,.rt-card-nombre')?.textContent || card.textContent.split('→')[0]).trim());
       }
       const found=cards.filter(card => card.style.display!=='none').length;
-      count.textContent=found+' '+(found===1?'resultado':'resultados')+(input.value ? ' para tu búsqueda':' en la lista');
+      const hasQuery = Boolean(input.value && input.value.trim());
+      const rtFilterOn = c.id === 'rt' && document.getElementById('rt-btn-analista-filter')?.getAttribute('aria-pressed') === 'true';
+      if (hasQuery || rtFilterOn) {
+        tools.hidden = false;
+        count.textContent=found+' '+(found===1?'resultado':'resultados')+(hasQuery ? ' para tu búsqueda':' en título intermedio');
+      } else {
+        tools.hidden = true;
+        count.textContent='';
+      }
       empty.style.display=found ? 'none':'block';
     }
     window[c.filter]=function(query) { const value=original.apply(this,arguments); refresh(); return value; };

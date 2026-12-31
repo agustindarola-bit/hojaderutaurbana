@@ -18,7 +18,7 @@
   <meta property="og:url" content="https://hojaderutaurbana.netlify.app/guia/">
   <meta property="og:title" content="Dudas y Preguntas Frecuentes · FSOC UBA | Urbana! Sociales">
   <meta property="og:description" content="Todo lo que necesitás saber para cursar en Sociales UBA: SIU Guaraní, tope anual, finales, prórrogas, paros, idiomas y trámite de título.">
-  <meta property="og:image" content="https://hojaderutaurbana.netlify.app/logo-pwa.jpg?v=3">
+  <meta property="og:image" content="https://hojaderutaurbana.netlify.app/og-preview.jpg?v=1">
   <meta property="og:locale" content="es_AR">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -91,6 +91,7 @@
       } catch (e) {}
     })();
   </script>
+  <link rel="stylesheet" href="/design-polish.css?v=22">
 </head>
 <body class="guia-body">
   <div id="faq-guia-root" data-career="cp">
@@ -114,7 +115,7 @@
       <div class="guia-nav-inner">
         <a class="guia-brand" data-guia-home-link href="/"><span class="guia-brand-logo">URBANA<span>!</span></span><small>Preguntas Frecuentes · FSOC UBA</small></a>
         <div class="guia-nav-actions">
-          <a class="guia-back-link" data-guia-home-link href="/">← Volver a la Home</a>
+          <a class="guia-back-link" data-guia-home-link href="/">← Volver al inicio</a>
           <button type="button" class="guia-print-btn" onclick="window.print()">🖨️ Imprimir / PDF</button>
         </div>
       </div>
@@ -132,16 +133,16 @@
       <!-- Toolbar -->
       <div class="guia-toolbar">
         <div class="guia-search-wrap">
-          <span class="faq-search-icon" aria-hidden="true">🔍</span>
-          <input type="search" id="guia-search-input" placeholder="Buscá por palabra clave (ej. TAD, oyente, prórroga, T/P, Salceek, paros)..." aria-label="Buscar en la guía de preguntas frecuentes">
+          <svg class="guia-search-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="guia-search-input" placeholder="Buscá por tema (SIU, finales, TAD...)" aria-label="Buscar en la guía de preguntas frecuentes">
           <button type="button" id="guia-search-clear" hidden aria-label="Limpiar búsqueda">✕</button>
         </div>
         <div class="guia-toolbar-row">
           <div class="guia-kind-pills" role="group" aria-label="Filtrar por tipo de información">
             <button type="button" class="faq-chip active" data-guia-kind="all">Todas</button>
-            <button type="button" class="faq-chip" data-guia-kind="reglamento">📋 Reglamento / SIU</button>
-            <button type="button" class="faq-chip" data-guia-kind="experiencia">💬 Experiencia estudiantil</button>
-            <button type="button" class="faq-chip" data-guia-kind="tramite">🏛️ Trámites / Mails</button>
+            <button type="button" class="faq-chip" data-guia-kind="reglamento">Reglamento / SIU</button>
+            <button type="button" class="faq-chip" data-guia-kind="experiencia">Experiencia estudiantil</button>
+            <button type="button" class="faq-chip" data-guia-kind="tramite">Trámites / Mails</button>
           </div>
           <div class="guia-toolbar-actions">
             <button type="button" class="guia-tool-btn" id="guia-expand-all">Expandir todas</button>
@@ -244,7 +245,7 @@
     </footer>
   </div>
 
-  <script src="/everyday-ui.js?v=1" defer></script>
+  <script src="/everyday-ui.js?v=9" defer></script>
   <script src="/script-faq.js?v=2" defer></script>
 </body>
 </html>

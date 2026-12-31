@@ -1,4 +1,4 @@
-.everyday-notice{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:1000000;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 24px);padding:12px 16px;border-radius:14px;background:#203f2b;color:#fff;box-shadow:0 8px 30px #10241733;font:500 .9rem/1.5 system-ui}
+.everyday-notice{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:1000000;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100% - 24px);padding:12px 16px;border-radius:14px;background:#203f2b;color:#fff;box-shadow:0 8px 30px #10241733;font:500 .9rem/1.5 system-ui}
 .everyday-notice[hidden],.everyday-notice button[hidden]{display:none}
 .everyday-notice button{min-width:44px;min-height:44px;background:transparent;color:white;border:1px solid #ffffff66;border-radius:8px;padding:7px 12px;font:600 .85rem system-ui;cursor:pointer}
 .everyday-notice [data-close]{border:0;padding:0;font-size:1.3rem}
