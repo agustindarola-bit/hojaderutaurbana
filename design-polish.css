@@ -2296,7 +2296,7 @@ body:has(
   color: #f4a3a8 !important;
 }
 
-/* 3. Título monumental HOJA DE RUTA en una línea nítida */
+/* 3. Título monumental HOJA / DE RUTA en 2 líneas apiladas (afiche editorial) */
 #career-cp .hero h1,
 #career-comu .comu-hero h1,
 #career-rt .rt-hero h1 {
@@ -2305,47 +2305,38 @@ body:has(
   width: 100% !important;
   font-family: 'Bebas Neue', sans-serif !important;
   font-weight: 400 !important;
-  font-size: clamp(3.4rem, 11vw, 5.75rem) !important;
-  line-height: 0.88 !important;
+  font-size: clamp(5.2rem, 11vw, 8rem) !important;
+  line-height: 0.84 !important;
   letter-spacing: 0.015em !important;
   color: #ffffff !important;
-  margin: 0 0 8px 0 !important;
+  margin: 0 0 24px 0 !important;
   text-align: left !important;
-  text-shadow: 0 3px 22px rgba(0, 0, 0, 0.38) !important;
+  text-shadow: 0 4px 26px rgba(0, 0, 0, 0.38) !important;
 }
 
 #career-cp .hero h1 br,
 #career-comu .comu-hero h1 br,
 #career-rt .rt-hero h1 br {
-  display: none !important;
+  display: inline !important;
 }
 
 #career-cp .hero h1 span,
 #career-comu .comu-hero h1 span,
 #career-rt .rt-hero h1 span {
   color: #ffffff !important;
-  margin-left: 0.14em;
+  margin-left: 0 !important;
   background: none !important;
   -webkit-text-fill-color: #ffffff !important;
 }
 
-/* 4. Bajada limpia con buen cuerpo sobre fotografía */
+/* 4. Sin bajada descriptiva: protagonismo total del título y la fachada */
 #career-cp .hero .hero-copy,
 #career-comu .comu-hero .hero-copy,
 #career-rt .rt-hero .rt-hero-copy {
-  order: 4 !important;
-  font-family: 'Barlow', sans-serif !important;
-  font-size: clamp(0.96rem, 2.2vw, 1.12rem) !important;
-  font-weight: 500 !important;
-  line-height: 1.52 !important;
-  color: rgba(255, 255, 255, 0.94) !important;
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45) !important;
-  margin: 0 0 26px 0 !important;
-  max-width: 500px !important;
-  text-align: left !important;
+  display: none !important;
 }
 
-/* 5. CTA Opción 1 · Bloque crema editorial con pastilla de flecha en el color de la carrera */
+/* 5. CTA Opción 1 · Bloque crema simétrico alineado al ancho de DE RUTA */
 #career-cp .hero .hero-cta,
 #career-comu .comu-hero .hero-cta,
 #career-rt .rt-hero .rt-hero-cta {
@@ -2353,17 +2344,17 @@ body:has(
   align-self: flex-start !important;
   display: inline-flex !important;
   align-items: center !important;
-  justify-content: space-between !important;
-  gap: 16px !important;
-  min-height: 50px !important;
-  min-width: 224px;
-  padding: 9px 10px 9px 22px !important;
+  justify-content: center !important;
+  gap: 14px !important;
+  min-height: 52px !important;
+  min-width: 288px;
+  padding: 10px 22px !important;
   border-radius: 6px !important;
   border: none !important;
   background: #faf7f0 !important;
   color: #161412 !important;
   font-family: 'Barlow', sans-serif !important;
-  font-size: 0.96rem !important;
+  font-size: 0.98rem !important;
   font-weight: 800 !important;
   letter-spacing: 0.01em !important;
   text-transform: none !important;
@@ -2572,12 +2563,22 @@ body:has(
     margin: auto 0 8px 0 !important;
   }
 
+  #career-cp .hero h1,
+  #career-comu .comu-hero h1,
+  #career-rt .rt-hero h1 {
+    font-size: clamp(4.6rem, 22vw, 6.2rem) !important;
+    line-height: 0.84 !important;
+    margin: 0 0 22px 0 !important;
+  }
+
   #career-cp .hero .hero-cta,
   #career-comu .comu-hero .hero-cta,
   #career-rt .rt-hero .rt-hero-cta {
     width: 100% !important;
     min-width: 0 !important;
-    padding: 9px 10px 9px 20px !important;
+    justify-content: center !important;
+    gap: 14px !important;
+    padding: 10px 20px !important;
     margin: 0 0 auto 0 !important;
   }
 
