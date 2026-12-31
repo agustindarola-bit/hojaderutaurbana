@@ -2529,8 +2529,16 @@ body:has(
   #career-cp .hero,
   #career-comu .comu-hero,
   #career-rt .rt-hero {
-    min-height: auto !important;
-    padding: 72px 20px 30px !important;
+    min-height: calc(100vh - 56px) !important;
+    min-height: calc(100dvh - 56px) !important;
+    padding: 72px 20px 28px !important;
+  }
+
+  body:has(#registro-banner:not([style*="display: none"]):not([style*="display:none"])) #career-cp .hero,
+  body:has(#registro-banner:not([style*="display: none"]):not([style*="display:none"])) #career-comu .comu-hero,
+  body:has(#registro-banner:not([style*="display: none"]):not([style*="display:none"])) #career-rt .rt-hero {
+    min-height: calc(100vh - 134px) !important;
+    min-height: calc(100dvh - 134px) !important;
   }
 
   #career-cp .hero {
@@ -2555,13 +2563,13 @@ body:has(
   #career-comu .comu-hero .hero-logo-img,
   #career-rt .rt-hero .rt-hero-logo-img {
     height: 34px !important;
-    margin: 0 auto 24px !important;
+    margin: 0 auto 20px !important;
   }
 
   #career-cp .hero .badge,
   #career-comu .comu-hero .comu-badge,
   #career-rt .rt-hero .rt-badge {
-    margin: 0 0 8px 0 !important;
+    margin: auto 0 8px 0 !important;
   }
 
   #career-cp .hero .hero-cta,
@@ -2570,7 +2578,7 @@ body:has(
     width: 100% !important;
     min-width: 0 !important;
     padding: 9px 10px 9px 20px !important;
-    margin: 0 0 22px 0 !important;
+    margin: 0 0 auto 0 !important;
   }
 
   #career-cp .hero .hero-tools-row,
@@ -2579,7 +2587,7 @@ body:has(
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 2px 18px !important;
-    margin: 0 !important;
+    margin: 24px 0 0 0 !important;
     padding-top: 14px !important;
   }
 
