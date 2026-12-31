@@ -2174,8 +2174,8 @@ body:has(
   background-repeat: no-repeat !important;
   -webkit-mask-image: none !important;
   mask-image: none !important;
-  min-height: 540px !important;
-  padding: 54px 22px 38px !important;
+  min-height: 556px !important;
+  padding: 82px 24px 44px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -2244,7 +2244,7 @@ body:has(
   height: 36px !important;
   width: auto !important;
   max-width: 180px !important;
-  margin: 0 auto 36px !important;
+  margin: 0 auto 32px !important;
   opacity: 0.96 !important;
   filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45)) !important;
 }
@@ -2283,6 +2283,8 @@ body:has(
 #career-comu .comu-hero h1,
 #career-rt .rt-hero h1 {
   order: 3 !important;
+  align-self: flex-start !important;
+  width: 100% !important;
   font-family: 'Bebas Neue', sans-serif !important;
   font-weight: 400 !important;
   font-size: clamp(3.35rem, 12.5vw, 5.2rem) !important;
@@ -2430,14 +2432,14 @@ body:has(
   #career-comu .comu-hero,
   #career-rt .rt-hero {
     min-height: auto !important;
-    padding: 34px 20px 30px !important;
+    padding: 72px 20px 32px !important;
   }
 
   #career-cp .hero .hero-logo-img,
   #career-comu .comu-hero .hero-logo-img,
   #career-rt .rt-hero .rt-hero-logo-img {
-    height: 30px !important;
-    margin: 0 auto 28px !important;
+    height: 34px !important;
+    margin: 0 auto 24px !important;
   }
 
   #career-cp .hero .hero-cta,
