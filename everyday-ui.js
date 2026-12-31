@@ -305,7 +305,7 @@
       const arr = document.createElement('span');
       arr.className = 'dp-hero-tool-arr';
       arr.setAttribute('aria-hidden', 'true');
-      arr.textContent = '→';
+      arr.textContent = '↗';
       el.replaceChildren(label, arr);
     });
   }

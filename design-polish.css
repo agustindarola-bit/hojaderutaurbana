@@ -2161,9 +2161,10 @@ body:has(
 }
 
 /* --------------------------------------------------------------------------
-   17. PORTADA OPCIÓN 3 · FOTO REAL FSOC UBA (CP, Comu y RT)
-   Fachada real de Sociales de fondo, velo teñido por carrera, logo URBANA!
-   centrado arriba, sin pill "FSOC UBA", y las 5 herramientas ordenadas.
+   17. PORTADA OPCIÓN 3C · FOTO REAL FSOC UBA + ÍNDICE TIPOGRÁFICO (CP, Comu y RT)
+   Pantalla completa en PC, fachada real de Sociales, logo URBANA! centrado
+   arriba, sin pill "FSOC UBA", CTA principal protagonista y las 5 herramientas
+   como índice editorial limpio sin cajas traslúcidas.
    -------------------------------------------------------------------------- */
 #career-cp .hero,
 #career-comu .comu-hero,
@@ -2174,11 +2175,13 @@ body:has(
   background-repeat: no-repeat !important;
   -webkit-mask-image: none !important;
   mask-image: none !important;
-  min-height: 556px !important;
-  padding: 82px 24px 44px !important;
+  min-height: calc(100vh - 102px) !important;
+  min-height: calc(100svh - 102px) !important;
+  padding: 78px 36px 38px !important;
   display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: stretch !important;
   text-align: left !important;
   border-bottom: 2px solid #161412;
   position: relative;
@@ -2186,21 +2189,21 @@ body:has(
 
 #career-cp .hero {
   background-image:
-    linear-gradient(180deg, rgba(11, 31, 16, 0.70) 0%, rgba(11, 31, 16, 0.78) 54%, rgba(11, 31, 16, 0.94) 100%),
+    linear-gradient(180deg, rgba(11, 31, 16, 0.66) 0%, rgba(11, 31, 16, 0.74) 55%, rgba(9, 24, 13, 0.94) 100%),
     url('/hero-fsoc.jpg') !important;
 }
 
 #career-comu .comu-hero {
   background-color: #2c1006 !important;
   background-image:
-    linear-gradient(180deg, rgba(48, 18, 6, 0.70) 0%, rgba(48, 18, 6, 0.80) 54%, rgba(36, 12, 4, 0.95) 100%),
+    linear-gradient(180deg, rgba(44, 16, 5, 0.66) 0%, rgba(44, 16, 5, 0.74) 55%, rgba(28, 10, 3, 0.94) 100%),
     url('/hero-fsoc.jpg') !important;
 }
 
 #career-rt .rt-hero {
   background-color: #25090c !important;
   background-image:
-    linear-gradient(180deg, rgba(40, 9, 13, 0.70) 0%, rgba(40, 9, 13, 0.80) 54%, rgba(30, 6, 9, 0.95) 100%),
+    linear-gradient(180deg, rgba(40, 9, 13, 0.66) 0%, rgba(40, 9, 13, 0.74) 55%, rgba(26, 5, 8, 0.94) 100%),
     url('/hero-fsoc.jpg') !important;
 }
 
@@ -2222,8 +2225,9 @@ body:has(
 #career-cp .hero .hero-inner,
 #career-comu .comu-hero .hero-inner,
 #career-rt .rt-hero .rt-hero-inner {
+  flex: 1 1 auto !important;
   width: 100%;
-  max-width: 860px !important;
+  max-width: 1040px !important;
   margin: 0 auto !important;
   padding: 0 !important;
   display: flex !important;
@@ -2241,15 +2245,15 @@ body:has(
   order: 1 !important;
   align-self: center !important;
   display: block !important;
-  height: 36px !important;
+  height: 38px !important;
   width: auto !important;
-  max-width: 180px !important;
-  margin: 0 auto 32px !important;
+  max-width: 190px !important;
+  margin: 0 auto 24px !important;
   opacity: 0.96 !important;
-  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45)) !important;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.45)) !important;
 }
 
-/* 2. Etiqueta limpia de carrera (sin pill "FSOC · UBA") */
+/* 2. Etiqueta limpia de carrera (sin pill "FSOC · UBA") — centra verticalmente el bloque titular en PC */
 #career-cp .hero .badge,
 #career-comu .comu-hero .comu-badge,
 #career-rt .rt-hero .rt-badge {
@@ -2259,13 +2263,13 @@ body:has(
   border: none !important;
   border-radius: 0 !important;
   padding: 0 !important;
-  margin: 0 0 6px 0 !important;
+  margin: auto 0 8px 0 !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
   font-family: 'Barlow', sans-serif !important;
-  font-size: 0.78rem !important;
+  font-size: 0.82rem !important;
   font-weight: 800 !important;
-  letter-spacing: 0.12em !important;
+  letter-spacing: 0.14em !important;
   text-transform: uppercase !important;
   color: #8ef0b0 !important;
 }
@@ -2287,13 +2291,13 @@ body:has(
   width: 100% !important;
   font-family: 'Bebas Neue', sans-serif !important;
   font-weight: 400 !important;
-  font-size: clamp(3.35rem, 12.5vw, 5.2rem) !important;
-  line-height: 0.9 !important;
+  font-size: clamp(3.4rem, 11vw, 5.75rem) !important;
+  line-height: 0.88 !important;
   letter-spacing: 0.015em !important;
   color: #ffffff !important;
-  margin: 0 0 12px 0 !important;
+  margin: 0 0 14px 0 !important;
   text-align: left !important;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35) !important;
+  text-shadow: 0 3px 22px rgba(0, 0, 0, 0.35) !important;
 }
 
 #career-cp .hero h1 br,
@@ -2317,16 +2321,16 @@ body:has(
 #career-rt .rt-hero .rt-hero-copy {
   order: 4 !important;
   font-family: 'Barlow', sans-serif !important;
-  font-size: clamp(0.95rem, 2.5vw, 1.08rem) !important;
+  font-size: clamp(0.96rem, 2.2vw, 1.12rem) !important;
   font-weight: 400 !important;
   line-height: 1.5 !important;
   color: rgba(255, 255, 255, 0.9) !important;
-  margin: 0 0 22px 0 !important;
-  max-width: 520px !important;
+  margin: 0 0 26px 0 !important;
+  max-width: 540px !important;
   text-align: left !important;
 }
 
-/* 5. CTA Principal blanco de alto contraste */
+/* 5. Único botón protagonista: CTA blanco sólido en cápsula limpia */
 #career-cp .hero .hero-cta,
 #career-comu .comu-hero .hero-cta,
 #career-rt .rt-hero .rt-hero-cta {
@@ -2335,66 +2339,90 @@ body:has(
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 8px !important;
-  min-height: 46px !important;
-  min-width: 220px;
-  padding: 12px 24px !important;
-  border-radius: 9px !important;
+  gap: 10px !important;
+  min-height: 48px !important;
+  min-width: 224px;
+  padding: 13px 28px !important;
+  border-radius: 999px !important;
   border: none !important;
   background: #ffffff !important;
-  color: #131f17 !important;
+  color: #161412 !important;
   font-family: 'Barlow', sans-serif !important;
-  font-size: 0.94rem !important;
+  font-size: 0.96rem !important;
   font-weight: 800 !important;
   letter-spacing: 0.01em !important;
   text-transform: none !important;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24) !important;
-  margin: 0 0 14px 0 !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28) !important;
+  margin: 0 0 auto 0 !important;
 }
 
 #career-cp .hero .hero-cta:hover,
 #career-comu .comu-hero .hero-cta:hover,
 #career-rt .rt-hero .rt-hero-cta:hover {
-  background: #f5f7f5 !important;
+  background: #f5f3ee !important;
   transform: translateY(-1px);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3) !important;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34) !important;
 }
 
-/* 6. Todas las herramientas ordenadas (5 accesos sin emojis) */
+/* 6. Índice tipográfico sin cajitas anclado al pie de la portada */
 #career-cp .hero .hero-tools-row,
 #career-comu .comu-hero .hero-tools-row,
 #career-rt .rt-hero .hero-tools-row {
   order: 6 !important;
   display: flex !important;
   flex-wrap: wrap !important;
-  gap: 8px !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 10px 26px !important;
   width: 100% !important;
   max-width: none !important;
-  margin: 6px 0 0 0 !important;
-  padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
-  justify-content: flex-start !important;
+  margin: 28px 0 0 0 !important;
+  padding-top: 18px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+#career-cp .hero .hero-tools-row::before,
+#career-comu .comu-hero .hero-tools-row::before,
+#career-rt .rt-hero .hero-tools-row::before {
+  content: 'HERRAMIENTAS';
+  margin-right: auto;
+  font-family: 'Barlow', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8ef0b0;
+  white-space: nowrap;
+}
+
+#career-comu .comu-hero .hero-tools-row::before {
+  color: #ffb27a;
+}
+
+#career-rt .rt-hero .hero-tools-row::before {
+  color: #f4a3a8;
 }
 
 #career-cp .hero .hero-tool-pill,
 #career-comu .comu-hero .hero-tool-pill,
 #career-rt .rt-hero .hero-tool-pill {
   display: inline-flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 8px !important;
+  align-items: baseline !important;
+  justify-content: flex-start !important;
+  gap: 6px !important;
   width: auto !important;
-  flex: 1 1 auto !important;
-  min-height: 40px !important;
-  padding: 9px 12px !important;
-  border-radius: 8px !important;
-  background: rgba(255, 255, 255, 0.11) !important;
-  border: 1px solid rgba(255, 255, 255, 0.28) !important;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  flex: 0 0 auto !important;
+  min-height: 32px !important;
+  padding: 5px 0 4px !important;
+  border: none !important;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.36) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   color: #ffffff !important;
   font-family: 'Barlow', sans-serif !important;
-  font-size: 0.82rem !important;
+  font-size: 0.92rem !important;
   font-weight: 700 !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
@@ -2402,29 +2430,45 @@ body:has(
   text-align: left !important;
   white-space: nowrap !important;
   box-shadow: none !important;
+  cursor: pointer;
   touch-action: manipulation;
-  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s var(--dp-spring) !important;
+  transition: border-color 0.16s ease, color 0.16s ease, opacity 0.16s ease, transform 0.16s var(--dp-spring) !important;
 }
 
 #career-cp .hero .hero-tool-pill:hover,
 #career-comu .comu-hero .hero-tool-pill:hover,
 #career-rt .rt-hero .hero-tool-pill:hover {
-  background: rgba(255, 255, 255, 0.2) !important;
-  border-color: rgba(255, 255, 255, 0.56) !important;
+  background: transparent !important;
+  border-bottom-color: #ffffff !important;
   transform: translateY(-1px);
 }
 
 #career-cp .hero .hero-tool-pill:active,
 #career-comu .comu-hero .hero-tool-pill:active,
 #career-rt .rt-hero .hero-tool-pill:active {
-  transform: scale(0.965) !important;
+  opacity: 0.78;
+  transform: scale(0.97) !important;
   transition-duration: 90ms !important;
 }
 
 .dp-hero-tool-arr {
   flex-shrink: 0;
-  opacity: 0.72;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #8ef0b0;
+  transition: transform 0.16s ease;
+}
+
+#career-comu .dp-hero-tool-arr {
+  color: #ffb27a;
+}
+
+#career-rt .dp-hero-tool-arr {
+  color: #f4a3a8;
+}
+
+.hero-tool-pill:hover .dp-hero-tool-arr {
+  transform: translate(2px, -2px);
 }
 
 @media (max-width: 820px) {
@@ -2432,7 +2476,7 @@ body:has(
   #career-comu .comu-hero,
   #career-rt .rt-hero {
     min-height: auto !important;
-    padding: 72px 20px 32px !important;
+    padding: 72px 20px 30px !important;
   }
 
   #career-cp .hero .hero-logo-img,
@@ -2442,11 +2486,18 @@ body:has(
     margin: 0 auto 24px !important;
   }
 
+  #career-cp .hero .badge,
+  #career-comu .comu-hero .comu-badge,
+  #career-rt .rt-hero .rt-badge {
+    margin: 0 0 6px 0 !important;
+  }
+
   #career-cp .hero .hero-cta,
   #career-comu .comu-hero .hero-cta,
   #career-rt .rt-hero .rt-hero-cta {
     width: 100% !important;
     min-width: 0 !important;
+    margin: 0 0 22px 0 !important;
   }
 
   #career-cp .hero .hero-tools-row,
@@ -2454,15 +2505,28 @@ body:has(
   #career-rt .rt-hero .hero-tools-row {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 8px !important;
+    gap: 2px 18px !important;
+    margin: 0 !important;
+    padding-top: 14px !important;
+  }
+
+  #career-cp .hero .hero-tools-row::before,
+  #career-comu .comu-hero .hero-tools-row::before,
+  #career-rt .rt-hero .hero-tools-row::before {
+    grid-column: 1 / -1;
+    margin: 0 0 6px 0;
   }
 
   #career-cp .hero .hero-tool-pill,
   #career-comu .comu-hero .hero-tool-pill,
   #career-rt .rt-hero .hero-tool-pill {
     width: 100% !important;
-    flex: none !important;
-    padding: 9px 11px !important;
+    min-height: 42px !important;
+    padding: 9px 0 !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.24) !important;
+    font-size: 0.86rem !important;
   }
 
   #career-cp .hero .hero-tools-row > :last-child,
@@ -2477,7 +2541,7 @@ body:has(
   #career-comu .comu-hero .hero-tool-pill,
   #career-rt .rt-hero .hero-tool-pill {
     white-space: normal !important;
-    font-size: 0.78rem !important;
+    font-size: 0.82rem !important;
   }
 }
 
