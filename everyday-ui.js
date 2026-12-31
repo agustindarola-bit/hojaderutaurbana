@@ -278,6 +278,36 @@
       tryRtLinks();
       new MutationObserver(tryRtLinks).observe(rtLinksContent, {childList:true});
     }
+
+    // 7. Hero Option 3 · Clean career labels (no "FSOC UBA"), absolute logo path & emoji-free tools
+    const cpBadge = document.querySelector('#career-cp .hero .badge');
+    if(cpBadge) cpBadge.textContent = 'Ciencia Política';
+    const comuBadge = document.querySelector('#career-comu .comu-hero .comu-badge');
+    if(comuBadge) comuBadge.textContent = 'Comunicación';
+    const rtBadge = document.querySelector('#career-rt .rt-hero .rt-badge');
+    if(rtBadge) rtBadge.textContent = 'Relaciones del Trabajo';
+
+    document.querySelectorAll('.hero-logo-img, .rt-hero-logo-img').forEach(img=>{
+      const s = img.getAttribute('src') || '';
+      if(s && !s.startsWith('/') && !s.startsWith('http')) img.setAttribute('src', '/' + s);
+    });
+
+    document.querySelectorAll('.hero-tools-row .hero-tool-pill').forEach(el=>{
+      if(el.dataset.dpHeroToolReady) return;
+      el.dataset.dpHeroToolReady = '1';
+      const clean = el.textContent.replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u, '').trim();
+      const shortMap = {
+        'Ver mi progreso': 'Mi progreso',
+        'Preguntas frecuentes': 'Preguntas frecuentes'
+      };
+      const label = document.createElement('span');
+      label.textContent = shortMap[clean] || clean;
+      const arr = document.createElement('span');
+      arr.className = 'dp-hero-tool-arr';
+      arr.setAttribute('aria-hidden', 'true');
+      arr.textContent = '→';
+      el.replaceChildren(label, arr);
+    });
   }
 
   if(document.readyState==='loading'){

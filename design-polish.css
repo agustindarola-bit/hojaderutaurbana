@@ -2160,6 +2160,324 @@ body:has(
   transform: translate(2px, -2px);
 }
 
+/* --------------------------------------------------------------------------
+   17. PORTADA OPCIÓN 3 · FOTO REAL FSOC UBA (CP, Comu y RT)
+   Fachada real de Sociales de fondo, velo teñido por carrera, logo URBANA!
+   centrado arriba, sin pill "FSOC UBA", y las 5 herramientas ordenadas.
+   -------------------------------------------------------------------------- */
+#career-cp .hero,
+#career-comu .comu-hero,
+#career-rt .rt-hero {
+  background-color: #0e2414 !important;
+  background-size: cover !important;
+  background-position: center 34% !important;
+  background-repeat: no-repeat !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  min-height: 540px !important;
+  padding: 54px 22px 38px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: left !important;
+  border-bottom: 2px solid #161412;
+  position: relative;
+}
+
+#career-cp .hero {
+  background-image:
+    linear-gradient(180deg, rgba(11, 31, 16, 0.70) 0%, rgba(11, 31, 16, 0.78) 54%, rgba(11, 31, 16, 0.94) 100%),
+    url('/hero-fsoc.jpg') !important;
+}
+
+#career-comu .comu-hero {
+  background-color: #2c1006 !important;
+  background-image:
+    linear-gradient(180deg, rgba(48, 18, 6, 0.70) 0%, rgba(48, 18, 6, 0.80) 54%, rgba(36, 12, 4, 0.95) 100%),
+    url('/hero-fsoc.jpg') !important;
+}
+
+#career-rt .rt-hero {
+  background-color: #25090c !important;
+  background-image:
+    linear-gradient(180deg, rgba(40, 9, 13, 0.70) 0%, rgba(40, 9, 13, 0.80) 54%, rgba(30, 6, 9, 0.95) 100%),
+    url('/hero-fsoc.jpg') !important;
+}
+
+#career-cp .hero::before,
+#career-cp .hero::after,
+#career-comu .comu-hero::before,
+#career-comu .comu-hero::after,
+#career-rt .rt-hero::before,
+#career-rt .rt-hero::after,
+.hero-noise,
+.hero-blob,
+.rt-hero-blob,
+#career-cp .hero .hero-sub,
+#career-comu .comu-hero .hero-sub,
+#career-rt .rt-hero .rt-hero-sub {
+  display: none !important;
+}
+
+#career-cp .hero .hero-inner,
+#career-comu .comu-hero .hero-inner,
+#career-rt .rt-hero .rt-hero-inner {
+  width: 100%;
+  max-width: 860px !important;
+  margin: 0 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  text-align: left !important;
+  position: relative;
+  z-index: 2;
+}
+
+/* 1. Logo oficial centrado arriba */
+#career-cp .hero .hero-logo-img,
+#career-comu .comu-hero .hero-logo-img,
+#career-rt .rt-hero .rt-hero-logo-img {
+  order: 1 !important;
+  align-self: center !important;
+  display: block !important;
+  height: 36px !important;
+  width: auto !important;
+  max-width: 180px !important;
+  margin: 0 auto 36px !important;
+  opacity: 0.96 !important;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45)) !important;
+}
+
+/* 2. Etiqueta limpia de carrera (sin pill "FSOC · UBA") */
+#career-cp .hero .badge,
+#career-comu .comu-hero .comu-badge,
+#career-rt .rt-hero .rt-badge {
+  order: 2 !important;
+  align-self: flex-start !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 0 0 6px 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  font-family: 'Barlow', sans-serif !important;
+  font-size: 0.78rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: #8ef0b0 !important;
+}
+
+#career-comu .comu-hero .comu-badge {
+  color: #ffb27a !important;
+}
+
+#career-rt .rt-hero .rt-badge {
+  color: #f4a3a8 !important;
+}
+
+/* 3. Título monumental HOJA DE RUTA en una línea nítida */
+#career-cp .hero h1,
+#career-comu .comu-hero h1,
+#career-rt .rt-hero h1 {
+  order: 3 !important;
+  font-family: 'Bebas Neue', sans-serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(3.35rem, 12.5vw, 5.2rem) !important;
+  line-height: 0.9 !important;
+  letter-spacing: 0.015em !important;
+  color: #ffffff !important;
+  margin: 0 0 12px 0 !important;
+  text-align: left !important;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35) !important;
+}
+
+#career-cp .hero h1 br,
+#career-comu .comu-hero h1 br,
+#career-rt .rt-hero h1 br {
+  display: none !important;
+}
+
+#career-cp .hero h1 span,
+#career-comu .comu-hero h1 span,
+#career-rt .rt-hero h1 span {
+  color: #ffffff !important;
+  margin-left: 0.14em;
+  background: none !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* 4. Bajada limpia */
+#career-cp .hero .hero-copy,
+#career-comu .comu-hero .hero-copy,
+#career-rt .rt-hero .rt-hero-copy {
+  order: 4 !important;
+  font-family: 'Barlow', sans-serif !important;
+  font-size: clamp(0.95rem, 2.5vw, 1.08rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  margin: 0 0 22px 0 !important;
+  max-width: 520px !important;
+  text-align: left !important;
+}
+
+/* 5. CTA Principal blanco de alto contraste */
+#career-cp .hero .hero-cta,
+#career-comu .comu-hero .hero-cta,
+#career-rt .rt-hero .rt-hero-cta {
+  order: 5 !important;
+  align-self: flex-start !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  min-height: 46px !important;
+  min-width: 220px;
+  padding: 12px 24px !important;
+  border-radius: 9px !important;
+  border: none !important;
+  background: #ffffff !important;
+  color: #131f17 !important;
+  font-family: 'Barlow', sans-serif !important;
+  font-size: 0.94rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24) !important;
+  margin: 0 0 14px 0 !important;
+}
+
+#career-cp .hero .hero-cta:hover,
+#career-comu .comu-hero .hero-cta:hover,
+#career-rt .rt-hero .rt-hero-cta:hover {
+  background: #f5f7f5 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* 6. Todas las herramientas ordenadas (5 accesos sin emojis) */
+#career-cp .hero .hero-tools-row,
+#career-comu .comu-hero .hero-tools-row,
+#career-rt .rt-hero .hero-tools-row {
+  order: 6 !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  width: 100% !important;
+  margin: 6px 0 0 0 !important;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  justify-content: flex-start !important;
+}
+
+#career-cp .hero .hero-tool-pill,
+#career-comu .comu-hero .hero-tool-pill,
+#career-rt .rt-hero .hero-tool-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  width: auto !important;
+  flex: 1 1 auto !important;
+  min-height: 40px !important;
+  padding: 9px 12px !important;
+  border-radius: 8px !important;
+  background: rgba(255, 255, 255, 0.11) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #ffffff !important;
+  font-family: 'Barlow', sans-serif !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  text-decoration: none !important;
+  text-align: left !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+  touch-action: manipulation;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s var(--dp-spring) !important;
+}
+
+#career-cp .hero .hero-tool-pill:hover,
+#career-comu .comu-hero .hero-tool-pill:hover,
+#career-rt .rt-hero .hero-tool-pill:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-color: rgba(255, 255, 255, 0.56) !important;
+  transform: translateY(-1px);
+}
+
+#career-cp .hero .hero-tool-pill:active,
+#career-comu .comu-hero .hero-tool-pill:active,
+#career-rt .rt-hero .hero-tool-pill:active {
+  transform: scale(0.965) !important;
+  transition-duration: 90ms !important;
+}
+
+.dp-hero-tool-arr {
+  flex-shrink: 0;
+  opacity: 0.72;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 820px) {
+  #career-cp .hero,
+  #career-comu .comu-hero,
+  #career-rt .rt-hero {
+    min-height: auto !important;
+    padding: 34px 20px 30px !important;
+  }
+
+  #career-cp .hero .hero-logo-img,
+  #career-comu .comu-hero .hero-logo-img,
+  #career-rt .rt-hero .rt-hero-logo-img {
+    height: 30px !important;
+    margin: 0 auto 28px !important;
+  }
+
+  #career-cp .hero .hero-cta,
+  #career-comu .comu-hero .hero-cta,
+  #career-rt .rt-hero .rt-hero-cta {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  #career-cp .hero .hero-tools-row,
+  #career-comu .comu-hero .hero-tools-row,
+  #career-rt .rt-hero .hero-tools-row {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  #career-cp .hero .hero-tool-pill,
+  #career-comu .comu-hero .hero-tool-pill,
+  #career-rt .rt-hero .hero-tool-pill {
+    width: 100% !important;
+    flex: none !important;
+    padding: 9px 11px !important;
+  }
+
+  #career-cp .hero .hero-tools-row > :last-child,
+  #career-comu .comu-hero .hero-tools-row > :last-child,
+  #career-rt .rt-hero .hero-tools-row > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 350px) {
+  #career-cp .hero .hero-tool-pill,
+  #career-comu .comu-hero .hero-tool-pill,
+  #career-rt .rt-hero .hero-tool-pill {
+    white-space: normal !important;
+    font-size: 0.78rem !important;
+  }
+}
+
+
 
 
 
