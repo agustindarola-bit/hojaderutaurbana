@@ -1764,6 +1764,399 @@ body:has(
   }
 }
 
+/* --------------------------------------------------------------------------
+   15. 2A · ¿POR QUÉ CREAR UNA CUENTA? (Ficha única compacta numerada 01/02/03)
+   Reemplaza las 3 tarjetas gigantes con emojis por una sola ficha limpia.
+   -------------------------------------------------------------------------- */
+.beneficios-registro {
+  background: var(--dp-hue-surface) !important;
+  padding: 32px 18px !important;
+  text-align: left !important;
+  border-bottom: 1px solid var(--dp-hue-border);
+}
+
+.beneficios-registro .beneficios-inner {
+  max-width: 780px !important;
+  margin: 0 auto !important;
+  background: #ffffff;
+  border: 1px solid var(--dp-hue-border);
+  border-radius: 12px;
+  padding: 24px 22px 22px;
+  box-shadow: var(--dp-shadow-sm);
+  text-align: left !important;
+}
+
+.dp-cuenta-kicker {
+  font-family: 'Barlow', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--career-accent, #185E29);
+  margin-bottom: 6px;
+}
+
+.beneficios-registro .beneficios-titulo {
+  font-family: 'Barlow', sans-serif !important;
+  font-size: clamp(1.35rem, 3.6vw, 1.65rem) !important;
+  font-weight: 800 !important;
+  text-transform: none !important;
+  letter-spacing: -0.01em !important;
+  color: var(--dp-hue-ink) !important;
+  margin: 0 0 16px !important;
+  text-align: left !important;
+  line-height: 1.2 !important;
+}
+
+.beneficios-registro .beneficios-grid {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  margin: 0 0 18px !important;
+  border-top: 1px solid var(--dp-hue-border);
+}
+
+.beneficios-registro .beneficio-card {
+  display: grid !important;
+  grid-template-columns: 30px minmax(0, 1fr);
+  column-gap: 10px;
+  row-gap: 2px;
+  align-items: start;
+  text-align: left !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--dp-hue-border) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 13px 0 !important;
+}
+
+.beneficios-registro .beneficio-card:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.beneficios-registro .beneficio-icon {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  font-family: 'Barlow', sans-serif !important;
+  font-size: 0.78rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.04em;
+  color: var(--career-accent, #185E29) !important;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  margin: 1px 0 0 0 !important;
+  width: auto !important;
+  height: auto !important;
+  background: none !important;
+}
+
+.beneficios-registro .beneficio-card h3 {
+  grid-column: 2;
+  grid-row: 1;
+  font-family: 'Barlow', sans-serif !important;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  color: var(--dp-hue-ink) !important;
+  margin: 0 0 2px !important;
+  line-height: 1.3 !important;
+}
+
+.beneficios-registro .beneficio-card p {
+  grid-column: 2;
+  grid-row: 2;
+  font-family: 'Barlow', sans-serif !important;
+  font-size: 0.86rem !important;
+  color: var(--dp-hue-muted) !important;
+  margin: 0 !important;
+  line-height: 1.45 !important;
+}
+
+.dp-cuenta-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.beneficios-registro .beneficios-cta {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 18px !important;
+  border-radius: 8px !important;
+  background: var(--career-accent, #185E29) !important;
+  color: #ffffff !important;
+  font-family: 'Barlow', sans-serif !important;
+  font-size: 0.92rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  text-decoration: none;
+  box-shadow: none !important;
+  margin: 0 !important;
+  box-sizing: border-box;
+}
+
+.dp-cuenta-login {
+  display: block;
+  text-align: center;
+  padding: 6px 4px 2px;
+  font-family: 'Barlow', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--dp-hue-muted);
+  text-decoration: none;
+}
+
+.dp-cuenta-login:hover {
+  color: var(--career-accent, #185E29);
+  text-decoration: underline;
+}
+
+@media (min-width: 700px) {
+  .beneficios-registro {
+    padding: 40px 24px !important;
+  }
+
+  .beneficios-registro .beneficios-inner {
+    padding: 28px 30px 26px;
+  }
+
+  .beneficios-registro .beneficios-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+    padding-top: 16px;
+    border-bottom: 1px solid var(--dp-hue-border);
+    padding-bottom: 18px;
+  }
+
+  .beneficios-registro .beneficio-card {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5px;
+    padding: 0 !important;
+    border-bottom: none !important;
+  }
+
+  .dp-cuenta-actions {
+    flex-direction: row;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .beneficios-registro .beneficios-cta {
+    width: auto;
+    padding: 11px 24px !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   16. 3B · LINKS ÚTILES (Tarjetas agrupadas sobre fondo claro · CP, Comu, RT)
+   Elimina el bloque dark-mode gigante con cajitas de ícono repetitivas.
+   -------------------------------------------------------------------------- */
+#links.links-sec,
+#comu-links.comu-links-sec,
+#rt-links.rt-links-sec {
+  background: var(--dp-hue-surface-alt) !important;
+  color: var(--dp-hue-ink) !important;
+  padding: 52px 20px 60px !important;
+  border-top: 1px solid var(--dp-hue-border);
+}
+
+#links .links-inner,
+#comu-links .comu-links-inner,
+#rt-links .rt-links-inner {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+#links .sec-title,
+#comu-links .comu-sec-title,
+#rt-links .rt-sec-title {
+  color: var(--dp-hue-ink) !important;
+  margin-bottom: 6px !important;
+}
+
+#links .sec-title span {
+  color: #185E29 !important;
+}
+
+#comu-links .comu-sec-title span {
+  color: #b84412 !important;
+}
+
+#rt-links .rt-sec-title span {
+  color: #871024 !important;
+}
+
+#links .sec-div,
+#comu-links .comu-sec-div,
+#rt-links .rt-sec-div {
+  background: var(--career-accent, #185E29) !important;
+  margin-bottom: 12px !important;
+}
+
+#links .links-inner > p,
+#comu-links .comu-links-inner > p,
+#rt-links .rt-links-inner > p {
+  color: var(--dp-hue-muted) !important;
+  font-size: 0.94rem !important;
+  margin-bottom: 22px !important;
+}
+
+.dp-links-groups-wrap {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 780px) {
+  .dp-links-groups-wrap {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+.dp-links-group-card {
+  background: #ffffff;
+  border: 1px solid var(--dp-hue-border);
+  border-radius: 12px;
+  padding: 16px 18px 6px;
+  box-shadow: var(--dp-shadow-sm);
+}
+
+#links .links-categoria,
+#comu-links .comu-links-categoria,
+#rt-links .rt-links-categoria {
+  font-family: 'Barlow', sans-serif !important;
+  font-size: 0.72rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  color: var(--career-accent, #185E29) !important;
+  border: none !important;
+  padding: 0 0 10px 0 !important;
+  margin: 0 !important;
+  display: block !important;
+}
+
+#links .links-categoria svg,
+#comu-links .comu-links-categoria svg,
+#rt-links .rt-links-categoria svg {
+  display: none !important;
+}
+
+#links .links-grid,
+#comu-links .comu-links-grid,
+#rt-links .rt-links-grid {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  margin: 0 !important;
+}
+
+#links .link-card,
+#comu-links .comu-link-card,
+#rt-links .rt-link-card {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 22px;
+  grid-template-rows: auto auto;
+  column-gap: 10px;
+  row-gap: 2px;
+  align-items: center;
+  padding: 12px 2px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid var(--dp-hue-border) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+  color: var(--dp-hue-ink) !important;
+  transition: background-color 0.15s ease, transform 0.15s var(--dp-spring) !important;
+}
+
+#links .link-card:hover,
+#comu-links .comu-link-card:hover,
+#rt-links .rt-link-card:hover {
+  background: var(--dp-hue-surface) !important;
+  box-shadow: none !important;
+  transform: none !important;
+  border-color: var(--dp-hue-border) !important;
+}
+
+#links .link-card:active,
+#comu-links .comu-link-card:active,
+#rt-links .rt-link-card:active {
+  transform: scale(0.985) !important;
+}
+
+#links .link-card-icon,
+#comu-links .comu-link-icon,
+#rt-links .rt-link-icon {
+  display: none !important;
+}
+
+#links .link-card-titulo,
+#comu-links .comu-link-titulo,
+#rt-links .rt-link-titulo {
+  grid-column: 1;
+  grid-row: 1;
+  font-family: 'Barlow', sans-serif !important;
+  font-size: 0.94rem !important;
+  font-weight: 700 !important;
+  color: var(--dp-hue-ink) !important;
+  margin: 0 !important;
+  line-height: 1.3 !important;
+}
+
+#links .link-card p,
+#comu-links .comu-link-card p,
+#rt-links .rt-link-card p {
+  grid-column: 1;
+  grid-row: 2;
+  font-family: 'Barlow', sans-serif !important;
+  font-size: 0.82rem !important;
+  color: var(--dp-hue-muted) !important;
+  margin: 0 !important;
+  line-height: 1.4 !important;
+}
+
+#links .link-card .link-url,
+#comu-links .comu-link-card .comu-link-url,
+#rt-links .rt-link-card .rt-link-url {
+  display: none !important;
+}
+
+#links .link-card::after,
+#comu-links .comu-link-card::after,
+#rt-links .rt-link-card::after {
+  content: '↗';
+  grid-column: 2;
+  grid-row: 1 / 3;
+  justify-self: end;
+  align-self: center;
+  font-family: 'Barlow', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--career-accent, #185E29);
+  transition: transform 0.16s var(--dp-decel);
+}
+
+#links .link-card:hover::after,
+#comu-links .comu-link-card:hover::after,
+#rt-links .rt-link-card:hover::after {
+  transform: translate(2px, -2px);
+}
+
+
 
 
 

@@ -216,6 +216,64 @@
         hub.insertAdjacentElement('afterend', head);
       }
     });
+
+    // 5. 2A · Compact numbered Cuenta card (replaces 3 giant emoji cards)
+    document.querySelectorAll('.beneficios-registro').forEach(sec=>{
+      if(sec.dataset.dpCuentaReady) return;
+      sec.dataset.dpCuentaReady='1';
+      const inner = sec.querySelector('.beneficios-inner');
+      const title = sec.querySelector('.beneficios-titulo');
+      if(inner && title && !inner.querySelector('.dp-cuenta-kicker')){
+        const kicker = document.createElement('div');
+        kicker.className = 'dp-cuenta-kicker';
+        kicker.textContent = 'Cuenta gratuita';
+        title.before(kicker);
+      }
+      sec.querySelectorAll('.beneficio-card').forEach((card, idx)=>{
+        const icon = card.querySelector('.beneficio-icon');
+        if(icon) icon.textContent = String(idx + 1).padStart(2, '0');
+      });
+      const cta = sec.querySelector('.beneficios-cta');
+      if(cta && !cta.closest('.dp-cuenta-actions')){
+        const wrap = document.createElement('div');
+        wrap.className = 'dp-cuenta-actions';
+        cta.before(wrap);
+        wrap.appendChild(cta);
+        const login = document.createElement('a');
+        login.className = 'dp-cuenta-login';
+        login.href = '/login.html';
+        login.textContent = 'Ya tengo cuenta · Iniciar sesión';
+        wrap.appendChild(login);
+      }
+    });
+
+    // 6. 3B · Group Links utiles categories into clean white cards (CP, Comu, RT)
+    function groupLinksContainer(container, catSel, gridSel){
+      if(!container || container.dataset.dpLinksGrouped) return;
+      const cats = [...container.querySelectorAll(':scope > ' + catSel)];
+      if(!cats.length) return;
+      container.dataset.dpLinksGrouped = '1';
+      const wrap = document.createElement('div');
+      wrap.className = 'dp-links-groups-wrap';
+      cats[0].before(wrap);
+      cats.forEach(cat=>{
+        const nextGrid = cat.nextElementSibling;
+        const card = document.createElement('div');
+        card.className = 'dp-links-group-card';
+        card.appendChild(cat);
+        if(nextGrid && nextGrid.matches(gridSel)) card.appendChild(nextGrid);
+        wrap.appendChild(card);
+      });
+    }
+
+    groupLinksContainer(document.querySelector('#links .links-inner'), '.links-categoria', '.links-grid');
+    groupLinksContainer(document.querySelector('#comu-links .comu-links-inner'), '.comu-links-categoria', '.comu-links-grid');
+    const rtLinksContent = document.getElementById('rt-links-content');
+    if(rtLinksContent){
+      const tryRtLinks = ()=>groupLinksContainer(rtLinksContent, '.rt-links-categoria', '.rt-links-grid');
+      tryRtLinks();
+      new MutationObserver(tryRtLinks).observe(rtLinksContent, {childList:true});
+    }
   }
 
   if(document.readyState==='loading'){
