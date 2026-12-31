@@ -1451,5 +1451,319 @@ body:has(
   display: none !important;
 }
 
+/* --------------------------------------------------------------------------
+   14. OPCIÓN 3 · ORIENTACIONES CP (Selector compacto + ficha blanca abierta)
+   Elimina el glassmorphism y los íconos flotantes; tinta verde mate #185E29,
+   tipografía Bebas Neue crema y una ficha nítida siempre legible debajo.
+   -------------------------------------------------------------------------- */
+#orientaciones {
+  scroll-margin-top: 102px;
+}
+
+#career-cp .ori-bg {
+  background: #185E29 !important;
+  color: #F7F3E8 !important;
+  padding: 52px 24px 56px !important;
+  border-top: 2px solid #161412;
+  border-bottom: 2px solid #161412;
+}
+
+#career-cp .ori-inner {
+  max-width: 960px;
+}
+
+#career-cp .ori-inner .sec-title {
+  font-family: 'Bebas Neue', sans-serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(2.5rem, 7vw, 3.6rem) !important;
+  line-height: 0.95 !important;
+  letter-spacing: 0.02em !important;
+  text-transform: uppercase !important;
+  color: #F7F3E8 !important;
+  margin-bottom: 10px !important;
+}
+
+#career-cp .ori-inner .sec-title span {
+  color: #F7F3E8 !important;
+  opacity: 0.72;
+}
+
+#career-cp .ori-inner .sec-div {
+  display: none !important;
+}
+
+#career-cp .ori-inner > p:first-of-type {
+  color: rgba(247, 243, 232, 0.86) !important;
+  opacity: 1 !important;
+  font-size: 0.95rem !important;
+  line-height: 1.5 !important;
+  max-width: 640px !important;
+  margin-bottom: 20px !important;
+}
+
+#career-cp .ori-inner > p:last-of-type {
+  color: rgba(247, 243, 232, 0.78) !important;
+  opacity: 1 !important;
+  font-size: 0.88rem !important;
+  margin-top: 18px !important;
+}
+
+#career-cp .ori-grid.ori-tabs-layout {
+  display: block !important;
+  margin-top: 0 !important;
+}
+
+#career-cp .ori-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  position: relative;
+  isolation: isolate;
+}
+
+#career-cp .ori-chips.dp-has-slider .dp-pill-slider {
+  border-radius: 6px;
+  background: #F7F3E8;
+  box-shadow: 0 2px 8px rgba(10, 28, 14, 0.22);
+}
+
+#career-cp .ori-chips .ori-chip.ori-card {
+  width: auto !important;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 8px 13px !important;
+  border-radius: 6px !important;
+  border: 1px solid rgba(247, 243, 232, 0.36) !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  color: #F7F3E8 !important;
+  font-family: 'Barlow', sans-serif !important;
+  font-size: 0.84rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  text-align: center;
+  white-space: nowrap;
+  position: relative;
+  z-index: 1;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, transform 0.16s var(--dp-spring) !important;
+}
+
+#career-cp .ori-chips .ori-chip.ori-card:hover {
+  background: rgba(247, 243, 232, 0.1) !important;
+  border-color: rgba(247, 243, 232, 0.72) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: none !important;
+}
+
+#career-cp .ori-chips .ori-chip.ori-card:active {
+  transform: scale(0.965) !important;
+  transition-duration: 90ms !important;
+}
+
+#career-cp .ori-chips .ori-chip.ori-card.active,
+#career-cp .ori-chips .ori-chip.ori-card.open {
+  background: #F7F3E8 !important;
+  border-color: #F7F3E8 !important;
+  color: #161412 !important;
+  box-shadow: 0 2px 8px rgba(10, 28, 14, 0.22) !important;
+}
+
+#career-cp .ori-chips.dp-has-slider .ori-chip.ori-card.active,
+#career-cp .ori-chips.dp-has-slider .ori-chip.ori-card.open {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: #161412 !important;
+}
+
+@keyframes dpOriPanelIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+#career-cp .ori-tabs-layout .ori-panel {
+  display: none;
+  background: #ffffff !important;
+  color: #131f17 !important;
+  border: 1px solid rgba(19, 31, 23, 0.12) !important;
+  border-radius: 10px !important;
+  padding: 20px 22px 18px !important;
+  margin-top: 0 !important;
+  box-shadow: 0 10px 28px rgba(10, 30, 15, 0.22) !important;
+  animation: dpOriPanelIn 0.22s var(--dp-decel) both !important;
+}
+
+#career-cp .ori-tabs-layout .ori-panel.visible {
+  display: block;
+}
+
+#career-cp .ori-tabs-layout .ori-panel-title {
+  font-family: 'Barlow', sans-serif !important;
+  font-size: 1.18rem !important;
+  font-weight: 800 !important;
+  text-transform: none !important;
+  letter-spacing: -0.01em !important;
+  color: #131f17 !important;
+  opacity: 1 !important;
+  border-bottom: 1px solid #e2eae4 !important;
+  padding-bottom: 10px !important;
+  margin-bottom: 12px !important;
+}
+
+#career-cp .ori-tabs-layout .ori-search-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 13px !important;
+  margin-bottom: 12px !important;
+  border-radius: 8px !important;
+  border: 1px solid #cfdcd3 !important;
+  background: #f5f8f6 !important;
+  color: #131f17 !important;
+  font-size: 0.9rem !important;
+}
+
+#career-cp .ori-tabs-layout .ori-search-input::placeholder {
+  color: #6b7a70 !important;
+}
+
+#career-cp .ori-tabs-layout .ori-search-input:focus {
+  border-color: #185E29 !important;
+  background: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(24, 94, 41, 0.12);
+}
+
+#career-cp .ori-tabs-layout .ori-section-label {
+  font-family: 'Barlow', sans-serif !important;
+  font-size: 0.72rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.09em !important;
+  text-transform: uppercase !important;
+  color: #185E29 !important;
+  opacity: 1 !important;
+  margin: 14px 0 8px !important;
+}
+
+#career-cp .ori-tabs-layout .ori-panel-content > .ori-section-label:first-child {
+  margin-top: 2px !important;
+}
+
+#career-cp .ori-tabs-layout .ori-materia-item a,
+#career-cp .ori-tabs-layout .ori-taller-item a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px !important;
+  margin-bottom: 7px !important;
+  border-radius: 8px !important;
+  background: #f6f9f7 !important;
+  border: 1px solid #dce6df !important;
+  color: #131f17 !important;
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  box-shadow: none !important;
+  touch-action: manipulation;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s var(--dp-decel) !important;
+}
+
+#career-cp .ori-tabs-layout .ori-taller-item a {
+  background: #eef6f0 !important;
+  border-color: #c5decb !important;
+  border-left: 3px solid #185E29 !important;
+  font-weight: 700 !important;
+}
+
+#career-cp .ori-tabs-layout .ori-materia-item a:hover,
+#career-cp .ori-tabs-layout .ori-taller-item a:hover {
+  background: #edf4ef !important;
+  border-color: #185E29 !important;
+  color: #131f17 !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+#career-cp .ori-tabs-layout .ori-materia-item a:active,
+#career-cp .ori-tabs-layout .ori-taller-item a:active {
+  transform: scale(0.985) !important;
+}
+
+#career-cp .ori-tabs-layout .ori-item-label {
+  min-width: 0;
+  flex: 1;
+}
+
+#career-cp .ori-tabs-layout .ori-cat {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #536358;
+}
+
+#career-cp .ori-tabs-layout .ori-expand-icon {
+  flex-shrink: 0;
+  color: #536358;
+  transition: transform 0.24s var(--dp-spring) !important;
+}
+
+#career-cp .ori-tabs-layout .ori-materia-dropdown {
+  margin: -2px 0 10px !important;
+  padding: 8px !important;
+  background: #ffffff !important;
+  border: 1px solid #d5e0d8 !important;
+  border-radius: 8px !important;
+}
+
+#career-cp .ori-tabs-layout .ori-coms-box {
+  color: #4a5b4f;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 600px) {
+  #career-cp .ori-bg {
+    padding: 36px 18px 42px !important;
+  }
+
+  #career-cp .ori-chips {
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+
+  #career-cp .ori-chips .ori-chip.ori-card {
+    min-height: 36px;
+    padding: 7px 11px !important;
+    font-size: 0.8rem !important;
+  }
+
+  #career-cp .ori-tabs-layout .ori-panel {
+    padding: 16px 14px 14px !important;
+  }
+
+  #career-cp .ori-tabs-layout .ori-materia-item a,
+  #career-cp .ori-tabs-layout .ori-taller-item a {
+    padding: 10px 11px !important;
+    font-size: 0.86rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #career-cp .ori-tabs-layout .ori-panel {
+    animation: none !important;
+  }
+}
+
+
 
 

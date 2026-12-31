@@ -1620,70 +1620,108 @@ document.addEventListener('DOMContentLoaded', function() {
       .catch(e => console.error("Error cargando orientaciones:", e));
 });
 
+const ORI_SHORT_LABELS = {
+    eaypp: 'Estado y Adm.',
+    pc: 'Pol. Comparada',
+    pl: 'Latinoamericana',
+    rrii: 'RR. II.',
+    op: 'Opinión Pública',
+    tp: 'Teoría Política',
+    sems: 'Seminarios'
+};
+
+function formatOriItemLabel(rawName) {
+    const clean = String(rawName || '').replace(/^(\d+)\s*[-–—]\s*/, '$1 · ');
+    const parts = clean.split('·');
+    if (parts.length >= 2) {
+        const last = parts.pop().trim();
+        const head = parts.join('·').trim();
+        if (head && last && !/^\d+$/.test(head)) {
+            return `${head} <small class="ori-cat">· ${last}</small>`;
+        }
+    }
+    return clean;
+}
+
 function renderOrientaciones() {
     const grid = document.getElementById('ori-grid');
-    if (!grid) return;
+    if (!grid || !orientacionesData.length) return;
     grid.innerHTML = '';
-    
+    grid.classList.add('ori-tabs-layout');
+
+    const chipsWrap = document.createElement('div');
+    chipsWrap.className = 'ori-chips';
+    chipsWrap.setAttribute('role', 'tablist');
+    chipsWrap.setAttribute('aria-label', 'Orientaciones de Ciencia Política');
+
+    const panelsWrap = document.createElement('div');
+    panelsWrap.className = 'ori-panels-wrap';
+
     orientacionesData.forEach(ori => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'ori-card';
+        btn.className = 'ori-chip ori-card';
         btn.id = 'card-' + ori.id;
-        btn.setAttribute('aria-expanded', 'false');
-        btn.onclick = () => toggleOri(ori.id);
-        
-        btn.innerHTML = `
-          <div class="ori-icon">${ori.icon_svg}</div>
-          <div class="ori-name">${ori.name}</div>
-          ${ori.id === 'sems' ? '' : '<div class="ori-hint">Taller y materias electivas</div>'}
-          <span class="ori-chevron">
-            <svg class="ori-chevron-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-          </span>
-        `;
-        
-        grid.appendChild(btn);
-        
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', 'false');
+        btn.setAttribute('aria-controls', 'panel-' + ori.id);
+        btn.textContent = ori.short_name || ORI_SHORT_LABELS[ori.id] || ori.name;
+        btn.onclick = () => toggleOri(ori.id, { updateHash: true });
+        chipsWrap.appendChild(btn);
+
         const panel = document.createElement('div');
         panel.className = 'ori-panel';
         panel.id = 'panel-' + ori.id;
-        
-        let panelHTML = `
-          <div class="ori-panel-title">${ori.name}</div>
-          <input type="text" class="ori-search-input" placeholder="Buscar materia..." onkeyup="filterOriItems(this, '${ori.id}')" />
-          <div class="ori-panel-content" id="panel-content-${ori.id}">
-        `;
-        
+        panel.setAttribute('role', 'tabpanel');
+        panel.setAttribute('aria-labelledby', 'card-' + ori.id);
+
+        const showSearch = ori.id === 'sems';
+        let panelHTML = `<div class="ori-panel-title">${ori.name}</div>`;
+        if (showSearch) {
+            panelHTML += `<input type="search" class="ori-search-input" placeholder="Buscar seminario o cátedra..." oninput="filterOriItems(this, '${ori.id}')" aria-label="Buscar seminario o cátedra" />`;
+        }
+        panelHTML += `<div class="ori-panel-content" id="panel-content-${ori.id}">`;
+
         ori.sections.forEach(sec => {
             const normalizedTitle = (sec.title || '').toLowerCase();
             const sectionLabel = normalizedTitle.includes('semin')
-              ? 'Seminarios'
+              ? 'Seminarios disponibles'
               : normalizedTitle.includes('elect')
-                ? 'Materias electivas'
+                ? 'Materias electivas (elegís 2 de 3)'
                 : sec.title;
 
             panelHTML += `<div class="ori-section-label">${sectionLabel}</div>`;
             sec.items.forEach(item => {
                 const isTaller = normalizedTitle.includes('taller');
                 const itemClass = isTaller ? 'ori-taller-item' : 'ori-materia-item';
-                
+
                 const escapedName = item.name.replace(/'/g, "\\'");
                 const escapedLink = (item.link || "").replace(/'/g, "\\'");
-                
+
                 panelHTML += `<div class="${itemClass} ori-searchable">
-                    <a href="javascript:void(0)" onclick="toggleOriMateriaInfo(this.parentElement, '${escapedName}', '${escapedLink}')" style="cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
-                        <span>${item.name}</span>
-                        <svg class="ori-expand-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transition:transform .2s;"><path d="m6 9 6 6 6-6"/></svg>
+                    <a href="javascript:void(0)" onclick="toggleOriMateriaInfo(this.parentElement, '${escapedName}', '${escapedLink}')">
+                        <span class="ori-item-label">${formatOriItemLabel(item.name)}</span>
+                        <svg class="ori-expand-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
                     </a>
-                    <div class="ori-materia-dropdown" style="display:none; margin-top:-4px; margin-bottom:8px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:12px; cursor:default;" onclick="event.stopPropagation()"></div>
+                    <div class="ori-materia-dropdown" style="display:none;" onclick="event.stopPropagation()"></div>
                 </div>`;
             });
         });
-        
+
         panelHTML += `</div>`;
         panel.innerHTML = panelHTML;
-        grid.appendChild(panel);
+        panelsWrap.appendChild(panel);
     });
+
+    grid.appendChild(chipsWrap);
+    grid.appendChild(panelsWrap);
+
+    // Abrir la primera orientación por defecto (si no hay deep-link activo)
+    const hashOri = (window.location.hash && window.location.hash.startsWith('#ori-'))
+      ? window.location.hash.replace('#ori-', '')
+      : '';
+    const initialId = orientacionesData.some(o => o.id === hashOri) ? hashOri : orientacionesData[0].id;
+    toggleOri(initialId, { updateHash: false });
 }
 
 function filterOriItems(input, oriId) {
@@ -1708,10 +1746,12 @@ async function toggleOriMateriaInfo(el, name, link) {
     
     if (dropdown.style.display === 'block') {
         dropdown.style.display = 'none';
+        el.classList.remove('ori-item-open');
         if (icon) icon.style.transform = 'rotate(0deg)';
         return;
     }
     dropdown.style.display = 'block';
+    el.classList.add('ori-item-open');
     if (icon) icon.style.transform = 'rotate(180deg)';
     
     if (dropdown.dataset.loaded === '1') return;
@@ -1720,8 +1760,8 @@ async function toggleOriMateriaInfo(el, name, link) {
     let coreName = name.replace(/^\d+\s*[-–—]\s*/, '').split('·')[0].trim().toLowerCase();
     
     const uniqueId = 'ori-coms-' + Math.random().toString(36).substr(2, 9);
-    // Wrapper con direct-render para que renderMateriaComisiones sepa que no debe usar acordeón, y un fondo claro que haga que la tabla se vea bien
-    dropdown.innerHTML = `<div id="${uniqueId}" class="direct-render" style="background:#fff; border-radius:8px; padding:10px 12px; box-shadow:0 2px 6px rgba(0,0,0,0.1); margin-top:8px; color:#4a5b4f; font-size:0.86rem;">Cargando horarios...</div>`;
+    // Wrapper con direct-render para que renderMateriaComisiones sepa que no debe usar acordeón
+    dropdown.innerHTML = `<div id="${uniqueId}" class="direct-render ori-coms-box">Cargando horarios...</div>`;
     
     try {
         if (!window.renderMateriaComisiones && typeof window.ensureUrbanaTools === 'function') {
@@ -1747,40 +1787,39 @@ async function toggleOriMateriaInfo(el, name, link) {
     }
     
     if (window.renderMateriaComisiones) {
-        const box = document.getElementById(uniqueId);
-        if (box) box.style.padding = '6px';
         window.renderMateriaComisiones(exactMateria, uniqueId, 'cp');
         dropdown.dataset.loaded = '1';
     }
 }
 
-function toggleOri(id) {
+function toggleOri(id, opts) {
   var panel = document.getElementById('panel-' + id);
   var card  = document.getElementById('card-'  + id);
   if(!panel || !card) return;
-  
-  var isOpen = panel.classList.contains('visible');
-  document.querySelectorAll('.ori-panel').forEach(function(p){ p.classList.remove('visible'); });
-  document.querySelectorAll('.ori-card').forEach(function(c){ 
-    c.classList.remove('open'); 
-    c.setAttribute('aria-expanded', 'false');
+
+  document.querySelectorAll('#ori-grid .ori-panel').forEach(function(p){ p.classList.remove('visible'); });
+  document.querySelectorAll('#ori-grid .ori-card').forEach(function(c){
+    c.classList.remove('open', 'active');
+    c.setAttribute('aria-selected', 'false');
   });
-  
-  if (!isOpen) {
-    panel.classList.add('visible');
-    card.classList.add('open');
-    card.setAttribute('aria-expanded', 'true');
+
+  panel.classList.add('visible');
+  card.classList.add('open', 'active');
+  card.setAttribute('aria-selected', 'true');
+
+  if (opts && opts.updateHash) {
     history.replaceState(null, null, '#ori-' + id);
-    setTimeout(function(){ panel.scrollIntoView({ behavior:'smooth', block:'nearest' }); }, 50);
-  } else {
-    history.replaceState(null, null, ' ');
   }
 }
 
 function checkDeepLink() {
     if (window.location.hash && window.location.hash.startsWith('#ori-')) {
         const oriId = window.location.hash.replace('#ori-', '');
-        setTimeout(() => toggleOri(oriId), 300);
+        setTimeout(() => {
+            toggleOri(oriId, { updateHash: false });
+            const sec = document.getElementById('orientaciones');
+            if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 250);
     }
 }
 
@@ -1796,14 +1835,9 @@ function goToOri(oriId) {
     updateURL('/ciencia-politica');
   }
   setTimeout(function() {
-    var panel = document.getElementById('panel-' + oriId);
-    var card  = document.getElementById('card-'  + oriId);
-    if (!panel) return;
-    document.querySelectorAll('.ori-panel').forEach(function(p){ p.classList.remove('visible'); });
-    document.querySelectorAll('.ori-card').forEach(function(c){ c.classList.remove('open'); });
-    panel.classList.add('visible');
-    card.classList.add('open');
-    setTimeout(function(){ panel.scrollIntoView({ behavior:'smooth', block:'start' }); }, 80);
+    toggleOri(oriId, { updateHash: true });
+    var sec = document.getElementById('orientaciones');
+    if (sec) setTimeout(function(){ sec.scrollIntoView({ behavior:'smooth', block:'start' }); }, 80);
   }, isInMateria ? 150 : 0);
 }
 

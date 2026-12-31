@@ -130,12 +130,14 @@
       document.querySelectorAll('.career-switcher').forEach(mountCareerIndicator);
       document.querySelectorAll('.guia-kind-pills').forEach(el=>mountPillSlider(el,'.faq-chip'));
       document.querySelectorAll('.faq-hub-topic-chips').forEach(el=>mountPillSlider(el,'.faq-topic-chip'));
+      document.querySelectorAll('.ori-chips').forEach(el=>mountPillSlider(el,'.ori-chip'));
     }
 
     scanInteractiveGroups();
-    // Catch FAQ hubs mounted dynamically after DOMContentLoaded
+    // Catch FAQ hubs & CP Orientaciones chips mounted dynamically after DOMContentLoaded
     const bodyObserver=new MutationObserver(()=>{
       document.querySelectorAll('.faq-hub-topic-chips:not([data-dp-slider-mounted])').forEach(el=>mountPillSlider(el,'.faq-topic-chip'));
+      document.querySelectorAll('.ori-chips:not([data-dp-slider-mounted])').forEach(el=>mountPillSlider(el,'.ori-chip'));
     });
     bodyObserver.observe(document.body,{childList:true,subtree:true});
 
