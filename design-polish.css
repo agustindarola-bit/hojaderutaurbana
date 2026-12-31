@@ -2175,8 +2175,8 @@ body:has(
   background-repeat: no-repeat !important;
   -webkit-mask-image: none !important;
   mask-image: none !important;
-  min-height: calc(100vh - 102px) !important;
-  min-height: calc(100svh - 102px) !important;
+  min-height: calc(100vh - 56px) !important;
+  min-height: calc(100svh - 56px) !important;
   padding: 78px 36px 38px !important;
   display: flex !important;
   flex-direction: column !important;
@@ -2185,6 +2185,15 @@ body:has(
   text-align: left !important;
   border-bottom: 2px solid #161412;
   position: relative;
+}
+
+@media (min-width: 821px) {
+  body:has(#registro-banner:not([style*="display: none"]):not([style*="display:none"])) #career-cp .hero,
+  body:has(#registro-banner:not([style*="display: none"]):not([style*="display:none"])) #career-comu .comu-hero,
+  body:has(#registro-banner:not([style*="display: none"]):not([style*="display:none"])) #career-rt .rt-hero {
+    min-height: calc(100vh - 106px) !important;
+    min-height: calc(100svh - 106px) !important;
+  }
 }
 
 #career-cp .hero {
