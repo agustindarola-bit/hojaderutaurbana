@@ -292,6 +292,20 @@
       if(s && !s.startsWith('/') && !s.startsWith('http')) img.setAttribute('src', '/' + s);
     });
 
+    document.querySelectorAll('#career-cp .hero .hero-cta, #career-comu .comu-hero .hero-cta, #career-rt .rt-hero .rt-hero-cta').forEach(btn=>{
+      if(btn.dataset.dpHeroCtaReady) return;
+      btn.dataset.dpHeroCtaReady = '1';
+      const txt = btn.textContent.replace(/[→↗]+/g, '').trim() || 'Explorar materias';
+      const label = document.createElement('span');
+      label.className = 'dp-cta-label';
+      label.textContent = txt;
+      const badge = document.createElement('span');
+      badge.className = 'dp-cta-badge';
+      badge.setAttribute('aria-hidden', 'true');
+      badge.textContent = '→';
+      btn.replaceChildren(label, badge);
+    });
+
     document.querySelectorAll('.hero-tools-row .hero-tool-pill').forEach(el=>{
       if(el.dataset.dpHeroToolReady) return;
       el.dataset.dpHeroToolReady = '1';

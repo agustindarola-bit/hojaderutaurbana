@@ -2197,25 +2197,26 @@ body:has(
 }
 
 #career-cp .hero {
+  background-color: #0b2412 !important;
   background-image:
-    linear-gradient(96deg, rgba(10, 28, 15, 0.90) 0%, rgba(10, 28, 15, 0.80) 38%, rgba(10, 28, 15, 0.52) 70%, rgba(10, 28, 15, 0.40) 100%),
-    linear-gradient(180deg, rgba(9, 24, 13, 0.34) 0%, rgba(9, 24, 13, 0.08) 44%, rgba(8, 22, 12, 0.78) 100%),
+    linear-gradient(96deg, rgba(10, 40, 18, 0.90) 0%, rgba(12, 48, 22, 0.78) 38%, rgba(10, 38, 17, 0.52) 70%, rgba(10, 32, 15, 0.42) 100%),
+    linear-gradient(180deg, rgba(9, 28, 14, 0.30) 0%, rgba(9, 28, 14, 0.08) 44%, rgba(7, 22, 11, 0.80) 100%),
     url('/hero-fsoc.jpg') !important;
 }
 
 #career-comu .comu-hero {
-  background-color: #2c1006 !important;
+  background-color: #7c2d08 !important;
   background-image:
-    linear-gradient(96deg, rgba(40, 14, 4, 0.90) 0%, rgba(40, 14, 4, 0.80) 38%, rgba(40, 14, 4, 0.52) 70%, rgba(40, 14, 4, 0.40) 100%),
-    linear-gradient(180deg, rgba(36, 12, 3, 0.34) 0%, rgba(36, 12, 3, 0.08) 44%, rgba(26, 9, 3, 0.80) 100%),
+    linear-gradient(96deg, rgba(118, 40, 7, 0.91) 0%, rgba(138, 48, 8, 0.80) 40%, rgba(154, 56, 10, 0.54) 70%, rgba(122, 42, 7, 0.44) 100%),
+    linear-gradient(180deg, rgba(84, 28, 4, 0.28) 0%, rgba(122, 42, 6, 0.08) 44%, rgba(58, 19, 4, 0.82) 100%),
     url('/hero-fsoc.jpg') !important;
 }
 
 #career-rt .rt-hero {
-  background-color: #25090c !important;
+  background-color: #36080f !important;
   background-image:
-    linear-gradient(96deg, rgba(36, 8, 11, 0.90) 0%, rgba(36, 8, 11, 0.80) 38%, rgba(36, 8, 11, 0.52) 70%, rgba(36, 8, 11, 0.40) 100%),
-    linear-gradient(180deg, rgba(32, 7, 10, 0.34) 0%, rgba(32, 7, 10, 0.08) 44%, rgba(24, 5, 8, 0.80) 100%),
+    linear-gradient(96deg, rgba(64, 10, 18, 0.91) 0%, rgba(76, 12, 22, 0.80) 38%, rgba(58, 10, 18, 0.52) 70%, rgba(46, 8, 14, 0.42) 100%),
+    linear-gradient(180deg, rgba(44, 7, 13, 0.30) 0%, rgba(44, 7, 13, 0.08) 44%, rgba(30, 5, 9, 0.82) 100%),
     url('/hero-fsoc.jpg') !important;
 }
 
@@ -2288,7 +2289,7 @@ body:has(
 }
 
 #career-comu .comu-hero .comu-badge {
-  color: #ffb27a !important;
+  color: #ffd099 !important;
 }
 
 #career-rt .rt-hero .rt-badge {
@@ -2344,7 +2345,7 @@ body:has(
   text-align: left !important;
 }
 
-/* 5. Único botón protagonista: CTA blanco sólido en cápsula limpia */
+/* 5. CTA Opción 1 · Bloque crema editorial con pastilla de flecha en el color de la carrera */
 #career-cp .hero .hero-cta,
 #career-comu .comu-hero .hero-cta,
 #career-rt .rt-hero .rt-hero-cta {
@@ -2352,30 +2353,69 @@ body:has(
   align-self: flex-start !important;
   display: inline-flex !important;
   align-items: center !important;
-  justify-content: center !important;
-  gap: 10px !important;
-  min-height: 48px !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  min-height: 50px !important;
   min-width: 224px;
-  padding: 13px 28px !important;
-  border-radius: 999px !important;
+  padding: 9px 10px 9px 22px !important;
+  border-radius: 6px !important;
   border: none !important;
-  background: #ffffff !important;
+  background: #faf7f0 !important;
   color: #161412 !important;
   font-family: 'Barlow', sans-serif !important;
   font-size: 0.96rem !important;
   font-weight: 800 !important;
   letter-spacing: 0.01em !important;
   text-transform: none !important;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28) !important;
   margin: 0 0 auto 0 !important;
 }
 
 #career-cp .hero .hero-cta:hover,
 #career-comu .comu-hero .hero-cta:hover,
 #career-rt .rt-hero .rt-hero-cta:hover {
-  background: #f5f3ee !important;
+  background: #ffffff !important;
   transform: translateY(-1px);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34) !important;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.34) !important;
+}
+
+.dp-cta-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  background: #1b7a34;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: transform 0.18s var(--dp-spring), background-color 0.16s ease;
+}
+
+#career-comu .dp-cta-badge {
+  background: #e35614;
+}
+
+#career-rt .dp-cta-badge {
+  background: #9e1e28;
+}
+
+#career-cp .hero .hero-cta:hover .dp-cta-badge {
+  background: #156329;
+  transform: translateX(2px);
+}
+
+#career-comu .comu-hero .hero-cta:hover .dp-cta-badge {
+  background: #c9470b;
+  transform: translateX(2px);
+}
+
+#career-rt .rt-hero .rt-hero-cta:hover .dp-cta-badge {
+  background: #82161f;
+  transform: translateX(2px);
 }
 
 /* 6. Índice tipográfico sin cajitas anclado al pie de la portada */
@@ -2392,7 +2432,7 @@ body:has(
   max-width: none !important;
   margin: 28px 0 0 0 !important;
   padding-top: 18px !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 #career-cp .hero .hero-tools-row::before,
@@ -2410,7 +2450,7 @@ body:has(
 }
 
 #career-comu .comu-hero .hero-tools-row::before {
-  color: #ffb27a;
+  color: #ffd099;
 }
 
 #career-rt .rt-hero .hero-tools-row::before {
@@ -2429,7 +2469,7 @@ body:has(
   min-height: 32px !important;
   padding: 5px 0 4px !important;
   border: none !important;
-  border-bottom: 1.5px solid rgba(255, 255, 255, 0.36) !important;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.38) !important;
   border-radius: 0 !important;
   background: transparent !important;
   backdrop-filter: none !important;
@@ -2474,7 +2514,7 @@ body:has(
 }
 
 #career-comu .dp-hero-tool-arr {
-  color: #ffb27a;
+  color: #ffd099;
 }
 
 #career-rt .dp-hero-tool-arr {
@@ -2495,19 +2535,19 @@ body:has(
 
   #career-cp .hero {
     background-image:
-      linear-gradient(180deg, rgba(10, 28, 15, 0.72) 0%, rgba(10, 28, 15, 0.84) 44%, rgba(8, 22, 12, 0.95) 100%),
+      linear-gradient(180deg, rgba(10, 40, 18, 0.72) 0%, rgba(10, 42, 19, 0.84) 44%, rgba(7, 24, 12, 0.95) 100%),
       url('/hero-fsoc.jpg') !important;
   }
 
   #career-comu .comu-hero {
     background-image:
-      linear-gradient(180deg, rgba(40, 14, 4, 0.72) 0%, rgba(40, 14, 4, 0.84) 44%, rgba(26, 9, 3, 0.95) 100%),
+      linear-gradient(180deg, rgba(128, 44, 7, 0.76) 0%, rgba(118, 40, 7, 0.86) 44%, rgba(64, 21, 4, 0.95) 100%),
       url('/hero-fsoc.jpg') !important;
   }
 
   #career-rt .rt-hero {
     background-image:
-      linear-gradient(180deg, rgba(36, 8, 11, 0.72) 0%, rgba(36, 8, 11, 0.84) 44%, rgba(24, 5, 8, 0.95) 100%),
+      linear-gradient(180deg, rgba(62, 10, 18, 0.74) 0%, rgba(60, 10, 18, 0.86) 44%, rgba(32, 5, 10, 0.95) 100%),
       url('/hero-fsoc.jpg') !important;
   }
 
@@ -2529,6 +2569,7 @@ body:has(
   #career-rt .rt-hero .rt-hero-cta {
     width: 100% !important;
     min-width: 0 !important;
+    padding: 9px 10px 9px 20px !important;
     margin: 0 0 22px 0 !important;
   }
 
