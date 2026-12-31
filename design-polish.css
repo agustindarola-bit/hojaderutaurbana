@@ -1971,9 +1971,12 @@ body:has(
 
 #links .links-inner,
 #comu-links .comu-links-inner,
+#comu-links .comu-sec,
 #rt-links .rt-links-inner {
   max-width: 980px;
   margin: 0 auto;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
 }
 
 #links .sec-title,
@@ -2004,6 +2007,7 @@ body:has(
 
 #links .links-inner > p,
 #comu-links .comu-links-inner > p,
+#comu-links .comu-sec > p,
 #rt-links .rt-links-inner > p {
   color: var(--dp-hue-muted) !important;
   font-size: 0.94rem !important;

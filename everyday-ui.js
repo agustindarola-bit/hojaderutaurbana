@@ -258,6 +258,10 @@
       cats[0].before(wrap);
       cats.forEach(cat=>{
         const nextGrid = cat.nextElementSibling;
+        // Clean stray leading emojis from category headers (e.g. RT_LINKS)
+        if(!cat.querySelector('svg')){
+          cat.textContent = cat.textContent.replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u, '').trim();
+        }
         const card = document.createElement('div');
         card.className = 'dp-links-group-card';
         card.appendChild(cat);
@@ -267,7 +271,7 @@
     }
 
     groupLinksContainer(document.querySelector('#links .links-inner'), '.links-categoria', '.links-grid');
-    groupLinksContainer(document.querySelector('#comu-links .comu-links-inner'), '.comu-links-categoria', '.comu-links-grid');
+    groupLinksContainer(document.querySelector('#comu-links .comu-sec, #comu-links .comu-links-inner'), '.comu-links-categoria', '.comu-links-grid');
     const rtLinksContent = document.getElementById('rt-links-content');
     if(rtLinksContent){
       const tryRtLinks = ()=>groupLinksContainer(rtLinksContent, '.rt-links-categoria', '.rt-links-grid');
